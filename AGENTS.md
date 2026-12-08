@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- JOUEUR 2 is a client-only app: game config lives in React state + localStorage (key in src/lib/joueur2.ts); no backend needed so far.
+- Sound effects are synthesized with Web Audio in src/lib/sfx.ts; no audio files.
+- The souvenir card is drawn on a canvas in src/lib/souvenir-card.ts; no screenshot library.
