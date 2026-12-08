@@ -12,32 +12,34 @@ function ac(): AudioContext | null {
   return ctx;
 }
 
-function tone(freq: number, dur: number, type: OscillatorType, to?: number, delay = 0, vol = 0.12) {
+/** Soft marimba/bell-like note: sine fundamental + quiet overtone, fast attack, smooth decay. */
+function note(freq: number, delay = 0, dur = 0.5, vol = 0.12, bell = false) {
   const c = ac();
   if (!c) return;
   const t = c.currentTime + delay;
-  const o = c.createOscillator();
   const g = c.createGain();
-  o.type = type;
-  o.frequency.setValueAtTime(freq, t);
-  if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
-  g.gain.setValueAtTime(vol, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g).connect(c.destination);
-  o.start(t);
-  o.stop(t + dur + 0.02);
+  g.connect(c.destination);
+  for (const [mult, v] of [[1, 1], [bell ? 2.76 : 4, bell ? 0.35 : 0.12]] as const) {
+    const o = c.createOscillator();
+    const og = c.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(freq * mult, t);
+    og.gain.value = v;
+    o.connect(og).connect(g);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
 }
 
 export const sfx = {
-  click: () => tone(660, 0.06, "square", 880, 0, 0.07),
-  jump: () => tone(300, 0.18, "square", 720),
-  heart: () => {
-    tone(880, 0.08, "square");
-    tone(1320, 0.12, "square", undefined, 0.07);
-  },
-  hit: () => tone(220, 0.25, "sawtooth", 60, 0, 0.1),
-  chest: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.12, "triangle", undefined, i * 0.08)),
-  win: () =>
-    [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, 0.16, "square", undefined, i * 0.11, 0.09)),
-  type: () => tone(1200, 0.02, "square", undefined, 0, 0.025),
+  click: () => note(784, 0, 0.18, 0.06),
+  jump: () => { note(523, 0, 0.25, 0.08); note(784, 0.06, 0.3, 0.06); },
+  heart: () => { note(1047, 0, 0.4, 0.08, true); note(1568, 0.07, 0.5, 0.05, true); },
+  hit: () => { note(330, 0, 0.35, 0.07); note(262, 0.1, 0.4, 0.06); },
+  chest: () => [659, 784, 988, 1319].forEach((f, i) => note(f, i * 0.09, 0.7, 0.07, true)),
+  win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.12, 0.9, 0.07, true)),
+  type: () => note(1760, 0, 0.06, 0.012),
 };
