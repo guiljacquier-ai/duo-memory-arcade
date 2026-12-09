@@ -33,3 +33,5 @@ use the editor.
 - JOUEUR 2 is a client-only app: game config lives in React state + localStorage (key in src/lib/joueur2.ts); no backend needed so far.
 - Sound effects are synthesized with Web Audio in src/lib/sfx.ts; no audio files.
 - The souvenir card is drawn on a canvas in src/lib/souvenir-card.ts; no screenshot library.
+- Les 3 premiers niveaux sont des mini-jeux différents (Pluie de Cœurs, Rythme & Étincelles, Mémoire Express), puis le Quiz du Duo — components/joueur2/MiniGames.tsx.
+- Visual style is soft/warm (rounded cards, diffuse shadows, no thick black borders); keep illustrations as smooth SVG, not pixel art.

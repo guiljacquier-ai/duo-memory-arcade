@@ -1,93 +1,58 @@
 import type { AvatarLook } from "@/lib/joueur2";
 
-type R = [number, number, number, number, string];
+const INK = "#5B3A4F";
 
 export function Avatar({ look, size = 64, className = "" }: { look: AvatarLook; size?: number; className?: string }) {
   const { skin, hair, outfit, hairStyle } = look;
-  const ink = "#1A1026";
-  const rects: R[] = [];
-  // hair back
-  if (hairStyle === "long") rects.push([3, 3, 10, 9, hair]);
-  if (hairStyle === "boucles") rects.push([2, 2, 12, 7, hair]);
-  // face
-  rects.push([4, 3, 8, 7, skin]);
-  // hair top
-  if (hairStyle === "court") rects.push([4, 2, 8, 2, hair], [4, 4, 1, 2, hair], [11, 4, 1, 2, hair]);
-  if (hairStyle === "long") rects.push([4, 2, 8, 2, hair]);
-  if (hairStyle === "boucles") rects.push([3, 1, 10, 2, hair], [3, 3, 1, 3, hair], [12, 3, 1, 3, hair]);
-  if (hairStyle === "chignon") rects.push([6, 0, 4, 2, hair], [4, 2, 8, 2, hair], [4, 4, 1, 1, hair], [11, 4, 1, 1, hair]);
-  // eyes, blush, mouth
-  rects.push([6, 6, 1, 1, ink], [9, 6, 1, 1, ink], [5, 7, 1, 1, "#F28B9B"], [10, 7, 1, 1, "#F28B9B"], [7, 8, 2, 1, ink]);
-  // body
-  rects.push([4, 10, 8, 4, outfit], [3, 11, 1, 2, skin], [12, 11, 1, 2, skin], [7, 10, 2, 1, skin]);
-  // legs
-  rects.push([5, 14, 2, 2, ink], [9, 14, 2, 2, ink]);
   return (
-    <svg viewBox="0 0 16 16" width={size} height={size} shapeRendering="crispEdges" className={className} aria-hidden>
-      {rects.map(([x, y, w, h, c], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h} fill={c} />
-      ))}
+    <svg viewBox="0 0 64 64" width={size} height={size} className={className} aria-hidden>
+      {hairStyle === "long" && <path d="M14 26 Q12 50 20 52 L44 52 Q52 50 50 26 Z" fill={hair} />}
+      {hairStyle === "boucles" && [14, 22, 32, 42, 50].map((x) => <circle key={x} cx={x} cy={22} r={9} fill={hair} />)}
+      <rect x={20} y={44} width={24} height={18} rx={10} fill={outfit} />
+      <circle cx={32} cy={28} r={16} fill={skin} />
+      {hairStyle === "court" && <path d="M16 26 Q18 10 32 11 Q46 10 48 26 Q40 18 32 19 Q22 18 16 26 Z" fill={hair} />}
+      {hairStyle === "long" && <path d="M16 28 Q16 11 32 11 Q48 11 48 28 Q42 18 32 18 Q22 18 16 28 Z" fill={hair} />}
+      {hairStyle === "boucles" && <path d="M17 24 Q20 12 32 12 Q44 12 47 24 Q40 19 32 19 Q24 19 17 24 Z" fill={hair} />}
+      {hairStyle === "chignon" && (<><circle cx={32} cy={9} r={7} fill={hair} /><path d="M16 26 Q17 12 32 12 Q47 12 48 26 Q40 18 32 18 Q24 18 16 26 Z" fill={hair} /></>)}
+      <circle cx={26} cy={29} r={2} fill={INK} /><circle cx={38} cy={29} r={2} fill={INK} />
+      <circle cx={22} cy={34} r={3} fill="#F4A7B5" opacity={0.7} /><circle cx={42} cy={34} r={3} fill="#F4A7B5" opacity={0.7} />
+      <path d="M28 35 Q32 39 36 35" stroke={INK} strokeWidth={2} fill="none" strokeLinecap="round" />
     </svg>
   );
 }
 
 export function Heart({ size = 24, className = "" }: { size?: number; className?: string }) {
-  const p = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"];
   return (
-    <svg viewBox="0 0 7 6" width={size} height={size} shapeRendering="crispEdges" className={className} aria-hidden>
-      {p.flatMap((row, y) =>
-        row.split("").map((c, x) => (c === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="#FF3D7F" /> : null)),
-      )}
-      <rect x={1} y={1} width={1} height={1} fill="#FFC2D6" />
+    <svg viewBox="0 0 32 30" width={size} height={size} className={className} aria-hidden>
+      <path d="M16 28 C6 21 1 15 1 9 A7.5 7.5 0 0 1 16 6 A7.5 7.5 0 0 1 31 9 C31 15 26 21 16 28 Z" fill="#F27A93" />
+      <ellipse cx={9} cy={9} rx={3} ry={2} fill="#FFD3DC" />
     </svg>
   );
 }
 
 export function Chest({ open, size = 120 }: { open: boolean; size?: number }) {
   return (
-    <svg viewBox="0 0 16 14" width={size} height={size} shapeRendering="crispEdges" aria-hidden>
-      {open ? (
-        <>
-          <rect x={1} y={0} width={14} height={4} fill="#8B4A1E" />
-          <rect x={1} y={3} width={14} height={1} fill="#1A1026" />
-          <rect x={3} y={4} width={10} height={3} fill="#FFE066" />
-          <rect x={5} y={3} width={2} height={2} fill="#FFF6B0" />
-        </>
-      ) : (
-        <>
-          <rect x={1} y={4} width={14} height={4} fill="#A0592A" />
-          <rect x={1} y={7} width={14} height={1} fill="#1A1026" />
-        </>
-      )}
-      <rect x={1} y={7} width={14} height={7} fill="#8B4A1E" />
-      <rect x={1} y={9} width={14} height={1} fill="#E3B04B" />
-      <rect x={7} y={open ? 8 : 6} width={2} height={3} fill="#E3B04B" />
-      <rect x={0} y={13} width={16} height={1} fill="#1A1026" />
+    <svg viewBox="0 0 64 56" width={size} height={size * 0.875} aria-hidden>
+      {open && <circle cx={32} cy={24} r={20} fill="#FFE9A8" opacity={0.7} />}
+      <rect x={6} y={26} width={52} height={28} rx={8} fill="#D9A07B" />
+      {open
+        ? <path d="M8 22 Q32 2 56 22 L56 26 L8 26 Z" fill="#E8B996" transform="translate(0 -6)" />
+        : <path d="M6 30 Q6 12 32 12 Q58 12 58 30 Z" fill="#E8B996" />}
+      <rect x={6} y={34} width={52} height={4} fill="#F3D27A" />
+      <rect x={28} y={30} width={8} height={10} rx={3} fill="#F3D27A" />
     </svg>
   );
 }
 
 export function Boss({ size = 120, hurt = false }: { size?: number; hurt?: boolean }) {
-  const body = hurt ? "#FF8FAB" : "#9B5DE5";
   return (
-    <svg viewBox="0 0 16 16" width={size} height={size} shapeRendering="crispEdges" aria-hidden>
-      <rect x={3} y={1} width={10} height={1} fill="#FFE066" />
-      <rect x={3} y={0} width={1} height={1} fill="#FFE066" />
-      <rect x={7} y={0} width={2} height={1} fill="#FFE066" />
-      <rect x={12} y={0} width={1} height={1} fill="#FFE066" />
-      <rect x={2} y={2} width={12} height={11} fill={body} />
-      <rect x={1} y={5} width={1} height={6} fill={body} />
-      <rect x={14} y={5} width={1} height={6} fill={body} />
-      <rect x={2} y={13} width={3} height={2} fill={body} />
-      <rect x={7} y={13} width={2} height={2} fill={body} />
-      <rect x={11} y={13} width={3} height={2} fill={body} />
-      <rect x={4} y={5} width={3} height={3} fill="#FFFFFF" />
-      <rect x={9} y={5} width={3} height={3} fill="#FFFFFF" />
-      <rect x={5} y={6} width={2} height={2} fill="#1A1026" />
-      <rect x={10} y={6} width={2} height={2} fill="#1A1026" />
-      <rect x={5} y={10} width={6} height={1} fill="#1A1026" />
-      <rect x={6} y={11} width={1} height={1} fill="#FFFFFF" />
-      <rect x={9} y={11} width={1} height={1} fill="#FFFFFF" />
+    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden>
+      <path d="M18 14 L22 4 L28 12 L32 2 L36 12 L42 4 L46 14 Z" fill="#F3D27A" />
+      <path d="M10 40 Q10 14 32 14 Q54 14 54 40 Q54 60 32 60 Q10 60 10 40 Z" fill={hurt ? "#F7B6C6" : "#C3A6E8"} />
+      <circle cx={24} cy={36} r={hurt ? 1 : 4} fill={INK} /><circle cx={40} cy={36} r={hurt ? 1 : 4} fill={INK} />
+      {hurt && <><path d="M20 34 l8 4 M28 34 l-8 4 M36 34 l8 4 M44 34 l-8 4" stroke={INK} strokeWidth={2} strokeLinecap="round" /></>}
+      <circle cx={19} cy={44} r={3.5} fill="#F4A7B5" opacity={0.7} /><circle cx={45} cy={44} r={3.5} fill="#F4A7B5" opacity={0.7} />
+      <path d={hurt ? "M27 49 Q32 45 37 49" : "M27 46 Q32 51 37 46"} stroke={INK} strokeWidth={2.5} fill="none" strokeLinecap="round" />
     </svg>
   );
 }

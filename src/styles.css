@@ -180,3 +180,4 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-hop, .animate-floaty, .animate-shake, .animate-blink { animation: none; }
 }
+@keyframes ring-close { from { transform: scale(2.2); opacity: 0.3; } 80% { opacity: 1; } to { transform: scale(0.6); opacity: 0; } }

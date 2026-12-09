@@ -40,16 +40,16 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background sm:py-8">
-      <div className="mx-auto min-h-screen max-w-[480px] bg-background px-4 pb-12 pt-4 sm:min-h-0 sm:rounded-xl sm:border-3 sm:border-foreground/20 sm:shadow-[0_0_0_8px_var(--ink),0_30px_80px_-20px_var(--primary)]">
+      <div className="mx-auto min-h-screen max-w-[480px] bg-background px-4 pb-12 pt-4 sm:min-h-0 sm:rounded-xl sm:border sm:border-border sm:rounded-[2rem] sm:shadow-[var(--shadow-soft)]">
         <header className="mb-4 flex items-center justify-between gap-2">
-          <span className="font-pixel text-sm text-accent [text-shadow:2px_2px_0_var(--primary)]">JOUEUR 2</span>
+          <span className="font-pixel text-sm text-accent ">JOUEUR 2</span>
           <button onClick={() => { setMute((m) => !m); }} aria-label={muted ? "Activer le son" : "Couper le son"}
-            className="grid size-9 place-items-center border-2 border-foreground/30 text-base">{muted ? "🔇" : "🔊"}</button>
+            className="grid size-9 place-items-center rounded-full border border-border bg-card text-base">{muted ? "🔇" : "🔊"}</button>
         </header>
         <nav className="mb-5 grid grid-cols-2 gap-2" aria-label="Vues">
           {(["studio", "game"] as const).map((v) => (
             <button key={v} onClick={() => { sfx.click(); if (v === "game") play(); else setView("studio"); }}
-              className={`btn-retro py-3 text-[10px] ${view === v ? "bg-accent text-accent-foreground" : "bg-card text-card-foreground"}`}>
+              className={`btn-retro py-3 text-sm ${view === v ? "bg-accent text-accent-foreground" : "bg-card text-card-foreground"}`}>
               {v === "studio" ? "🎨 Studio" : "🎮 Jouer"}
             </button>
           ))}
