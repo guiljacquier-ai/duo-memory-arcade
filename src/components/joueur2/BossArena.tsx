@@ -27,7 +27,7 @@ export function DuoGate({ config, onWin }: { config: GameConfig; onWin: () => vo
         <div className="mt-4 animate-pop">
           <p className={`font-pixel text-sm ${right ? "text-success" : "text-destructive"}`}>{right ? "Bonne réponse !" : "Presque…"}</p>
           <p className="mt-2 text-sm leading-relaxed">{right ? config.quiz.good : config.quiz.bad}</p>
-          {right ? <button onClick={onWin} className="btn-retro mt-4 w-full bg-primary py-3 text-sm text-primary-foreground">Voir notre puissance ▶</button> : <button onClick={() => { setAnswer(null); setReady(false); }} className="btn-retro mt-4 w-full bg-accent py-3 text-sm text-accent-foreground">↻ Réessayer</button>}
+          {right ? <button onClick={onWin} className="btn-retro mt-4 w-full bg-primary py-3 text-sm text-primary-foreground">Voir notre puissance ▶</button> : <button onClick={() => setAnswer(null)} className="btn-retro mt-4 w-full bg-accent py-3 text-sm text-accent-foreground">↻ Réessayer</button>}
         </div>
       )}
     </div>
@@ -44,6 +44,7 @@ export function BossArena({ config, scores, onWin }: { config: GameConfig; score
   const [, tick] = useState(0);
   const arena = useRef<HTMLDivElement>(null);
   const playerX = useRef(50);
+  const playerY = useRef(80);
   const heartsRef = useRef(3);
   const bossHpRef = useRef(120);
   const hazards = useRef<Hazard[]>([]);
@@ -79,7 +80,7 @@ export function BossArena({ config, scores, onWin }: { config: GameConfig; score
       hazards.current = hazards.current.filter((hazard) => {
         hazard.x += hazard.vx * delta;
         hazard.y += hazard.vy * delta;
-        const collides = Math.abs(hazard.x - playerX.current) < 9 && Math.abs(hazard.y - 80) < 8;
+        const collides = Math.abs(hazard.x - playerX.current) < 9 && Math.abs(hazard.y - playerY.current) < 8;
         if (collides && hurtCooldown.current === 0 && heartsRef.current > 0) {
           hurtCooldown.current = 1;
           heartsRef.current--;
@@ -101,6 +102,7 @@ export function BossArena({ config, scores, onWin }: { config: GameConfig; score
     const bounds = arena.current?.getBoundingClientRect();
     if (!bounds || stage !== "fight") return;
     playerX.current = Math.max(8, Math.min(92, ((event.clientX - bounds.left) / bounds.width) * 100));
+    playerY.current = Math.max(48, Math.min(85, ((event.clientY - bounds.top) / bounds.height) * 100));
   };
 
   const strike = () => {
@@ -127,6 +129,7 @@ export function BossArena({ config, scores, onWin }: { config: GameConfig; score
     heartsRef.current = 3;
     bossHpRef.current = 120;
     playerX.current = 50;
+    playerY.current = 80;
     spawn.current = 0;
     hurtCooldown.current = 0;
     setHearts(3);
@@ -167,7 +170,7 @@ export function BossArena({ config, scores, onWin }: { config: GameConfig; score
         <div className="scene-stars absolute inset-0 opacity-30" />
         <div className={`absolute left-1/2 top-3 -translate-x-1/2 ${critical ? "animate-shake" : "animate-floaty"}`}><Boss kind={config.boss} size={120} hurt={critical} /></div>
         {hazards.current.map((hazard) => <span key={hazard.id} className="absolute -translate-x-1/2 -translate-y-1/2 text-3xl" style={{ left: `${hazard.x}%`, top: `${hazard.y}%` }}>{config.boss === "elephant" ? "🪵" : "💧"}</span>)}
-        <div className="absolute bottom-6 -translate-x-1/2" style={{ left: `${playerX.current}%` }}><Avatar look={config.a2} size={58} /></div>
+        <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${playerX.current}%`, top: `${playerY.current}%` }}><Avatar look={config.a2} size={58} /></div>
         <p className="absolute inset-x-4 bottom-1 text-center text-xs font-bold">{warning}</p>
         {stage === "won" && <div className="absolute inset-0 z-20 grid place-items-center bg-background/65"><p className="card-retro animate-pop p-6 font-pixel text-xl text-primary">Victoire ! 🌻</p></div>}
         {stage === "lost" && <div className="absolute inset-0 z-20 grid place-items-center bg-background/70 p-5 text-center backdrop-blur-sm"><div className="card-retro animate-pop p-5"><p className="font-pixel text-lg text-primary">Petite pause !</p><p className="mt-2 text-sm">Le boss vous a surpris, mais votre ATK est conservé.</p><button onClick={retry} className="btn-retro mt-4 bg-primary px-5 py-3 text-sm text-primary-foreground">↻ Rejouer le combat</button></div></div>}

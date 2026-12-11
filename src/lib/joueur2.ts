@@ -234,14 +234,14 @@ function normalizeAvatar(value: unknown, fallback: AvatarLook): AvatarLook {
   const accessories = ACCESSORIES.map((item) => item.id);
   const expressions = EXPRESSIONS.map((item) => item.id);
   return {
-    skin: text(raw.skin, fallback.skin, 30),
-    hair: text(raw.hair, fallback.hair, 30),
-    hairStyle: hairStyles.includes(raw.hairStyle as HairStyle) ? raw.hairStyle as HairStyle : fallback.hairStyle,
-    outfit: text(raw.outfit, fallback.outfit, 30),
-    accessory: accessories.includes(raw.accessory as Accessory) ? raw.accessory as Accessory : fallback.accessory,
-    expression: expressions.includes(raw.expression as Expression) ? raw.expression as Expression : fallback.expression,
-    photo: photo(raw.photo),
-    description: text(raw.description, "", 180),
+    skin: text(raw["skin"], fallback.skin, 30),
+    hair: text(raw["hair"], fallback.hair, 30),
+    hairStyle: hairStyles.includes(raw["hairStyle"] as HairStyle) ? raw["hairStyle"] as HairStyle : fallback.hairStyle,
+    outfit: text(raw["outfit"], fallback.outfit, 30),
+    accessory: accessories.includes(raw["accessory"] as Accessory) ? raw["accessory"] as Accessory : fallback.accessory,
+    expression: expressions.includes(raw["expression"] as Expression) ? raw["expression"] as Expression : fallback.expression,
+    photo: photo(raw["photo"]),
+    description: text(raw["description"], "", 180),
   };
 }
 
@@ -252,35 +252,36 @@ export function normalizeConfig(value: unknown): GameConfig {
   const themes = THEMES.map((item) => item.id);
   const bosses = BOSSES.map((item) => item.id);
   const gameIds = MINI_GAMES.map((item) => item.id);
-  const memories = Array.isArray(raw.memories) ? raw.memories : [];
-  const quiz = isRecord(raw.quiz) ? raw.quiz : {};
-  const choices = Array.isArray(quiz.choices) ? quiz.choices : [];
-  const requested = Array.isArray(raw.selectedGames) ? raw.selectedGames : [];
+  const memories = Array.isArray(raw["memories"]) ? raw["memories"] : [];
+  const quiz = isRecord(raw["quiz"]) ? raw["quiz"] : {};
+  const choices = Array.isArray(quiz["choices"]) ? quiz["choices"] : [];
+  const requested = Array.isArray(raw["selectedGames"]) ? raw["selectedGames"] : [];
   const selectedGames = requested.filter((id): id is MiniGameId => gameIds.includes(id as MiniGameId))
     .filter((id, index, all) => all.indexOf(id) === index);
   for (const id of DEFAULT_CONFIG.selectedGames) if (selectedGames.length < 3 && !selectedGames.includes(id)) selectedGames.push(id);
+  const correct = quiz["correct"];
   return {
-    p1: text(raw.p1, DEFAULT_CONFIG.p1, 14),
-    p2: text(raw.p2, DEFAULT_CONFIG.p2, 14),
-    mode: modes.includes(raw.mode as DuoMode) ? raw.mode as DuoMode : DEFAULT_CONFIG.mode,
-    theme: themes.includes(raw.theme as ThemeId) ? raw.theme as ThemeId : DEFAULT_CONFIG.theme,
-    a1: normalizeAvatar(raw.a1, DEFAULT_CONFIG.a1),
-    a2: normalizeAvatar(raw.a2, DEFAULT_CONFIG.a2),
+    p1: text(raw["p1"], DEFAULT_CONFIG.p1, 14),
+    p2: text(raw["p2"], DEFAULT_CONFIG.p2, 14),
+    mode: modes.includes(raw["mode"] as DuoMode) ? raw["mode"] as DuoMode : DEFAULT_CONFIG.mode,
+    theme: themes.includes(raw["theme"] as ThemeId) ? raw["theme"] as ThemeId : DEFAULT_CONFIG.theme,
+    a1: normalizeAvatar(raw["a1"], DEFAULT_CONFIG.a1),
+    a2: normalizeAvatar(raw["a2"], DEFAULT_CONFIG.a2),
     memories: DEFAULT_CONFIG.memories.map((fallback, index) => {
       const memory = isRecord(memories[index]) ? memories[index] : {};
-      return { title: text(memory.title, fallback.title, 40), text: text(memory.text, fallback.text, MAX_TEXT), photo: photo(memory.photo) };
+      return { title: text(memory["title"], fallback.title, 40), text: text(memory["text"], fallback.text, MAX_TEXT), photo: photo(memory["photo"]) };
     }),
     selectedGames: selectedGames.slice(0, 3),
-    boss: bosses.includes(raw.boss as BossId) ? raw.boss as BossId : DEFAULT_CONFIG.boss,
+    boss: bosses.includes(raw["boss"] as BossId) ? raw["boss"] as BossId : DEFAULT_CONFIG.boss,
     quiz: {
-      question: text(quiz.question, DEFAULT_CONFIG.quiz.question, 90),
+      question: text(quiz["question"], DEFAULT_CONFIG.quiz.question, 90),
       choices: DEFAULT_CONFIG.quiz.choices.map((fallback, index) => text(choices[index], fallback, 40)),
-      correct: typeof quiz.correct === "number" && quiz.correct >= 0 && quiz.correct < 3 ? Math.floor(quiz.correct) : DEFAULT_CONFIG.quiz.correct,
-      good: text(quiz.good, DEFAULT_CONFIG.quiz.good, MAX_TEXT),
-      bad: text(quiz.bad, DEFAULT_CONFIG.quiz.bad, MAX_TEXT),
+      correct: typeof correct === "number" && correct >= 0 && correct < 3 ? Math.floor(correct) : DEFAULT_CONFIG.quiz.correct,
+      good: text(quiz["good"], DEFAULT_CONFIG.quiz.good, MAX_TEXT),
+      bad: text(quiz["bad"], DEFAULT_CONFIG.quiz.bad, MAX_TEXT),
     },
-    finalMessage: text(raw.finalMessage, DEFAULT_CONFIG.finalMessage, 400),
-    reward: text(raw.reward, DEFAULT_CONFIG.reward, 40),
+    finalMessage: text(raw["finalMessage"], DEFAULT_CONFIG.finalMessage, 400),
+    reward: text(raw["reward"], DEFAULT_CONFIG.reward, 40),
   };
 }
 

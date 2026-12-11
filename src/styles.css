@@ -78,29 +78,29 @@
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.975 0.015 340);
-  --foreground: oklch(0.32 0.05 340);
-  --card: oklch(0.995 0.006 80);
-  --card-foreground: oklch(0.32 0.05 340);
-  --popover: oklch(0.995 0.006 80);
-  --popover-foreground: oklch(0.32 0.05 340);
-  --primary: oklch(0.7 0.14 10);
-  --primary-foreground: oklch(0.99 0.005 80);
-  --secondary: oklch(0.93 0.04 300);
-  --secondary-foreground: oklch(0.38 0.08 300);
-  --muted: oklch(0.955 0.018 340);
-  --muted-foreground: oklch(0.55 0.04 340);
-  --accent: oklch(0.94 0.06 75);
-  --accent-foreground: oklch(0.42 0.08 50);
-  --success: oklch(0.72 0.12 160);
-  --destructive: oklch(0.65 0.17 22);
+  --background: oklch(0.965 0.025 88);
+  --foreground: oklch(0.37 0.045 55);
+  --card: oklch(0.985 0.018 88);
+  --card-foreground: oklch(0.37 0.045 55);
+  --popover: oklch(0.985 0.018 88);
+  --popover-foreground: oklch(0.37 0.045 55);
+  --primary: oklch(0.53 0.09 125);
+  --primary-foreground: oklch(0.985 0.012 88);
+  --secondary: oklch(0.87 0.055 205);
+  --secondary-foreground: oklch(0.39 0.065 220);
+  --muted: oklch(0.925 0.028 90);
+  --muted-foreground: oklch(0.5 0.04 60);
+  --accent: oklch(0.86 0.105 83);
+  --accent-foreground: oklch(0.4 0.07 55);
+  --success: oklch(0.63 0.12 135);
+  --destructive: oklch(0.61 0.15 30);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.3 0.05 340 / 0.07);
-  --input: oklch(0.3 0.05 340 / 0.12);
-  --ring: oklch(0.7 0.14 10);
-  --ink: oklch(0.32 0.05 340);
-  --glow: oklch(0.85 0.1 10);
-  --shadow-soft: 0 20px 45px -18px oklch(0.4 0.1 350 / 0.22);
+  --border: oklch(0.4 0.055 55 / 0.13);
+  --input: oklch(0.4 0.055 55 / 0.2);
+  --ring: oklch(0.53 0.09 125);
+  --ink: oklch(0.37 0.045 55);
+  --glow: oklch(0.85 0.1 83);
+  --shadow-soft: 0 20px 45px -18px oklch(0.42 0.06 60 / 0.2);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -157,9 +157,9 @@
   &:focus { outline: 3px solid color-mix(in oklab, var(--primary) 30%, transparent); border-color: var(--primary); }
 }
 
-.scene-night { --sky-a: oklch(0.9 0.05 290); --sky-b: oklch(0.95 0.035 330); --orb: oklch(0.8 0.1 290); }
-.scene-sunset { --sky-a: oklch(0.92 0.06 40); --sky-b: oklch(0.94 0.05 0); --orb: oklch(0.84 0.12 50); }
-.scene-forest { --sky-a: oklch(0.92 0.05 150); --sky-b: oklch(0.96 0.03 100); --orb: oklch(0.82 0.1 150); }
+.scene-night { --sky-a: oklch(0.82 0.055 265); --sky-b: oklch(0.91 0.045 315); --orb: oklch(0.88 0.08 83); }
+.scene-sunset { --sky-a: oklch(0.9 0.085 82); --sky-b: oklch(0.93 0.05 55); --orb: oklch(0.82 0.12 70); }
+.scene-forest { --sky-a: oklch(0.88 0.065 125); --sky-b: oklch(0.95 0.035 88); --orb: oklch(0.78 0.1 115); }
 .scene-sky { background: linear-gradient(160deg, var(--sky-a), var(--sky-b)); }
 .scene-bg { background: radial-gradient(120% 60% at 10% 0%, var(--sky-a), transparent 60%), radial-gradient(100% 50% at 100% 30%, var(--sky-b), transparent 60%), var(--background); }
 .scene-stars { background-image: radial-gradient(oklch(1 0 0 / 0.9) 1.5px, transparent 2.5px), radial-gradient(color-mix(in oklab, var(--orb) 70%, transparent) 2px, transparent 3px); background-size: 70px 60px, 110px 90px; background-position: 0 0, 35px 25px; }

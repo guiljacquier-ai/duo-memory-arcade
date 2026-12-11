@@ -3,10 +3,7 @@ import { normalizeConfig, type GameConfig } from "./joueur2";
 const SAVE_PREFIX = "joueur2-creation-";
 
 export function createCreationId(): string {
-  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID().replaceAll("-", "").slice(0, 12);
-  const bytes = new Uint8Array(8);
-  crypto.getRandomValues(bytes);
-  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return crypto.randomUUID().replaceAll("-", "").slice(0, 12);
 }
 
 /** UTF-8 safe, URL-safe encoding. The payload stays in the hash, not on a server. */

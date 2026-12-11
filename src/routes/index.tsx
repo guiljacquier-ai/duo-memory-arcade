@@ -2,16 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Game } from "@/components/joueur2/Game";
 import { Studio } from "@/components/joueur2/Studio";
-import { DEFAULT_CONFIG, STORAGE_KEY, type GameConfig } from "@/lib/joueur2";
+import { DEFAULT_CONFIG, normalizeConfig, STORAGE_KEY, type GameConfig } from "@/lib/joueur2";
 import { setMuted, sfx } from "@/lib/sfx";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "JOUEUR 2 — Créez votre mini-jeu rétro à deux" },
-      { name: "description", content: "Transformez vos souvenirs de couple en mini-jeu arcade à offrir : niveaux, boss quiz et récompense finale." },
-      { property: "og:title", content: "JOUEUR 2 — Créez votre mini-jeu rétro à deux" },
-      { property: "og:description", content: "Transformez vos souvenirs de couple en mini-jeu arcade à offrir." },
+      { title: "JOUEUR 2 — Créez votre aventure cosy à deux" },
+      { name: "description", content: "Transformez vos souvenirs en aventure bucolique : 9 mini-jeux, boss final et carte souvenir." },
+      { property: "og:title", content: "JOUEUR 2 — Créez votre aventure cosy à deux" },
+      { property: "og:description", content: "Créez une aventure personnalisée pour votre couple, vos amis ou votre famille." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -28,7 +28,7 @@ function Index() {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setConfig({ ...DEFAULT_CONFIG, ...(JSON.parse(raw) as GameConfig) });
+      if (raw) setConfig(normalizeConfig(JSON.parse(raw)));
     } catch { /* ignore broken save */ }
   }, []);
   useEffect(() => {
@@ -39,7 +39,7 @@ function Index() {
   const play = () => { setGameKey((k) => k + 1); setView("game"); window.scrollTo({ top: 0 }); };
 
   return (
-    <div className="min-h-screen bg-background sm:py-8">
+    <div className={`scene-${config.theme} scene-bg min-h-screen bg-background sm:py-8`}>
       <div className="mx-auto min-h-screen max-w-[480px] bg-background px-4 pb-12 pt-4 sm:min-h-0 sm:rounded-xl sm:border sm:border-border sm:rounded-[2rem] sm:shadow-[var(--shadow-soft)]">
         <header className="mb-4 flex items-center justify-between gap-2">
           <span className="font-pixel text-sm text-accent ">JOUEUR 2</span>
