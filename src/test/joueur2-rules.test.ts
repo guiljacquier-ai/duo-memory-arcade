@@ -23,6 +23,13 @@ describe("JOUEUR 2 rules", () => {
     expect(calculateAttack([0, 0, 0])).toMatchObject({ average: 0, atk: 10, criticalChance: 5 });
   });
 
+  it("adapts the examples to friendship while keeping the chosen names", () => {
+    const config = applyDuoMode(DEFAULT_CONFIG, "friendship");
+    expect(config.mode).toBe("friendship");
+    expect(config.p1).toBe(DEFAULT_CONFIG.p1);
+    expect(config.finalMessage).toContain("partenaire de jeu");
+  });
+
   it("round-trips a complete creation through an autonomous link", () => {
     const config = applyDuoMode({ ...DEFAULT_CONFIG, p2: "Chloé" }, "family");
     expect(decodeGame(encodeGame(config))).toEqual(normalizeConfig(config));

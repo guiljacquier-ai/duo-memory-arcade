@@ -8,4 +8,4 @@
 - [x] Garder le quiz du duo dans le parcours et enrichir l’écran final avec le résumé.
 - [x] Rendre « Embellir le texte » plus chaleureux, local et limité à 140 caractères.
 - [x] Ajouter les liens autonomes `/play/[id]`, leur rechargement et « Copier le lien » avec confirmation.
-- [ ] Ajouter les tests des règles et vérifier les parcours dans le navigateur, sans erreur.
+- [x] Ajouter les tests des règles et vérifier les parcours dans le navigateur, sans erreur.
