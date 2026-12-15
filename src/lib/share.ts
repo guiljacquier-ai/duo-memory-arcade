@@ -1,13 +1,13 @@
-import { normalizeConfig, type GameConfig } from "./joueur2";
+import { normalizeConfig, type Chronicle } from "./chroniques";
 
-const SAVE_PREFIX = "joueur2-creation-";
+const SAVE_PREFIX = "chroniques-creation-";
 
 export function createCreationId(): string {
   return crypto.randomUUID().replaceAll("-", "").slice(0, 12);
 }
 
 /** UTF-8 safe, URL-safe encoding. The payload stays in the hash, not on a server. */
-export function encodeGame(config: GameConfig): string {
+export function encodeGame(config: Chronicle): string {
   const bytes = new TextEncoder().encode(JSON.stringify(config));
   let binary = "";
   for (let index = 0; index < bytes.length; index += 4096) {
@@ -16,7 +16,7 @@ export function encodeGame(config: GameConfig): string {
   return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 }
 
-export function decodeGame(payload: string): GameConfig | null {
+export function decodeGame(payload: string): Chronicle | null {
   try {
     const base64 = payload.replaceAll("-", "+").replaceAll("_", "/");
     const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
@@ -28,13 +28,13 @@ export function decodeGame(payload: string): GameConfig | null {
   }
 }
 
-export function createShareUrl(config: GameConfig, id = createCreationId()): string {
+export function createShareUrl(config: Chronicle, id = createCreationId()): string {
   const normalized = normalizeConfig(config);
   try { localStorage.setItem(`${SAVE_PREFIX}${id}`, JSON.stringify(normalized)); } catch { /* The autonomous hash remains available. */ }
   return `${window.location.origin}/play/${id}#${encodeGame(normalized)}`;
 }
 
-export function loadSharedGame(id: string, payload: string): GameConfig | null {
+export function loadSharedGame(id: string, payload: string): Chronicle | null {
   if (payload) return decodeGame(payload);
   try {
     const saved = localStorage.getItem(`${SAVE_PREFIX}${id}`);
