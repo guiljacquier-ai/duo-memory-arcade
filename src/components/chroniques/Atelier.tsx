@@ -1,0 +1,698 @@
+import { useState } from "react";
+import {
+  ArrowRight,
+  ArrowLeft,
+  Check,
+  Copy,
+  ChevronUp,
+  ChevronDown,
+  WandSparkles,
+  RotateCcw,
+} from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import {
+  ACCESSORIES,
+  BONDS,
+  BOSSES,
+  BROWS,
+  DEFAULT_CONFIG,
+  EYES,
+  EYE_COLORS,
+  FACIAL,
+  GLASSES,
+  HAIR_COLORS,
+  HAIR_STYLES,
+  OUTFITS,
+  OUTFIT_COLORS,
+  REWARDS,
+  SKINS,
+  TRIALS,
+  applyBond,
+  embellish,
+  moveTrial,
+  toggleTrial,
+  type Chronicle,
+  type Hero,
+} from "@/lib/chroniques";
+import { createCreationId, createShareUrl, copyText } from "@/lib/share";
+import { BossArt, HeroArt, TrialArt, WorldArt } from "./Art";
+import { sfx } from "@/lib/sfx";
+
+const CHAPTERS = [
+  "Le lien & les héros",
+  "Les trois épreuves",
+  "Le gardien final",
+  "Scellement & partage",
+];
+export function Atelier({
+  config,
+  onChange,
+  saveError,
+}: {
+  config: Chronicle;
+  onChange: (config: Chronicle) => void;
+  saveError: boolean;
+}) {
+  const [chapter, setChapter] = useState(0),
+    [heroIndex, setHeroIndex] = useState(0),
+    [variant, setVariant] = useState(0);
+  const [share, setShare] = useState(""),
+    [status, setStatus] = useState(""),
+    [creationId, setCreationId] = useState("");
+  const hero = heroIndex === 0 ? config.h1 : config.h2;
+  const update = (patch: Partial<Chronicle>) => {
+    onChange({ ...config, ...patch });
+    setShare("");
+    setStatus("");
+  };
+  const updateHero = (patch: Partial<Hero>) =>
+    update(
+      heroIndex === 0 ? { h1: { ...config.h1, ...patch } } : { h2: { ...config.h2, ...patch } },
+    );
+  const canContinue =
+    chapter === 0
+      ? !!config.h1.name.trim() && !!config.h2.name.trim()
+      : chapter === 1
+        ? config.trials.length === 3 &&
+          config.memories.every((m) => m.title.trim() && m.text.trim())
+        : !!config.victoryMessage.trim() && !!config.reward.trim();
+  const copy = async () => {
+    const id = creationId || createCreationId();
+    setCreationId(id);
+    const url = createShareUrl(config, id);
+    setShare(url);
+    const ok = await copyText(url);
+    setStatus(
+      ok
+        ? "Sceau apposé. Le lien a été copié !"
+        : "Ton lien est prêt. Sélectionne-le ci-dessous pour le copier.",
+    );
+  };
+  return (
+    <>
+      <div className="breadcrumb">
+        <span>L'ATELIER DU HÉROS & DU RÉCIT</span>
+        <span>{saveError ? "SAUVEGARDE INDISPONIBLE" : "SAUVEGARDE LOCALE AUTOMATIQUE"}</span>
+      </div>
+      <div className="atelier-heading">
+        <span className="overline">La plume est entre vos mains</span>
+        <h1>Écrivez votre propre légende.</h1>
+        <p>Quatre chapitres pour créer une aventure qui ne ressemble qu'à vous.</p>
+      </div>
+      <nav className="chapter-tabs" aria-label="Chapitres de création">
+        {CHAPTERS.map((name, i) => (
+          <button
+            key={name}
+            className={`chapter-tab ${i === chapter ? "active" : ""}`}
+            aria-current={i === chapter ? "step" : undefined}
+            onClick={() => setChapter(i)}
+          >
+            <span className="chapter-number">0{i + 1}</span>
+            <span>{name}</span>
+          </button>
+        ))}
+      </nav>
+      <div className="atelier-layout">
+        <section className="atelier-form rpg-panel reveal" key={chapter}>
+          {chapter === 0 && (
+            <>
+              <h2>Le lien & les héros</h2>
+              <p className="intro">
+                Avant les épreuves, il y a vous. Donnez un visage à vos compagnons de quête.
+              </p>
+              <span className="field-label">La nature de votre lien</span>
+              <div className="bond-choice">
+                {BONDS.map((b) => (
+                  <button
+                    key={b.id}
+                    className={`choice-card ${config.bond === b.id ? "selected" : ""}`}
+                    aria-pressed={config.bond === b.id}
+                    onClick={() => {
+                      onChange(applyBond(config, b.id));
+                      setShare("");
+                    }}
+                  >
+                    <strong>{b.label}</strong>
+                    <small>{b.description}</small>
+                  </button>
+                ))}
+              </div>
+              <div className="hero-switch">
+                {[config.h1, config.h2].map((h, i) => (
+                  <button
+                    key={i}
+                    aria-pressed={heroIndex === i}
+                    className={heroIndex === i ? "selected" : ""}
+                    onClick={() => setHeroIndex(i)}
+                  >
+                    Héros {i + 1} · {h.name || "Sans nom"}
+                  </button>
+                ))}
+              </div>
+              <label className="field-group block">
+                <span className="field-label">Nom du héros {heroIndex + 1}</span>
+                <input
+                  value={hero.name}
+                  maxLength={16}
+                  onChange={(e) => updateHero({ name: e.target.value })}
+                />
+              </label>
+              <h3 className="text-xl mb-4 mt-6">Visage & regard</h3>
+              <Swatches
+                label="Carnation"
+                colors={SKINS}
+                value={hero.skin}
+                onChange={(skin) => updateHero({ skin })}
+              />
+              <div className="editor-grid mt-4">
+                <Choice
+                  label="Forme des yeux"
+                  value={hero.eyes}
+                  options={EYES}
+                  onChange={(eyes) => updateHero({ eyes })}
+                />
+                <Choice
+                  label="Sourcils"
+                  value={hero.brows}
+                  options={BROWS}
+                  onChange={(brows) => updateHero({ brows })}
+                />
+                <Choice
+                  label="Lunettes"
+                  value={hero.glasses}
+                  options={GLASSES}
+                  onChange={(glasses) => updateHero({ glasses })}
+                />
+                <Choice
+                  label="Barbe / moustache"
+                  value={hero.facial}
+                  options={FACIAL}
+                  onChange={(facial) => updateHero({ facial })}
+                />
+              </div>
+              <Swatches
+                label="Couleur des yeux"
+                colors={EYE_COLORS}
+                value={hero.eyeColor}
+                onChange={(eyeColor) => updateHero({ eyeColor })}
+              />
+              <label className="flex items-center gap-2 mt-4 text-xs text-muted-foreground">
+                <input
+                  type="checkbox"
+                  className="w-4 h-4 accent-primary"
+                  checked={hero.freckles}
+                  onChange={(e) => updateHero({ freckles: e.target.checked })}
+                />
+                Taches de rousseur
+              </label>
+              <h3 className="text-xl mb-4 mt-7">Coiffure</h3>
+              <Choice
+                label="Coupe de cheveux"
+                value={hero.hairStyle}
+                options={HAIR_STYLES}
+                onChange={(hairStyle) => updateHero({ hairStyle })}
+              />
+              <div className="mt-4">
+                <Swatches
+                  label="Couleur des cheveux"
+                  colors={HAIR_COLORS}
+                  value={hero.hairColor}
+                  onChange={(hairColor) => updateHero({ hairColor })}
+                />
+              </div>
+              <h3 className="text-xl mb-4 mt-7">Style d'aventurier</h3>
+              <div className="editor-grid">
+                <Choice
+                  label="Tenue"
+                  value={hero.outfit}
+                  options={OUTFITS}
+                  onChange={(outfit) => updateHero({ outfit })}
+                />
+                <Choice
+                  label="Accessoire emblématique"
+                  value={hero.accessory}
+                  options={ACCESSORIES}
+                  onChange={(accessory) => updateHero({ accessory })}
+                />
+              </div>
+              <Swatches
+                label="Couleur de tenue"
+                colors={OUTFIT_COLORS}
+                value={hero.outfitColor}
+                onChange={(outfitColor) => updateHero({ outfitColor })}
+              />
+              <label className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
+                Couleur sur mesure
+                <input
+                  aria-label="Couleur personnalisée de tenue"
+                  type="color"
+                  value={hero.outfitColor}
+                  className="w-12 h-9 p-1"
+                  onChange={(e) => updateHero({ outfitColor: e.target.value })}
+                />
+              </label>
+              <p className="intro mt-6">
+                Chaque trait compose votre personnage en temps réel. Aucun import photo : vos héros
+                sont entièrement illustrés.
+              </p>
+            </>
+          )}
+          {chapter === 1 && (
+            <>
+              <h2>Les trois épreuves</h2>
+              <p className="intro">
+                Choisissez 3 épreuves parmi 6, ordonnez-les et associez vos souvenirs à chaque
+                chapitre.{" "}
+                <strong className="text-primary">{config.trials.length}/3 choisies</strong>
+              </p>
+              <div className="trial-selection">
+                {TRIALS.map((t) => {
+                  const index = config.trials.indexOf(t.id);
+                  return (
+                    <button
+                      key={t.id}
+                      aria-pressed={index >= 0}
+                      aria-label={`Choisir ${t.title}`}
+                      className={`select-trial ${index >= 0 ? "selected" : ""}`}
+                      disabled={index < 0 && config.trials.length === 3}
+                      onClick={() => update({ trials: toggleTrial(config.trials, t.id) })}
+                    >
+                      <TrialArt id={t.id} />
+                      {index >= 0 && <span className="order-badge">{index + 1}</span>}
+                      <div className="text">
+                        <h3>{t.title}</h3>
+                        <p>{t.tagline} · 20 secondes</p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+              {config.trials.map((id, i) => (
+                <div className="memory-editor" key={id}>
+                  <div className="flex items-start justify-between gap-2">
+                    <h3>
+                      <span className="text-primary mr-1">0{i + 1}</span>{" "}
+                      {TRIALS.find((t) => t.id === id)?.title}
+                    </h3>
+                    <div className="flex gap-1">
+                      <button
+                        aria-label={`Monter l'épreuve ${i + 1}`}
+                        disabled={i === 0}
+                        className="text-button"
+                        onClick={() => {
+                          const memories = [...config.memories];
+                          const prev = memories[i - 1],
+                            cur = memories[i];
+                          if (prev && cur) {
+                            memories[i - 1] = cur;
+                            memories[i] = prev;
+                          }
+                          update({ trials: moveTrial(config.trials, i, -1), memories });
+                        }}
+                      >
+                        <ChevronUp size={18} />
+                      </button>
+                      <button
+                        aria-label={`Descendre l'épreuve ${i + 1}`}
+                        disabled={i === config.trials.length - 1}
+                        className="text-button"
+                        onClick={() => {
+                          const memories = [...config.memories];
+                          const next = memories[i + 1],
+                            cur = memories[i];
+                          if (next && cur) {
+                            memories[i + 1] = cur;
+                            memories[i] = next;
+                          }
+                          update({ trials: moveTrial(config.trials, i, 1), memories });
+                        }}
+                      >
+                        <ChevronDown size={18} />
+                      </button>
+                    </div>
+                  </div>
+                  <label>
+                    <span className="field-label">Titre du souvenir {i + 1}</span>
+                    <input
+                      aria-label={`Titre du souvenir ${i + 1}`}
+                      maxLength={40}
+                      value={config.memories[i]?.title ?? ""}
+                      onChange={(e) =>
+                        update({
+                          memories: config.memories.map((m, j) =>
+                            j === i ? { ...m, title: e.target.value } : m,
+                          ),
+                        })
+                      }
+                    />
+                  </label>
+                  <label>
+                    <span className="field-label">Anecdote {i + 1}</span>
+                    <textarea
+                      aria-label={`Anecdote ${i + 1}`}
+                      maxLength={140}
+                      value={config.memories[i]?.text ?? ""}
+                      onChange={(e) =>
+                        update({
+                          memories: config.memories.map((m, j) =>
+                            j === i ? { ...m, text: e.target.value } : m,
+                          ),
+                        })
+                      }
+                    />
+                  </label>
+                  <div className="memory-tools">
+                    <button
+                      className="text-button flex items-center gap-1"
+                      onClick={() => {
+                        update({
+                          memories: config.memories.map((m, j) =>
+                            j === i ? { ...m, text: embellish(m.text, variant) } : m,
+                          ),
+                        });
+                        setVariant((v) => v + 1);
+                      }}
+                    >
+                      <WandSparkles size={12} /> Embellir le texte
+                    </button>
+                    <span>{config.memories[i]?.text.length ?? 0}/140</span>
+                  </div>
+                </div>
+              ))}
+              {config.trials.includes("arcanes") && (
+                <details className="mt-7">
+                  <summary className="text-primary text-sm cursor-pointer">
+                    Personnaliser les 4 questions des Arcanes
+                  </summary>
+                  {config.quiz.map((q, i) => (
+                    <div className="memory-editor" key={i}>
+                      <label>
+                        <span className="field-label">Question {i + 1}</span>
+                        <input
+                          maxLength={90}
+                          value={q.question}
+                          onChange={(e) =>
+                            update({
+                              quiz: config.quiz.map((v, j) =>
+                                i === j ? { ...v, question: e.target.value } : v,
+                              ),
+                            })
+                          }
+                        />
+                      </label>
+                      {q.choices.map((c, ci) => (
+                        <div className="flex items-center gap-2 mb-2" key={ci}>
+                          <input
+                            type="radio"
+                            className="w-4 h-4 shrink-0 accent-primary"
+                            name={`correct-${i}`}
+                            aria-label={`Bonne réponse ${ci + 1} de la question ${i + 1}`}
+                            checked={q.correct === ci}
+                            onChange={() =>
+                              update({
+                                quiz: config.quiz.map((v, j) =>
+                                  i === j ? { ...v, correct: ci } : v,
+                                ),
+                              })
+                            }
+                          />
+                          <input
+                            aria-label={`Réponse ${ci + 1} de la question ${i + 1}`}
+                            value={c}
+                            maxLength={40}
+                            onChange={(e) =>
+                              update({
+                                quiz: config.quiz.map((v, j) =>
+                                  i === j
+                                    ? {
+                                        ...v,
+                                        choices: v.choices.map((a, k) =>
+                                          ci === k ? e.target.value : a,
+                                        ),
+                                      }
+                                    : v,
+                                ),
+                              })
+                            }
+                          />
+                        </div>
+                      ))}
+                      <label>
+                        <span className="field-label">Indice {i + 1}</span>
+                        <input
+                          value={q.hint}
+                          maxLength={80}
+                          onChange={(e) =>
+                            update({
+                              quiz: config.quiz.map((v, j) =>
+                                i === j ? { ...v, hint: e.target.value } : v,
+                              ),
+                            })
+                          }
+                        />
+                      </label>
+                    </div>
+                  ))}
+                </details>
+              )}
+            </>
+          )}
+          {chapter === 2 && (
+            <>
+              <h2>Le gardien final</h2>
+              <p className="intro">
+                Choisissez celui qui protège le dernier chapitre de votre récit. Vos scores
+                détermineront votre puissance face à lui.
+              </p>
+              <div className="boss-choices">
+                {BOSSES.map((b) => (
+                  <button
+                    className={`boss-choice ${config.boss === b.id ? "selected" : ""}`}
+                    aria-pressed={config.boss === b.id}
+                    key={b.id}
+                    onClick={() => update({ boss: b.id })}
+                  >
+                    <BossArt kind={b.id} />
+                    <span className="overline">{b.subtitle}</span>
+                    <h3>{b.title}</h3>
+                    <p>{b.description}</p>
+                  </button>
+                ))}
+              </div>
+              <label className="field-group block">
+                <span className="field-label">Votre message de victoire</span>
+                <textarea
+                  aria-label="Votre message de victoire"
+                  className="min-h-36"
+                  maxLength={400}
+                  value={config.victoryMessage}
+                  onChange={(e) => update({ victoryMessage: e.target.value })}
+                />
+              </label>
+              <span className="field-label">La récompense qui attend votre proche</span>
+              <div className="flex flex-wrap gap-2 mb-3">
+                {REWARDS.map((r) => (
+                  <button
+                    key={r}
+                    className={`text-xs px-3 py-2 border rounded ${r === config.reward ? "border-primary text-primary" : "text-muted-foreground"}`}
+                    onClick={() => update({ reward: r })}
+                  >
+                    {r}
+                  </button>
+                ))}
+              </div>
+              <input
+                aria-label="Récompense personnalisée"
+                value={config.reward}
+                maxLength={50}
+                onChange={(e) => update({ reward: e.target.value })}
+              />
+            </>
+          )}
+          {chapter === 3 && (
+            <>
+              <h2>Scellement & partage</h2>
+              <p className="intro">
+                Relisez le récit avant de l'offrir. Votre aventure est prête, votre proche n'aura
+                qu'à ouvrir le lien.
+              </p>
+              <div className="summary-row">
+                <span>Les héros</span>
+                <strong>
+                  {config.h1.name} & {config.h2.name}
+                </strong>
+              </div>
+              <div className="summary-row">
+                <span>Le lien</span>
+                <strong>{BONDS.find((b) => b.id === config.bond)?.label}</strong>
+              </div>
+              {config.trials.map((id, i) => (
+                <div className="summary-row" key={id}>
+                  <span>Épreuve {i + 1}</span>
+                  <strong className="text-right">{TRIALS.find((t) => t.id === id)?.title}</strong>
+                </div>
+              ))}
+              <div className="summary-row">
+                <span>Le gardien</span>
+                <strong className="text-right">
+                  {BOSSES.find((b) => b.id === config.boss)?.title}
+                </strong>
+              </div>
+              <p className="share-info mt-6">
+                Le lien contient votre récit, sans compte ni serveur. Copiez-le en entier, y compris
+                la longue partie après #. Seules les personnes à qui vous le transmettez pourront
+                découvrir votre cadeau ; elles pourront aussi le retransmettre.
+              </p>
+              <button
+                className="rpg-button mt-3 w-full"
+                disabled={
+                  config.trials.length !== 3 || !config.h1.name.trim() || !config.h2.name.trim()
+                }
+                onClick={() => void copy()}
+              >
+                {status.includes("copié") ? <Check size={15} /> : <Copy size={15} />}{" "}
+                {status.includes("copié") ? "Lien copié !" : "Sceller & copier le lien"}
+              </button>
+              {status && (
+                <p role="status" className="share-status">
+                  {status}
+                </p>
+              )}
+              {share && (
+                <label className="block mt-3">
+                  <span className="field-label">Lien de votre chronique</span>
+                  <input
+                    aria-label="Lien de votre chronique"
+                    readOnly
+                    value={share}
+                    onFocus={(e) => e.target.select()}
+                  />
+                </label>
+              )}
+              <Link to="/aventure" className="rpg-button rpg-outline mt-3 w-full">
+                Jouer notre chronique <ArrowRight size={14} />
+              </Link>
+              <button
+                className="text-button mt-5 flex items-center gap-2"
+                onClick={() => {
+                  if (window.confirm("Remplacer votre chronique par l'exemple de Thomas & Léa ?")) {
+                    onChange(DEFAULT_CONFIG);
+                    setShare("");
+                    setChapter(0);
+                  }
+                }}
+              >
+                <RotateCcw size={12} />
+                Reprendre le scénario d'exemple
+              </button>
+            </>
+          )}
+          {chapter < 3 && (
+            <div className="chapter-bottom">
+              <button
+                className="rpg-button rpg-outline"
+                onClick={() => setChapter((c) => Math.max(0, c - 1))}
+                disabled={chapter === 0}
+              >
+                <ArrowLeft size={13} />
+                Précédent
+              </button>
+              <button
+                className="rpg-button"
+                disabled={!canContinue}
+                onClick={() => {
+                  sfx.click();
+                  setChapter((c) => c + 1);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+              >
+                Chapitre suivant <ArrowRight size={13} />
+              </button>
+            </div>
+          )}
+        </section>
+        <aside className="hero-preview rpg-panel">
+          <span className="overline">Votre légende prend vie</span>
+          <div className="preview-scene">
+            <WorldArt compact />
+            <div className="preview-heroes">
+              <HeroArt hero={config.h1} size={chapter === 0 && heroIndex === 0 ? 105 : 85} />
+              <HeroArt hero={config.h2} size={chapter === 0 && heroIndex === 1 ? 105 : 85} />
+            </div>
+          </div>
+          <h3>
+            {config.h1.name || "Héros 1"} & {config.h2.name || "Héros 2"}
+          </h3>
+          <span className="overline">
+            {BONDS.find((b) => b.id === config.bond)?.label} · 3 épreuves
+          </span>
+          <p>
+            Chaque détail vous rapproche d'une aventure unique. Vos mots seront le véritable trésor
+            de cette quête.
+          </p>
+          <div className="mt-5 pt-4 border-t border-border text-left">
+            <span className="overline">Le récit, en un regard</span>
+            {config.memories.map((m, i) => (
+              <p key={i} className="!block !text-xs">
+                0{i + 1} · {m.title}
+              </p>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}
+function Choice<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: { id: T; label: string }[];
+  onChange: (v: T) => void;
+}) {
+  return (
+    <label>
+      <span className="field-label">{label}</span>
+      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value as T)}>
+        {options.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+function Swatches({
+  label,
+  colors,
+  value,
+  onChange,
+}: {
+  label: string;
+  colors: string[];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <div>
+      <span className="field-label">{label}</span>
+      <div className="color-row">
+        {colors.map((c, i) => (
+          <button
+            key={c}
+            className="color-swatch"
+            aria-label={`${label} ${i + 1}`}
+            aria-pressed={c === value}
+            style={{ background: c }}
+            onClick={() => onChange(c)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

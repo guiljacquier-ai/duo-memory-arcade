@@ -1,29 +1,25 @@
-# Welcome to your Lovable project
+# CHRONIQUES À DEUX
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+A French, mobile-first narrative RPG gift: two illustrated heroes, three selected trials, personal memories and a two-phase final guardian.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+bun run test --maxWorkers=2
 ```
 
-## Built with
+## Structure
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+- `/`: narrative overview and quick launch.
+- `/atelier`: four creation chapters, live hero editor and sharing.
+- `/aventure`: immersive play using the local creation.
+- `/play/$id#payload`: autonomous gift link, playable on another device without accounts or a server. Keep the entire hash when sharing.
+- `src/lib/chroniques.ts`: configuration, examples, normalization, power and rank.
+- `src/lib/trial-rules.ts`: scores and seeded maze generation.
+- `src/lib/combat-rules.ts`: boss phases, timing and defense outcomes.
+- `src/components/chroniques/trials`: six separate gameplay modules.
+- `src/components/chroniques/Art.tsx`: original SVG landscapes, pixel heroes and bosses.
+
+Editing drafts live in localStorage. Shared links contain the story itself; recipients may forward them. There is no backend or remote AI. Text embellishment and audio synthesis work locally. Victory cards use HTML canvas and PNG downloads, with the mobile share sheet when supported.

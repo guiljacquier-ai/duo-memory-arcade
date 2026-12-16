@@ -30,8 +30,11 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- JOUEUR 2 is a client-only app: game config lives in React state + localStorage (key in src/lib/joueur2.ts); shared creations use an autonomous URL hash plus a local fallback, with no backend.
-- Sound effects are synthesized with Web Audio in src/lib/sfx.ts; no audio files.
-- The souvenir card is drawn on a canvas in src/lib/souvenir-card.ts; no screenshot library.
-- Les 3 niveaux sont choisis parmi 9 mini-jeux dans components/joueur2/MiniGames.tsx ; leurs scores déterminent l’ATK utilisée par les deux boss tactiles de components/joueur2/BossArena.tsx.
-- Visual style is soft/warm (rounded cards, diffuse shadows, no thick black borders); keep illustrations as smooth SVG, not pixel art.
+- The client-only Chronicle model lives in src/lib/chroniques.ts; browser state/localStorage holds editing drafts and autonomous /play/$id hash links carry shared creations without a backend.
+- The three spaces are file routes /, /atelier and /aventure; /play/$id preserves gift links and uses the same Game orchestrator.
+- Original RPG illustrations and detailed no-photo heroes are SVG in components/chroniques/Art.tsx; their shared semantic palette lives in styles.css.
+- Each of the six trials has a separate module under components/chroniques/trials and a paused, visibility-aware clock; scoring and generated maps live in lib/trial-rules.ts to permit unit tests.
+- The Game orchestrator always briefs before each trial, then unlocks its memory; weighted power is computed once from the three scores for both two-phase bosses.
+- Boss timing/defense rules live in lib/combat-rules.ts; both bosses share BossBattle with distinct telegraphs and mechanics.
+- Sound and optional ambient music are synthesized with Web Audio in lib/sfx.ts after the user enables sound; no audio assets.
+- The downloadable victory card is drawn on canvas in lib/souvenir-card.ts, using PNG blobs and mobile share with a download fallback.

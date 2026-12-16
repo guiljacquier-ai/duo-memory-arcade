@@ -10,11 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtelierRouteImport } from './routes/atelier'
+import { Route as AventureRouteImport } from './routes/aventure'
 import { Route as PlayIdRouteImport } from './routes/play.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtelierRoute = AtelierRouteImport.update({
+  id: '/atelier',
+  path: '/atelier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AventureRoute = AventureRouteImport.update({
+  id: '/aventure',
+  path: '/aventure',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlayIdRoute = PlayIdRouteImport.update({
@@ -25,27 +37,35 @@ const PlayIdRoute = PlayIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/atelier': typeof AtelierRoute
+  '/aventure': typeof AventureRoute
   '/play/$id': typeof PlayIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/atelier': typeof AtelierRoute
+  '/aventure': typeof AventureRoute
   '/play/$id': typeof PlayIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/atelier': typeof AtelierRoute
+  '/aventure': typeof AventureRoute
   '/play/$id': typeof PlayIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/play/$id'
+  fullPaths: '/' | '/atelier' | '/aventure' | '/play/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/play/$id'
-  id: '__root__' | '/' | '/play/$id'
+  to: '/' | '/atelier' | '/aventure' | '/play/$id'
+  id: '__root__' | '/' | '/atelier' | '/aventure' | '/play/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtelierRoute: typeof AtelierRoute
+  AventureRoute: typeof AventureRoute
   PlayIdRoute: typeof PlayIdRoute
 }
 
@@ -56,6 +76,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atelier': {
+      id: '/atelier'
+      path: '/atelier'
+      fullPath: '/atelier'
+      preLoaderRoute: typeof AtelierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aventure': {
+      id: '/aventure'
+      path: '/aventure'
+      fullPath: '/aventure'
+      preLoaderRoute: typeof AventureRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/play/$id': {
@@ -70,6 +104,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtelierRoute: AtelierRoute,
+  AventureRoute: AventureRoute,
   PlayIdRoute: PlayIdRoute,
 }
 export const routeTree = rootRouteImport

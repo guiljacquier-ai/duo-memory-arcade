@@ -30,14 +30,19 @@ export function decodeGame(payload: string): Chronicle | null {
 
 export function createShareUrl(config: Chronicle, id = createCreationId()): string {
   const normalized = normalizeConfig(config);
-  try { localStorage.setItem(`${SAVE_PREFIX}${id}`, JSON.stringify(normalized)); } catch { /* The autonomous hash remains available. */ }
+  try {
+    localStorage.setItem(`${SAVE_PREFIX}${id}`, JSON.stringify(normalized));
+  } catch {
+    /* The autonomous hash remains available. */
+  }
   return `${window.location.origin}/play/${id}#${encodeGame(normalized)}`;
 }
 
 export function loadSharedGame(id: string, payload: string): Chronicle | null {
   if (payload) return decodeGame(payload);
   try {
-    const saved = localStorage.getItem(`${SAVE_PREFIX}${id}`);
+    const saved =
+      localStorage.getItem(`${SAVE_PREFIX}${id}`) ?? localStorage.getItem(`joueur2-creation-${id}`);
     return saved ? normalizeConfig(JSON.parse(saved)) : null;
   } catch {
     return null;
