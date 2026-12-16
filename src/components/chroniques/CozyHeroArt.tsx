@@ -480,7 +480,11 @@ export function CozyHeroArt({
           </g>
         )}
         {glasses !== "none" && (
-          <g fill="none" stroke="var(--art-metal)" strokeWidth={glasses === "fines" ? 0.9 : 1.4}>
+          <g
+            fill="none"
+            stroke="color-mix(in oklab, var(--art-front) 45%, black)"
+            strokeWidth={glasses === "fines" ? 1.3 : 1.9}
+          >
             {glasses === "rondes" ? (
               <>
                 <circle cx="36" cy="36" r="6" />
@@ -488,12 +492,10 @@ export function CozyHeroArt({
               </>
             ) : (
               <>
-                <rect x="30" y="31" width="12" height="10" rx="2" />
-                <rect x="46" y="31" width="12" height="10" rx="2" />
+                <path d="M30 31H42V41H30ZM46 31H58V41H46Z" strokeLinejoin="round" />
               </>
             )}
             <path d="M42 35Q44 34 46 35M27 33L30 34M58 34L61 33" />
-            <path d="M32 33L35 32M48 33L51 32" stroke="var(--art-mist)" strokeWidth=".6" />
           </g>
         )}
         {accessory === "echarpe" && (

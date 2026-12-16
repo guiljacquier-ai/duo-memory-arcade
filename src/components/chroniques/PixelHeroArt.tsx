@@ -21,7 +21,7 @@ function pixelate(ctx: CanvasRenderingContext2D, w: number, h: number) {
       if (was(o + 3) < 250 || around.some((n) => was(n + 3) < 250)) continue;
       for (let c = 0; c < 3; c++) {
         const blur = around.reduce((sum, n) => sum + was(n + c), 0) / 4;
-        px[o + c] = Math.max(0, Math.min(255, was(o + c) + (was(o + c) - blur) * 1.1));
+        px[o + c] = Math.max(0, Math.min(255, was(o + c) + (was(o + c) - blur) * 0.45));
       }
     }
   }
@@ -110,6 +110,8 @@ export function PixelHeroArt({
     copy.querySelectorAll("[data-soft]").forEach((node) => node.remove());
     copy.removeAttribute("class");
     copy.querySelectorAll("[filter]").forEach((node) => node.removeAttribute("filter"));
+    // Hard-edged shapes: no anti-aliasing to smear eyes, glasses or seams.
+    copy.setAttribute("shape-rendering", "crispEdges");
     copy.setAttribute("width", "88");
     copy.setAttribute("height", "106");
     const markup = new XMLSerializer()
