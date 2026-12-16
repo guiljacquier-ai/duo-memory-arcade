@@ -4,9 +4,11 @@ import type { BossId, Hero, TrialId } from "@/lib/chroniques";
 export function WorldArt({
   className = "",
   compact = false,
+  cozy = false,
 }: {
   className?: string;
   compact?: boolean;
+  cozy?: boolean;
 }) {
   const id = useId().replaceAll(":", "");
   return (
@@ -30,6 +32,16 @@ export function WorldArt({
         <linearGradient id={`${id}path`} x2="0" y2="1">
           <stop stopColor="var(--art-sunset)" />
           <stop offset="1" stopColor="var(--art-copper)" stopOpacity=".15" />
+        </linearGradient>
+        <linearGradient id={`${id}canopy`} x2=".4" y2="1">
+          <stop stopColor="var(--art-leaf-light)" />
+          <stop offset=".5" stopColor="var(--art-tree)" />
+          <stop offset="1" stopColor="var(--art-front)" />
+        </linearGradient>
+        <linearGradient id={`${id}haze`} x2="0" y2="1">
+          <stop stopColor="var(--art-mist)" stopOpacity="0" />
+          <stop offset=".5" stopColor="var(--art-mist)" stopOpacity=".3" />
+          <stop offset="1" stopColor="var(--art-mist)" stopOpacity="0" />
         </linearGradient>
       </defs>
       <rect width="800" height="620" fill={`url(#${id}sky)`} />
@@ -87,10 +99,36 @@ export function WorldArt({
         })}
       </g>
       <path d="M0 390 Q210 339 400 386 Q590 320 800 392V620H0Z" fill="var(--art-ground)" />
+      {cozy && <rect y="240" width="800" height="150" fill={`url(#${id}haze)`} />}
       <path
         d="M483 364 520 364 449 437 535 487 658 620H236L377 490 360 441Z"
         fill={`url(#${id}path)`}
       />
+      {cozy && (
+        <g>
+          <path
+            d="M480 372 370 441 390 482 260 610M524 376 459 433 546 481 656 610"
+            fill="none"
+            stroke="var(--art-sun)"
+            strokeWidth="5"
+            opacity=".28"
+          />
+          {Array.from({ length: 22 }, (_, i) => {
+            const y = 390 + i * 9,
+              x = 445 + Math.sin(i * 1.7) * (12 + i * 2);
+            return (
+              <path
+                key={i}
+                d={`M${x} ${y}h${6 + i}l5 4h-${8 + i}Z`}
+                fill={i % 2 ? "var(--art-mist)" : "var(--art-trunk)"}
+                opacity=".24"
+              />
+            );
+          })}
+          <ellipse cx="438" cy="493" rx="110" ry="16" fill="var(--art-front)" opacity=".2" />
+          <ellipse cx="478" cy="343" rx="82" ry="74" fill={`url(#${id}glow)`} />
+        </g>
+      )}
       <g transform="translate(450 268)">
         <path d="M-34 99V24H-27V10H-13V0H25V10H40V24H47V99H25V30H-13V99Z" fill="var(--art-stone)" />
         <path
@@ -109,7 +147,7 @@ export function WorldArt({
         <rect x="-63" y="81" width="21" height="23" fill="var(--art-stone)" />
         <rect x="56" y="90" width="30" height="15" fill="var(--art-stone)" />
       </g>
-      <g fill="var(--art-tree)">
+      <g fill={cozy ? `url(#${id}canopy)` : "var(--art-tree)"}>
         {[
           [-12, 160, 2.7],
           [97, 225, 1.9],
@@ -120,6 +158,15 @@ export function WorldArt({
           <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>
             <path d="M0-85 -15-58 -9-58 -29-32 -18-32 -45 0H-27L-60 32H60L27 0H45L18-32H29L9-58H15Z" />
             <path d="M-4 20H5V86H-4Z" fill="var(--art-trunk)" />
+            {cozy && (
+              <path
+                d="M-1 24V80M-22-22H-9M-36 13H-18M5-50H14M14-15H29M21 25H43"
+                fill="none"
+                stroke="var(--art-sun)"
+                strokeWidth="2"
+                opacity=".28"
+              />
+            )}
             <path
               d="M-32 4 -9 4M3-52 18-31M9 29 39 29"
               stroke="var(--art-leaf-light)"
@@ -161,6 +208,32 @@ export function WorldArt({
         <path d="M0 529 57 501 117 521 154 505 237 565 311 584 330 620H0Z" />
         <path d="M800 489 735 482 683 515 626 516 591 573 512 592 490 620H800Z" />
       </g>
+      {cozy && (
+        <g>
+          {Array.from({ length: 34 }, (_, i) => {
+            const x = i % 2 ? 40 + ((i * 43) % 270) : 560 + ((i * 29) % 220);
+            const y = 405 + ((i * 31) % 115);
+            return (
+              <g key={i} transform={`translate(${x} ${y})`}>
+                <path
+                  d="M0 14 -7 2 -2 4 0-5 3 5 9 0 4 14Z"
+                  fill={i % 3 ? "var(--art-leaf-light)" : "var(--art-emerald)"}
+                  opacity=".65"
+                />
+                {i % 4 === 0 && (
+                  <path d="M-3 1V-3H1V-6H5V-2H8V2H4V5H0V1Z" fill="var(--art-bloom)" />
+                )}
+              </g>
+            );
+          })}
+          <g transform="translate(590 398)">
+            <path d="M-5 8H6V49H-5Z" fill="var(--art-trunk)" />
+            <path d="M-23 1H23L30 9 23 17H-23Z" fill="var(--art-copper)" />
+            <path d="M-15 7H12M5 3 13 9 5 14" stroke="var(--art-sun)" strokeWidth="2" fill="none" />
+          </g>
+          <circle cx="485" cy="230" r="205" fill={`url(#${id}glow)`} opacity=".45" />
+        </g>
+      )}
       <g fill="var(--art-stone)">
         <path d="M73 465H102V435H119V418H139V470H171V490H68Z" />
         <path d="M681 411H704V397H721V446H745V457H674Z" />
@@ -185,11 +258,14 @@ export function HeroArt({
   hero,
   size = 140,
   className = "",
+  cozy = false,
 }: {
   hero: Hero;
   size?: number;
   className?: string;
+  cozy?: boolean;
 }) {
+  const id = useId().replaceAll(":", "");
   const {
     skin,
     hairColor: hair,
@@ -215,6 +291,15 @@ export function HeroArt({
       aria-label={`Personnage de ${hero.name}`}
       shapeRendering="crispEdges"
     >
+      {cozy && (
+        <defs>
+          <linearGradient id={`${id}heroLight`} x2="1" y2=".6">
+            <stop stopColor="var(--art-sun)" stopOpacity=".32" />
+            <stop offset=".45" stopColor="var(--art-sun)" stopOpacity="0" />
+            <stop offset="1" stopColor="var(--art-front)" stopOpacity=".18" />
+          </linearGradient>
+        </defs>
+      )}
       <ellipse cx="40" cy="92" rx="25" ry="3" fill="var(--art-front)" opacity=".6" />
       {accessory === "sac" && <path d="M17 52H65V79H17Z" fill="var(--art-copper)" />}
       {["cape", "mage", "explorateur"].includes(outfit) && (
@@ -306,7 +391,26 @@ export function HeroArt({
         strokeWidth="1"
       />
       <path d="M39 39H42V43H38" fill="none" stroke="var(--art-copper)" opacity=".6" />
-      <path d="M34 46H46V48H34Z" fill="var(--art-mouth)" />
+      <path
+        d={cozy ? "M34 45H37V47H44V45H47V48H44V50H37V48H34Z" : "M34 46H46V48H34Z"}
+        fill="var(--art-mouth)"
+      />
+      {cozy && (
+        <g>
+          <path d="M24 40H30V43H24ZM50 40H56V43H50Z" fill="var(--art-coral)" opacity=".3" />
+          <path
+            d="M28 15H52V19H60V27H63V42H59V49H52V54H28V50H21V43H17V27H21V19H28Z"
+            fill={`url(#${id}heroLight)`}
+          />
+          <path
+            d="M23 54V70M26 54H31M58 61V72"
+            fill="none"
+            stroke="var(--art-sun)"
+            strokeWidth="2"
+            opacity=".35"
+          />
+        </g>
+      )}
       {freckles && (
         <path d="M26 41h2v2h-2Zm5 1h2v2h-2Zm17 0h2v2h-2Zm5-1h2v2h-2Z" fill="var(--art-copper)" />
       )}

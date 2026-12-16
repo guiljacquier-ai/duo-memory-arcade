@@ -154,7 +154,10 @@ export function Atelier({
         ))}
       </nav>
       <div className="atelier-layout">
-        <section className="atelier-form rpg-panel reveal" key={chapter}>
+        <section
+          className={`atelier-form rpg-panel reveal ${chapter === 3 ? "sealing-chapter" : ""}`}
+          key={chapter}
+        >
           {chapter === 0 && (
             <>
               <h2>Le lien & les héros</h2>
@@ -715,89 +718,120 @@ export function Atelier({
           )}
           {chapter === 3 && (
             <>
-              <h2>Scellement & partage</h2>
-              <p className="intro">
-                Relisez le récit avant de l'offrir. Votre aventure est prête, votre proche n'aura
-                qu'à ouvrir le lien.
-              </p>
-              <div className="summary-row">
-                <span>Les héros</span>
-                <strong>
-                  {config.h1.name} & {config.h2.name}
-                </strong>
-              </div>
-              <div className="summary-row">
-                <span>Le lien</span>
-                <strong>{BONDS.find((b) => b.id === config.bond)?.label}</strong>
-              </div>
-              {config.trials.map((id, i) => (
-                <div className="summary-row" key={id}>
-                  <span>Épreuve {i + 1}</span>
-                  <strong className="text-right">{TRIALS.find((t) => t.id === id)?.title}</strong>
-                </div>
-              ))}
-              <div className="summary-row">
-                <span>Le gardien</span>
-                <strong className="text-right">
-                  {BOSSES.find((b) => b.id === config.boss)?.title}
-                </strong>
-              </div>
-              <p className="share-info mt-6">
-                En scellant, votre récit et ses photos sont enregistrés en ligne et reçoivent un
-                lien court, sans compte à créer. Seules les personnes à qui vous le transmettez
-                pourront découvrir votre cadeau ; elles pourront aussi le retransmettre. Une
-                chronique scellée ne change plus : modifiez puis scellez à nouveau pour obtenir un
-                nouveau lien.
-              </p>
-              <button
-                className="rpg-button mt-3 w-full"
-                disabled={
-                  sealing ||
-                  config.trials.length !== 3 ||
-                  !config.h1.name.trim() ||
-                  !config.h2.name.trim()
-                }
-                onClick={() => void copy()}
-              >
-                {status.includes("copié") ? <Check size={15} /> : <Copy size={15} />}{" "}
-                {sealing
-                  ? "Scellement en cours…"
-                  : status.includes("copié")
-                    ? "Lien copié !"
-                    : "Sceller & copier le lien"}
-              </button>
-              {status && (
-                <p role="status" className="share-status">
-                  {status}
+              <div className="seal-heading">
+                <span className="seal-emblem" aria-hidden="true">
+                  <Gift size={25} />
+                </span>
+                <span className="overline">04 · Un cadeau qui ne ressemble qu’à vous</span>
+                <h2>Scellement & partage</h2>
+                <p className="intro">
+                  Vos héros, vos souvenirs, vos mots. Scellez cette aventure unique pour l’offrir à
+                  votre proche.
                 </p>
-              )}
-              {share && (
-                <label className="block mt-3">
-                  <span className="field-label">Lien de votre chronique</span>
-                  <input
-                    aria-label="Lien de votre chronique"
-                    readOnly
-                    value={share}
-                    onFocus={(e) => e.target.select()}
-                  />
-                </label>
-              )}
-              <Link to="/aventure" className="rpg-button rpg-outline mt-3 w-full">
-                Jouer notre chronique <ArrowRight size={14} />
-              </Link>
-              <button
-                className="text-button mt-5 flex items-center gap-2"
-                onClick={() => {
-                  if (window.confirm("Remplacer votre chronique par l'exemple de Thomas & Léa ?")) {
-                    onChange(DEFAULT_CONFIG);
-                    setShare("");
-                    setChapter(0);
+              </div>
+              <section className="seal-keepsake" aria-labelledby="seal-summary-title">
+                <div className="seal-duo" aria-hidden="true">
+                  <HeroArt hero={config.h1} size={54} cozy />
+                  <HeroArt hero={config.h2} size={54} cozy />
+                </div>
+                <span className="overline" id="seal-summary-title">
+                  Votre chronique, prête à offrir
+                </span>
+                <div className="summary-row">
+                  <span>Les héros</span>
+                  <strong>
+                    {config.h1.name} & {config.h2.name}
+                  </strong>
+                </div>
+                <div className="summary-row">
+                  <span>Le lien</span>
+                  <strong>{BONDS.find((b) => b.id === config.bond)?.label}</strong>
+                </div>
+                {config.trials.map((id, i) => (
+                  <div className="summary-row" key={id}>
+                    <span>Épreuve {i + 1}</span>
+                    <strong className="text-right">{TRIALS.find((t) => t.id === id)?.title}</strong>
+                  </div>
+                ))}
+                <div className="summary-row">
+                  <span>Le gardien</span>
+                  <strong className="text-right">
+                    {BOSSES.find((b) => b.id === config.boss)?.title}
+                  </strong>
+                </div>
+                <p className="seal-epilogue">
+                  <Gift size={16} aria-hidden="true" />
+                  Après la victoire, votre message et votre récompense se révèlent : le dernier
+                  trésor de votre cadeau.
+                </p>
+              </section>
+              <div className="share-info seal-guide">
+                <p>
+                  <strong>Scellez.</strong> Le récit et les photos sont enregistrés en ligne. Un
+                  lien court est créé, sans inscription.
+                </p>
+                <p>
+                  <strong>Offrez.</strong> Envoyez ce lien à votre proche. Toute personne qui le
+                  reçoit peut ouvrir le cadeau et le retransmettre.
+                </p>
+                <p>
+                  <strong>Un souvenir préservé.</strong> Le lien scellé reste inchangé. Pour une
+                  nouvelle version, modifiez puis scellez à nouveau.
+                </p>
+              </div>
+              <div className="seal-actions">
+                <button
+                  className="rpg-button rpg-cta w-full"
+                  disabled={
+                    sealing ||
+                    config.trials.length !== 3 ||
+                    !config.h1.name.trim() ||
+                    !config.h2.name.trim()
                   }
-                }}
-              >
-                <RotateCcw size={12} />
-                Reprendre le scénario d'exemple
-              </button>
+                  onClick={() => void copy()}
+                >
+                  {status.includes("copié") ? <Check size={15} /> : <Copy size={15} />}{" "}
+                  {sealing
+                    ? "Scellement en cours…"
+                    : status.includes("copié")
+                      ? "Lien copié !"
+                      : "Sceller & copier le lien"}
+                </button>
+                {status && (
+                  <p role="status" className="share-status">
+                    {status}
+                  </p>
+                )}
+                {share && (
+                  <label className="block mt-3">
+                    <span className="field-label">Lien de votre chronique</span>
+                    <input
+                      aria-label="Lien de votre chronique"
+                      readOnly
+                      value={share}
+                      onFocus={(e) => e.target.select()}
+                    />
+                  </label>
+                )}
+                <Link to="/aventure" className="rpg-button rpg-outline mt-3 w-full">
+                  Jouer notre chronique <ArrowRight size={14} />
+                </Link>
+                <button
+                  className="text-button seal-reset"
+                  onClick={() => {
+                    if (
+                      window.confirm("Remplacer votre chronique par l'exemple de Thomas & Léa ?")
+                    ) {
+                      onChange(DEFAULT_CONFIG);
+                      setShare("");
+                      setChapter(0);
+                    }
+                  }}
+                >
+                  <RotateCcw size={12} />
+                  Reprendre le scénario d'exemple
+                </button>
+              </div>
             </>
           )}
           {chapter < 3 && (
@@ -826,11 +860,11 @@ export function Atelier({
         </section>
         <aside className="hero-preview rpg-panel">
           <span className="overline">Votre légende prend vie</span>
-          <div className="preview-scene">
-            <WorldArt compact />
+          <div className="preview-scene atelier-cozy-scene">
+            <WorldArt compact cozy />
             <div className="preview-heroes">
-              <HeroArt hero={config.h1} size={chapter === 0 && heroIndex === 0 ? 105 : 85} />
-              <HeroArt hero={config.h2} size={chapter === 0 && heroIndex === 1 ? 105 : 85} />
+              <HeroArt hero={config.h1} size={chapter === 0 && heroIndex === 0 ? 105 : 85} cozy />
+              <HeroArt hero={config.h2} size={chapter === 0 && heroIndex === 1 ? 105 : 85} cozy />
             </div>
           </div>
           <h3>

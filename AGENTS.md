@@ -35,6 +35,7 @@ use the editor.
 - The three spaces are file routes /, /atelier and /aventure; /play/$id preserves gift links and uses the same Game orchestrator.
 - Original RPG illustrations and detailed no-photo heroes are SVG in components/chroniques/Art.tsx; their shared semantic palette lives in styles.css. Trial vignettes depict each mechanic without a repeated duo; TrialInfo stays outside the Atelier selection button so help never toggles a trial. BossInfo likewise stays outside the boss selection button, and its real-life symbolism follows the chosen bond.
 - Display typography uses the shared Fraunces token; homepage cover avatars stay in normal flow before its text so longer names cannot cause overlap.
+- WorldArt and HeroArt use opt-in `cozy` styling for the Atelier preview and gift recap only, so richer lighting and expressions do not change the game's shared artwork.
 - Homepage review examples must be visibly labelled fictitious until replaced with verified customer testimonials, to avoid misleading visitors.
 - Each of the six trials has a separate module under components/chroniques/trials and a paused, visibility-aware clock; scoring, generated maps and the Veille layout/sentinels live in lib/trial-rules.ts to permit unit tests.
 - Atelier memory tabs use the clamped `souvenir` search index; moving a trial also moves its memory and keeps its tab active, so edits survive without scroll jumps.
