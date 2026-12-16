@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,15 +28,17 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project rules
+
 - The Chronicle model lives in src/lib/chroniques.ts; localStorage holds editing drafts. Sealed creations are immutable rows read/written only through the save_chronicle/get_chronicle database functions (no direct table access), so a link id is the only key; /play/demo and legacy hash links load without network.
 - Memory photos are compressed in the browser (lib/photo.ts) and stored as data URLs inside the Chronicle, validated by normalizeConfig, so drafts and sealed rows stay self-contained.
 - The three spaces are file routes /, /atelier and /aventure; /play/$id preserves gift links and uses the same Game orchestrator.
 - Original RPG illustrations and detailed no-photo heroes are SVG in components/chroniques/Art.tsx; their shared semantic palette lives in styles.css. Trial vignettes depict each mechanic without a repeated duo; TrialInfo stays outside the Atelier selection button so help never toggles a trial. BossInfo likewise stays outside the boss selection button, and its real-life symbolism follows the chosen bond.
 - Display typography uses the shared Fraunces token; homepage cover avatars stay in normal flow before its text so longer names cannot cause overlap.
-- WorldArt and HeroArt use opt-in `cozy` styling for the Atelier preview and gift recap only, so richer lighting and expressions do not change the game's shared artwork.
+- WorldArt uses opt-in `cozy` scenery in the Atelier preview; HeroArt uses the same opt-in finish in the Atelier editor, preview and gift recap, so character styling stays consistent without changing game artwork.
 - Homepage review examples must be visibly labelled fictitious until replaced with verified customer testimonials, to avoid misleading visitors.
 - Each of the six trials has a separate module under components/chroniques/trials and a paused, visibility-aware clock; scoring, generated maps and the Veille layout/sentinels live in lib/trial-rules.ts to permit unit tests.
 - Atelier memory tabs use the clamped `souvenir` search index; moving a trial also moves its memory and keeps its tab active, so edits survive without scroll jumps.

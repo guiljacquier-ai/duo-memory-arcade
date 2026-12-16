@@ -202,7 +202,7 @@ export function Atelier({
                 />
               </label>
               <div className="mobile-hero-preview" data-testid="mobile-hero-preview">
-                <HeroArt hero={hero} size={54} />
+                <HeroArt hero={hero} size={54} cozy />
                 <div className="mobile-hero-preview-copy">
                   <span>Aperçu en direct</span>
                   <strong>{hero.name || `Héros ${heroIndex + 1}`}</strong>
@@ -725,8 +725,8 @@ export function Atelier({
                 <span className="overline">04 · Un cadeau qui ne ressemble qu’à vous</span>
                 <h2>Scellement & partage</h2>
                 <p className="intro">
-                  Vos héros, vos souvenirs, vos mots. Scellez cette aventure unique pour l’offrir à
-                  votre proche.
+                  Tout ce qui vous lie, dans une aventure à offrir. Il ne reste qu’à y apposer votre
+                  sceau.
                 </p>
               </div>
               <section className="seal-keepsake" aria-labelledby="seal-summary-title">
@@ -737,6 +737,7 @@ export function Atelier({
                 <span className="overline" id="seal-summary-title">
                   Votre chronique, prête à offrir
                 </span>
+                <p className="seal-dedication">Une aventure à votre image. Un cadeau qui reste.</p>
                 <div className="summary-row">
                   <span>Les héros</span>
                   <strong>
@@ -761,22 +762,25 @@ export function Atelier({
                 </div>
                 <p className="seal-epilogue">
                   <Gift size={16} aria-hidden="true" />
-                  Après la victoire, votre message et votre récompense se révèlent : le dernier
-                  trésor de votre cadeau.
+                  <span>
+                    <strong>Le plus beau trésor, c’est votre attention.</strong>Après la victoire,
+                    votre message et votre récompense se révèlent : une dernière surprise, rien que
+                    pour votre proche.
+                  </span>
                 </p>
               </section>
               <div className="share-info seal-guide">
                 <p>
-                  <strong>Scellez.</strong> Le récit et les photos sont enregistrés en ligne. Un
-                  lien court est créé, sans inscription.
+                  <strong>Scellez.</strong> Votre récit et vos photos réunis dans un lien court,
+                  sans inscription.
                 </p>
                 <p>
-                  <strong>Offrez.</strong> Envoyez ce lien à votre proche. Toute personne qui le
-                  reçoit peut ouvrir le cadeau et le retransmettre.
+                  <strong>Offrez.</strong> Un lien à envoyer, une aventure à découvrir. Partagez-le
+                  avec votre proche uniquement : il peut être retransmis.
                 </p>
                 <p>
-                  <strong>Un souvenir préservé.</strong> Le lien scellé reste inchangé. Pour une
-                  nouvelle version, modifiez puis scellez à nouveau.
+                  <strong>Un souvenir préservé.</strong> Ce cadeau reste tel que vous l’avez scellé.
+                  Une retouche ? Créez un nouveau sceau.
                 </p>
               </div>
               <div className="seal-actions">

@@ -101,13 +101,17 @@ export function WorldArt({
       <path d="M0 390 Q210 339 400 386 Q590 320 800 392V620H0Z" fill="var(--art-ground)" />
       {cozy && <rect y="240" width="800" height="150" fill={`url(#${id}haze)`} />}
       <path
-        d="M483 364 520 364 449 437 535 487 658 620H236L377 490 360 441Z"
+        d={
+          cozy
+            ? "M483 364 Q496 358 520 364 Q469 405 449 437 Q477 465 535 487 Q614 548 658 620H236 Q305 551 377 490 Q348 465 360 441 Q395 400 483 364Z"
+            : "M483 364 520 364 449 437 535 487 658 620H236L377 490 360 441Z"
+        }
         fill={`url(#${id}path)`}
       />
       {cozy && (
         <g>
           <path
-            d="M480 372 370 441 390 482 260 610M524 376 459 433 546 481 656 610"
+            d="M480 372 Q390 409 370 441 Q356 463 390 482 Q309 546 260 610M524 376 Q472 414 459 433 Q487 463 546 481 Q621 549 656 610"
             fill="none"
             stroke="var(--art-sun)"
             strokeWidth="5"
@@ -156,7 +160,13 @@ export function WorldArt({
           [207, 319, 1.1],
         ].map(([x, y, s], i) => (
           <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>
-            <path d="M0-85 -15-58 -9-58 -29-32 -18-32 -45 0H-27L-60 32H60L27 0H45L18-32H29L9-58H15Z" />
+            <path
+              d={
+                cozy
+                  ? "M0-85 Q-11-72-15-58 Q-9-60-9-58 Q-25-45-29-32 Q-21-34-18-32 Q-38-15-45 0 Q-31-3-27 0 Q-49 14-60 32 Q-24 42 0 35 Q30 43 60 32 Q47 13 27 0 Q37 2 45 0 Q36-18 18-32 Q25-30 29-32 Q21-46 9-58 Q13-56 15-58 Q8-75 0-85Z"
+                  : "M0-85 -15-58 -9-58 -29-32 -18-32 -45 0H-27L-60 32H60L27 0H45L18-32H29L9-58H15Z"
+              }
+            />
             <path d="M-4 20H5V86H-4Z" fill="var(--art-trunk)" />
             {cozy && (
               <path
@@ -210,6 +220,18 @@ export function WorldArt({
       </g>
       {cozy && (
         <g>
+          <g fill={`url(#${id}canopy)`}>
+            <path d="M0 433 Q32 396 64 429 Q97 401 128 438 Q167 416 201 452 Q134 468 0 477Z" />
+            <path d="M800 421 Q759 386 719 420 Q680 404 652 444 Q614 422 576 460 Q695 478 800 465Z" />
+          </g>
+          <g fill="none" stroke="var(--art-leaf-light)" strokeWidth="3" opacity=".5">
+            <path d="M18 438 Q42 421 66 440M86 445 Q111 427 137 447M669 441 Q690 422 717 441M741 431 Q765 410 789 432" />
+          </g>
+          <g fill="var(--art-stone-light)" opacity=".35">
+            <ellipse cx="373" cy="474" rx="10" ry="3" />
+            <ellipse cx="503" cy="489" rx="15" ry="4" />
+            <ellipse cx="406" cy="522" rx="18" ry="5" />
+          </g>
           {Array.from({ length: 34 }, (_, i) => {
             const x = i % 2 ? 40 + ((i * 43) % 270) : 560 + ((i * 29) % 220);
             const y = 405 + ((i * 31) % 115);
@@ -289,10 +311,20 @@ export function HeroArt({
       className={`hero-art ${className}`}
       role="img"
       aria-label={`Personnage de ${hero.name}`}
-      shapeRendering="crispEdges"
+      shapeRendering={cozy ? "geometricPrecision" : "crispEdges"}
     >
       {cozy && (
         <defs>
+          <linearGradient id={`${id}skin`} x2=".8" y2="1">
+            <stop stopColor={skin} />
+            <stop offset=".55" stopColor={skin} />
+            <stop offset="1" stopColor="var(--art-copper)" stopOpacity=".55" />
+          </linearGradient>
+          <linearGradient id={`${id}coat`} x2="1" y2=".5">
+            <stop stopColor={coat} />
+            <stop offset=".5" stopColor={coat} />
+            <stop offset="1" stopColor="var(--art-front)" stopOpacity=".8" />
+          </linearGradient>
           <linearGradient id={`${id}heroLight`} x2="1" y2=".6">
             <stop stopColor="var(--art-sun)" stopOpacity=".32" />
             <stop offset=".45" stopColor="var(--art-sun)" stopOpacity="0" />
@@ -300,10 +332,25 @@ export function HeroArt({
           </linearGradient>
         </defs>
       )}
-      <ellipse cx="40" cy="92" rx="25" ry="3" fill="var(--art-front)" opacity=".6" />
+      <ellipse
+        cx="40"
+        cy="92"
+        rx="25"
+        ry={cozy ? 4 : 3}
+        fill="var(--art-front)"
+        opacity={cozy ? ".3" : ".6"}
+      />
       {accessory === "sac" && <path d="M17 52H65V79H17Z" fill="var(--art-copper)" />}
       {["cape", "mage", "explorateur"].includes(outfit) && (
-        <path d="M22 48H59L67 86H12Z" fill={coat} opacity=".8" />
+        <path
+          d={
+            cozy
+              ? "M22 48 Q40 43 59 48 Q59 68 67 86 Q52 91 40 86 Q24 90 12 86 Q21 68 22 48Z"
+              : "M22 48H59L67 86H12Z"
+          }
+          fill={cozy ? `url(#${id}coat)` : coat}
+          opacity=".8"
+        />
       )}
       {long && (
         <path
@@ -321,10 +368,24 @@ export function HeroArt({
       {cut === "chignon" && <path d="M32 3H48V6H52V17H28V7H32Z" fill={hair} />}
       <path d="M25 72H38V91H22V87H25ZM42 72H55V88H59V92H42Z" fill="var(--art-cloth)" />
       <path d="M22 87H38V94H19V91H22ZM42 88H59V91H62V94H42Z" fill="var(--art-trunk)" />
-      <path d="M22 50H58V77H22ZM16 55H23V77H13V62H16ZM58 55H64V62H67V77H58Z" fill={coat} />
+      <path
+        d={
+          cozy
+            ? "M22 51 Q30 47 34 51 Q40 55 46 51 Q52 47 58 51 L59 77 Q40 80 21 77ZM16 55 Q19 51 23 54 L22 77H13 Q12 63 16 55ZM58 54 Q62 52 64 56 Q68 65 67 77H58Z"
+            : "M22 50H58V77H22ZM16 55H23V77H13V62H16ZM58 55H64V62H67V77H58Z"
+        }
+        fill={cozy ? `url(#${id}coat)` : coat}
+      />
       <path d="M13 76H23V82H13ZM58 76H67V82H58Z" fill={skin} />
       <path d="M34 43H46V53H34Z" fill={skin} />
-      <path d="M28 14H52V18H60V27H63V42H59V49H52V54H28V50H21V43H17V27H21V18H28Z" fill={skin} />
+      <path
+        d={
+          cozy
+            ? "M28 16 Q40 11 52 16 Q60 20 60 28 Q64 27 63 36 Q63 42 59 43 Q57 50 51 53 Q40 59 29 53 Q22 49 21 43 Q17 43 17 35 Q16 28 21 28 Q21 20 28 16Z"
+            : "M28 14H52V18H60V27H63V42H59V49H52V54H28V50H21V43H17V27H21V18H28Z"
+        }
+        fill={cozy ? `url(#${id}skin)` : skin}
+      />
       <path d="M21 32H25V43H21ZM55 32H59V43H55Z" fill="var(--art-copper)" opacity=".28" />
       {cut !== "chauve" && (
         <>
@@ -338,7 +399,9 @@ export function HeroArt({
                     ? "M22 7H54V11H63V18H67V30H59V25H21V31H14V18H18V11H22Z"
                     : cut === "boucles"
                       ? "M27 10H49V14H58V19H64V29H58V25H49V22H43V25H34V22H28V27H18V20H22V14H27Z"
-                      : "M27 12H53V16H59V22H62V30H56V24H23V30H18V22H22V16H27Z"
+                      : cozy
+                        ? "M27 14 Q40 8 53 14 Q61 18 62 30L56 29 L55 24 Q38 27 25 22L23 30H18 Q17 20 27 14Z"
+                        : "M27 12H53V16H59V22H62V30H56V24H23V30H18V22H22V16H27Z"
                 }
                 fill={hair}
               />
@@ -392,14 +455,15 @@ export function HeroArt({
       />
       <path d="M39 39H42V43H38" fill="none" stroke="var(--art-copper)" opacity=".6" />
       <path
-        d={cozy ? "M34 45H37V47H44V45H47V48H44V50H37V48H34Z" : "M34 46H46V48H34Z"}
+        d={cozy ? "M34 46 Q40 51 46 46 Q43 52 38 50Z" : "M34 46H46V48H34Z"}
         fill="var(--art-mouth)"
       />
       {cozy && (
         <g>
-          <path d="M24 40H30V43H24ZM50 40H56V43H50Z" fill="var(--art-coral)" opacity=".3" />
+          <ellipse cx="27" cy="42" rx="4" ry="2" fill="var(--art-coral)" opacity=".24" />
+          <ellipse cx="53" cy="42" rx="4" ry="2" fill="var(--art-coral)" opacity=".24" />
           <path
-            d="M28 15H52V19H60V27H63V42H59V49H52V54H28V50H21V43H17V27H21V19H28Z"
+            d="M28 16 Q40 11 52 16 Q60 20 60 28 Q64 27 63 36 Q63 42 59 43 Q57 50 51 53 Q40 59 29 53 Q22 49 21 43 Q17 43 17 35 Q16 28 21 28 Q21 20 28 16Z"
             fill={`url(#${id}heroLight)`}
           />
           <path
@@ -408,6 +472,14 @@ export function HeroArt({
             stroke="var(--art-sun)"
             strokeWidth="2"
             opacity=".35"
+          />
+          <path
+            d="M27 18 Q37 13 48 17M27 57 Q30 66 27 71M52 58 Q49 67 53 71"
+            fill="none"
+            stroke="var(--art-sun)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            opacity=".25"
           />
         </g>
       )}
