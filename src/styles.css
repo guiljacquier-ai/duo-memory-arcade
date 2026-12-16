@@ -1140,12 +1140,87 @@
   font-size: 15px;
   font-weight: 700;
 }
+.memories-section {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid color-mix(in oklab, var(--primary) 55%, var(--border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--primary) 5%, transparent),
+    transparent 90px
+  );
+}
+.memories-heading h3 {
+  margin: 7px 0 8px;
+  color: color-mix(in oklab, var(--foreground) 88%, var(--primary));
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.memories-heading p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.memory-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 20px 0 14px;
+}
+.memory-tab {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 9px 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.memory-tab small {
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--muted-foreground);
+  font-size: 9px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memory-tab[aria-selected="true"] {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 14%, var(--secondary));
+  color: var(--primary);
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+.memory-tab[aria-selected="true"] small {
+  color: var(--foreground);
+}
 .memory-editor {
   padding: 18px;
   border: 1px solid var(--border);
   margin-top: 15px;
   border-radius: 5px;
   background: var(--background);
+}
+.memories-section > .memory-editor {
+  margin-top: 0;
+  border-color: color-mix(in oklab, var(--primary) 32%, var(--border));
 }
 .memory-editor h3 {
   font-size: 22px;
@@ -2231,30 +2306,54 @@
     font-size: 11px;
   }
   .trial-selection {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
   .select-trial .trial-art {
-    height: 150px;
+    height: 92px;
   }
   .select-trial .text {
-    min-height: 0;
-    padding: 16px 18px 18px;
+    min-height: 106px;
+    padding: 11px 10px 12px;
   }
   .select-trial h3 {
-    font-size: 23px;
-    line-height: 1.25;
+    font-size: 16px;
+    line-height: 1.22;
   }
   .select-trial p {
-    font-size: 12px;
-    line-height: 1.5;
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.4;
   }
   .order-badge {
-    top: 11px;
-    left: 11px;
+    top: 7px;
+    left: 7px;
     width: 32px;
     height: 32px;
-    font-size: 16px;
+    font-size: 15px;
+  }
+  .memories-section {
+    margin-top: 24px;
+    padding-top: 22px;
+  }
+  .memories-heading h3 {
+    font-size: 23px;
+  }
+  .memory-tabs {
+    gap: 6px;
+    margin: 16px 0 12px;
+  }
+  .memory-tab {
+    min-height: 48px;
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+  .memory-tab small {
+    display: none;
+  }
+  .memory-editor {
+    margin-top: 0;
+    padding: 15px;
   }
   .game-screen {
     padding: 15px 13px;

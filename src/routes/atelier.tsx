@@ -1,8 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { z } from "zod";
 import { Atelier } from "@/components/chroniques/Atelier";
 import { Shell } from "@/components/chroniques/Shell";
 import { useChronicle } from "@/components/chroniques/useChronicle";
+
+const atelierSearchSchema = z.object({
+  souvenir: z.number().int().default(0).catch(0),
+});
+
 export const Route = createFileRoute("/atelier")({
+  validateSearch: atelierSearchSchema,
   head: () => ({
     meta: [
       { title: "L'Atelier — CHRONIQUES À DEUX" },

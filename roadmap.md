@@ -1,5 +1,10 @@
 # Évolution CHRONIQUES À DEUX
 
+- [x] Compacter la grille mobile des six épreuves sur deux colonnes, sans carrousel horizontal.
+- [x] Séparer clairement la sélection des épreuves de la sous-section « Vos souvenirs liés aux épreuves ».
+- [x] Éditer les trois souvenirs avec des onglets accessibles, un seul bloc ouvert à la fois.
+- [x] Vérifier la sélection, le réordonnancement, les onglets et le rendu mobile/ordinateur, puis lancer les tests (360 et 1280 px ; 30 tests réussis).
+
 - [x] Remplacer les six miniatures par des scènes détaillées propres à chaque mécanique, sans avatars répétés.
 - [x] Ajouter une aide tactile sur chaque carte, indépendante de la sélection dans l'Atelier.
 - [x] Fluidifier les titres, badges et cartes d'épreuves sur mobile.

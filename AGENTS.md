@@ -37,6 +37,7 @@ use the editor.
 - Display typography uses the shared Fraunces token; homepage cover avatars stay in normal flow before its text so longer names cannot cause overlap.
 - Homepage review examples must be visibly labelled fictitious until replaced with verified customer testimonials, to avoid misleading visitors.
 - Each of the six trials has a separate module under components/chroniques/trials and a paused, visibility-aware clock; scoring, generated maps and the Veille layout/sentinels live in lib/trial-rules.ts to permit unit tests.
+- Atelier memory tabs use the clamped `souvenir` search index; moving a trial also moves its memory and keeps its tab active, so edits survive without scroll jumps.
 - The Game orchestrator always briefs before each trial, then unlocks its memory; weighted power is computed once from the three scores for both two-phase bosses.
 - Boss timing/defense rules live in lib/combat-rules.ts; both bosses share BossBattle with distinct telegraphs and mechanics.
 - Sound and optional ambient music are synthesized with Web Audio in lib/sfx.ts after the user enables sound; no audio assets.

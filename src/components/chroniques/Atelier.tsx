@@ -11,7 +11,7 @@ import {
   ImagePlus,
   Trash2,
 } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import {
   ACCESSORIES,
   BONDS,
@@ -65,6 +65,16 @@ export function Atelier({
     [status, setStatus] = useState(""),
     [sealing, setSealing] = useState(false),
     [photoError, setPhotoError] = useState(-1);
+  const navigate = useNavigate({ from: "/atelier" });
+  const { souvenir } = useSearch({ from: "/atelier" });
+  const memoryIndex = Math.max(0, Math.min(souvenir, Math.max(0, config.trials.length - 1)));
+  const selectMemory = (index: number) => {
+    void navigate({
+      search: (previous) => ({ ...previous, souvenir: index }),
+      replace: true,
+      resetScroll: false,
+    });
+  };
   const hero = heroIndex === 0 ? config.h1 : config.h2;
   const update = (patch: Partial<Chronicle>) => {
     onChange({ ...config, ...patch });
@@ -336,153 +346,205 @@ export function Atelier({
                   );
                 })}
               </div>
-              {config.trials.map((id, i) => (
-                <div className="memory-editor" key={id}>
-                  <div className="flex items-start justify-between gap-2">
-                    <h3>
-                      <span className="text-primary mr-1">0{i + 1}</span>{" "}
-                      {TRIALS.find((t) => t.id === id)?.title}
-                    </h3>
-                    <div className="flex gap-1">
-                      <button
-                        aria-label={`Monter l'épreuve ${i + 1}`}
-                        disabled={i === 0}
-                        className="text-button"
-                        onClick={() => {
-                          const memories = [...config.memories];
-                          const prev = memories[i - 1],
-                            cur = memories[i];
-                          if (prev && cur) {
-                            memories[i - 1] = cur;
-                            memories[i] = prev;
-                          }
-                          update({ trials: moveTrial(config.trials, i, -1), memories });
-                        }}
-                      >
-                        <ChevronUp size={18} />
-                      </button>
-                      <button
-                        aria-label={`Descendre l'épreuve ${i + 1}`}
-                        disabled={i === config.trials.length - 1}
-                        className="text-button"
-                        onClick={() => {
-                          const memories = [...config.memories];
-                          const next = memories[i + 1],
-                            cur = memories[i];
-                          if (next && cur) {
-                            memories[i + 1] = cur;
-                            memories[i] = next;
-                          }
-                          update({ trials: moveTrial(config.trials, i, 1), memories });
-                        }}
-                      >
-                        <ChevronDown size={18} />
-                      </button>
-                    </div>
-                  </div>
-                  <label>
-                    <span className="field-label">Titre du souvenir {i + 1}</span>
-                    <input
-                      aria-label={`Titre du souvenir ${i + 1}`}
-                      maxLength={40}
-                      value={config.memories[i]?.title ?? ""}
-                      onChange={(e) =>
-                        update({
-                          memories: config.memories.map((m, j) =>
-                            j === i ? { ...m, title: e.target.value } : m,
-                          ),
-                        })
-                      }
-                    />
-                  </label>
-                  <label>
-                    <span className="field-label">Anecdote {i + 1}</span>
-                    <textarea
-                      aria-label={`Anecdote ${i + 1}`}
-                      maxLength={140}
-                      value={config.memories[i]?.text ?? ""}
-                      onChange={(e) =>
-                        update({
-                          memories: config.memories.map((m, j) =>
-                            j === i ? { ...m, text: e.target.value } : m,
-                          ),
-                        })
-                      }
-                    />
-                  </label>
-                  <div className="memory-tools">
+              <section className="memories-section" aria-labelledby="memories-title">
+                <div className="memories-heading">
+                  <span className="overline">Après les épreuves, place au récit</span>
+                  <h3 id="memories-title">Vos souvenirs liés aux épreuves</h3>
+                  <p>
+                    Choisissez un souvenir pour le personnaliser. Vous pouvez passer de l’un à
+                    l’autre sans rien perdre.
+                  </p>
+                </div>
+                <div className="memory-tabs" role="tablist" aria-label="Souvenirs à modifier">
+                  {config.trials.map((id, i) => (
                     <button
-                      className="text-button flex items-center gap-1"
-                      onClick={() => {
-                        update({
-                          memories: config.memories.map((m, j) =>
-                            j === i ? { ...m, text: embellish(m.text, variant) } : m,
-                          ),
-                        });
-                        setVariant((v) => v + 1);
+                      type="button"
+                      role="tab"
+                      id={`memory-tab-${i}`}
+                      aria-selected={memoryIndex === i}
+                      aria-controls="memory-panel"
+                      tabIndex={memoryIndex === i ? 0 : -1}
+                      className="memory-tab"
+                      key={id}
+                      onClick={() => selectMemory(i)}
+                      onKeyDown={(event) => {
+                        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+                        event.preventDefault();
+                        const last = config.trials.length - 1;
+                        const next =
+                          event.key === "Home"
+                            ? 0
+                            : event.key === "End"
+                              ? last
+                              : (i + (event.key === "ArrowRight" ? 1 : -1) + config.trials.length) %
+                                config.trials.length;
+                        selectMemory(next);
+                        document.getElementById(`memory-tab-${next}`)?.focus();
                       }}
                     >
-                      <WandSparkles size={12} /> Embellir le texte
+                      <span>Souvenir {i + 1}</span>
+                      <small>{TRIALS.find((trial) => trial.id === id)?.title}</small>
                     </button>
-                    <span>{config.memories[i]?.text.length ?? 0}/140</span>
-                  </div>
-                  <div className="photo-field">
-                    {config.memories[i]?.photo ? (
-                      <>
-                        <img
-                          className="photo-thumb"
-                          src={config.memories[i]?.photo}
-                          alt={`Aperçu de la photo du souvenir ${i + 1}`}
+                  ))}
+                </div>
+                {config.trials.map((id, i) =>
+                  i === memoryIndex ? (
+                    <div
+                      className="memory-editor"
+                      key={id}
+                      id="memory-panel"
+                      role="tabpanel"
+                      aria-labelledby={`memory-tab-${i}`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <h3>
+                          <span className="text-primary mr-1">0{i + 1}</span>{" "}
+                          {TRIALS.find((t) => t.id === id)?.title}
+                        </h3>
+                        <div className="flex gap-1">
+                          <button
+                            aria-label={`Monter l'épreuve ${i + 1}`}
+                            disabled={i === 0}
+                            className="text-button"
+                            onClick={() => {
+                              const memories = [...config.memories];
+                              const prev = memories[i - 1],
+                                cur = memories[i];
+                              if (prev && cur) {
+                                memories[i - 1] = cur;
+                                memories[i] = prev;
+                              }
+                          update({ trials: moveTrial(config.trials, i, -1), memories });
+                          selectMemory(i - 1);
+                        }}
+                          >
+                            <ChevronUp size={18} />
+                          </button>
+                          <button
+                            aria-label={`Descendre l'épreuve ${i + 1}`}
+                            disabled={i === config.trials.length - 1}
+                            className="text-button"
+                            onClick={() => {
+                              const memories = [...config.memories];
+                              const next = memories[i + 1],
+                                cur = memories[i];
+                              if (next && cur) {
+                                memories[i + 1] = cur;
+                                memories[i] = next;
+                              }
+                          update({ trials: moveTrial(config.trials, i, 1), memories });
+                          selectMemory(i + 1);
+                        }}
+                          >
+                            <ChevronDown size={18} />
+                          </button>
+                        </div>
+                      </div>
+                      <label>
+                        <span className="field-label">Titre du souvenir {i + 1}</span>
+                        <input
+                          aria-label={`Titre du souvenir ${i + 1}`}
+                          maxLength={40}
+                          value={config.memories[i]?.title ?? ""}
+                          onChange={(e) =>
+                            update({
+                              memories: config.memories.map((m, j) =>
+                                j === i ? { ...m, title: e.target.value } : m,
+                              ),
+                            })
+                          }
                         />
-                        <div className="photo-actions">
-                          <label className="text-button flex items-center gap-1">
-                            <ImagePlus size={13} /> Remplacer la photo
+                      </label>
+                      <label>
+                        <span className="field-label">Anecdote {i + 1}</span>
+                        <textarea
+                          aria-label={`Anecdote ${i + 1}`}
+                          maxLength={140}
+                          value={config.memories[i]?.text ?? ""}
+                          onChange={(e) =>
+                            update({
+                              memories: config.memories.map((m, j) =>
+                                j === i ? { ...m, text: e.target.value } : m,
+                              ),
+                            })
+                          }
+                        />
+                      </label>
+                      <div className="memory-tools">
+                        <button
+                          className="text-button flex items-center gap-1"
+                          onClick={() => {
+                            update({
+                              memories: config.memories.map((m, j) =>
+                                j === i ? { ...m, text: embellish(m.text, variant) } : m,
+                              ),
+                            });
+                            setVariant((v) => v + 1);
+                          }}
+                        >
+                          <WandSparkles size={12} /> Embellir le texte
+                        </button>
+                        <span>{config.memories[i]?.text.length ?? 0}/140</span>
+                      </div>
+                      <div className="photo-field">
+                        {config.memories[i]?.photo ? (
+                          <>
+                            <img
+                              className="photo-thumb"
+                              src={config.memories[i]?.photo}
+                              alt={`Aperçu de la photo du souvenir ${i + 1}`}
+                            />
+                            <div className="photo-actions">
+                              <label className="text-button flex items-center gap-1">
+                                <ImagePlus size={13} /> Remplacer la photo
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  className="sr-only"
+                                  aria-label={`Remplacer la photo du souvenir ${i + 1}`}
+                                  onChange={(e) => {
+                                    void pickPhoto(i, e.target.files?.[0]);
+                                    e.target.value = "";
+                                  }}
+                                />
+                              </label>
+                              <button
+                                className="text-button flex items-center gap-1"
+                                aria-label={`Retirer la photo du souvenir ${i + 1}`}
+                                onClick={() => setPhoto(i, null)}
+                              >
+                                <Trash2 size={13} /> Retirer
+                              </button>
+                            </div>
+                          </>
+                        ) : (
+                          <label className="photo-add">
+                            <ImagePlus size={16} />
+                            <span>
+                              Ajouter une photo <small>(facultatif)</small>
+                            </span>
                             <input
                               type="file"
                               accept="image/*"
                               className="sr-only"
-                              aria-label={`Remplacer la photo du souvenir ${i + 1}`}
+                              aria-label={`Ajouter une photo au souvenir ${i + 1}`}
                               onChange={(e) => {
                                 void pickPhoto(i, e.target.files?.[0]);
                                 e.target.value = "";
                               }}
                             />
                           </label>
-                          <button
-                            className="text-button flex items-center gap-1"
-                            aria-label={`Retirer la photo du souvenir ${i + 1}`}
-                            onClick={() => setPhoto(i, null)}
-                          >
-                            <Trash2 size={13} /> Retirer
-                          </button>
-                        </div>
-                      </>
-                    ) : (
-                      <label className="photo-add">
-                        <ImagePlus size={16} />
-                        <span>
-                          Ajouter une photo <small>(facultatif)</small>
-                        </span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="sr-only"
-                          aria-label={`Ajouter une photo au souvenir ${i + 1}`}
-                          onChange={(e) => {
-                            void pickPhoto(i, e.target.files?.[0]);
-                            e.target.value = "";
-                          }}
-                        />
-                      </label>
-                    )}
-                    {photoError === i && (
-                      <p role="alert" className="photo-error">
-                        Cette image n'a pas pu être ajoutée. Essaie une autre photo.
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ))}
+                        )}
+                        {photoError === i && (
+                          <p role="alert" className="photo-error">
+                            Cette image n'a pas pu être ajoutée. Essaie une autre photo.
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ) : null,
+                )}
+              </section>
               {config.trials.includes("arcanes") && (
                 <details className="mt-7">
                   <summary className="text-primary text-sm cursor-pointer">
