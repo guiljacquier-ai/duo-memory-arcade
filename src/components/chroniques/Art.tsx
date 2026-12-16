@@ -420,6 +420,9 @@ export function HeroArt({
 }
 
 export function BossArt({ kind, hurt = false }: { kind: BossId; hurt?: boolean }) {
+  const artId = useId().replaceAll(":", "");
+  const coreGlow = `${artId}-core`;
+  const bladeGlow = `${artId}-blade`;
   return (
     <svg
       viewBox="0 0 220 230"
@@ -427,29 +430,70 @@ export function BossArt({ kind, hurt = false }: { kind: BossId; hurt?: boolean }
       role="img"
       aria-label={
         kind === "architecte"
-          ? "Colosse runique de pierre et de braises"
-          : "Duelliste spectral aux horloges astrales"
+          ? "Colosse runique d'obsidienne, au cœur de braises incandescentes"
+          : "Duelliste spectral à la cape déchirée, entouré d'horloges astrales"
       }
       shapeRendering="crispEdges"
     >
+      <defs>
+        <radialGradient id={coreGlow}>
+          <stop stopColor="var(--art-sun)" stopOpacity=".9" />
+          <stop offset=".38" stopColor="var(--art-fire)" stopOpacity=".55" />
+          <stop offset="1" stopColor="var(--art-fire)" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={bladeGlow} x1="0" x2="1" y1="0" y2="1">
+          <stop stopColor="var(--art-mist)" />
+          <stop offset=".45" stopColor="var(--art-spectral-light)" />
+          <stop offset="1" stopColor="var(--art-spectral)" />
+        </linearGradient>
+      </defs>
       <ellipse cx="110" cy="216" rx="92" ry="10" fill="var(--art-front)" opacity=".7" />
       {kind === "architecte" ? (
         <>
+          <ellipse cx="110" cy="111" rx="69" ry="76" fill={`url(#${coreGlow})`} opacity=".3" />
+          <g fill="var(--art-fire)">
+            <path d="M42 57H46V63H42ZM177 82H181V89H177ZM35 145H38V150H35ZM184 157H189V163H184Z" />
+            <path d="M55 42H57V46H55ZM166 39H169V44H166ZM28 124H31V128H28Z" opacity=".65" />
+          </g>
           <path
             d="M30 91 15 107 19 170 49 175 55 127 67 118M190 91 205 107 201 170 171 175 165 127 153 118"
             fill="var(--art-stone)"
           />
+          <path
+            d="M23 103 38 91 56 99 51 119 30 124ZM197 103 182 91 164 99 169 119 190 124Z"
+            fill="var(--art-stone-light)"
+            opacity=".62"
+          />
           <path d="M67 54H153V62H174V135H157V164H63V135H46V62H67Z" fill="var(--art-stone)" />
+          <path
+            d="M55 68H78V82H67V130H55ZM165 68H142V82H153V130H165Z"
+            fill="var(--art-front)"
+            opacity=".42"
+          />
           <path
             d="M72 150H99V207H61V184H68ZM123 150H150V184H158V207H121Z"
             fill="var(--art-stone)"
           />
+          <path
+            d="M62 197H98V207H58V202H62ZM122 197H158V202H162V207H122Z"
+            fill="var(--art-front)"
+          />
           <path d="M69 17H151V29H164V68H151V79H68V68H56V29H69Z" fill="var(--art-stone-light)" />
           <path d="M69 34H150V63H137V69H82V63H69Z" fill="var(--art-front)" />
-          <path d="M79 43H99V50H79ZM122 43H142V50H122Z" fill="var(--art-fire)" />
-          <path d="M110 72 136 103 110 139 84 103Z" fill="var(--art-front)" />
-          <path d="M110 83 126 104 110 126 95 104Z" fill="var(--art-fire)" />
-          <path d="M110 89 119 104 110 116 102 104Z" fill="var(--art-sun)" />
+          <path d="M60 24H73V18H87V24H101V14H119V24H133V18H147V24H160" fill="var(--art-stone)" />
+          <g className="boss-core">
+            <path d="M79 43H99V50H79ZM122 43H142V50H122Z" fill="var(--art-fire)" />
+            <path d="M85 44H96V47H85ZM125 44H136V47H125Z" fill="var(--art-sun)" />
+            <path
+              d="M110 72 136 103 110 139 84 103Z"
+              fill="var(--art-front)"
+              stroke="var(--art-fire)"
+              strokeWidth="2"
+            />
+            <path d="M110 81 128 104 110 129 93 104Z" fill="var(--art-fire)" />
+            <path d="M110 88 121 104 110 119 100 104Z" fill="var(--art-sun)" />
+            <path d="M110 94 115 104 110 112 105 104Z" fill="var(--art-eye-white)" />
+          </g>
           <path
             d="M65 24 89 36M148 25 131 35M60 94 75 99 75 118M161 93 146 99 146 118M75 158 86 172 78 190M137 158 126 173 133 190"
             stroke="var(--art-fire)"
@@ -457,38 +501,71 @@ export function BossArt({ kind, hurt = false }: { kind: BossId; hurt?: boolean }
             fill="none"
           />
           <path
-            d="M22 112 39 111 40 149M182 111 196 112 196 148M61 68H82M140 68H168"
+            d="M22 112 39 111 40 149M182 111 196 112 196 148M61 68H82M140 68H168M25 157H42M178 157H195"
             stroke="var(--art-stone-light)"
             strokeWidth="4"
             fill="none"
           />
+          <path
+            d="M50 83 57 88 50 93 43 88ZM170 83 177 88 170 93 163 88Z"
+            fill="none"
+            stroke="var(--art-sun)"
+            strokeWidth="2"
+            opacity=".65"
+          />
         </>
       ) : (
         <>
+          <g stroke="var(--art-spectral)" fill="none" opacity=".35">
+            <circle cx="110" cy="111" r="86" />
+            <path d="M110 20V29M110 193V202M19 111H28M192 111H201M45 46 52 53M168 169 175 176M175 46 168 53M52 169 45 176" />
+          </g>
           {[
-            [31, 85, 30],
-            [182, 63, 26],
-            [42, 172, 18],
-          ].map(([x, y, r], i) => (
-            <g key={i} stroke="var(--art-spectral)" fill="none" opacity=".55">
+            { x: 31, y: 85, r: 30 },
+            { x: 182, y: 63, r: 26 },
+            { x: 42, y: 172, r: 18 },
+          ].map(({ x, y, r }, i) => (
+            <g key={i} stroke="var(--art-spectral-light)" fill="none" opacity=".62">
               <circle cx={x} cy={y} r={r} />
-              <path d={`M${x} ${(y ?? 0) - (r ?? 0) + 6}V${y}L${(x ?? 0) + 12} ${(y ?? 0) + 5}`} />
+              <path
+                d={`M${x} ${y - r + 4}V${y - r + 9}M${x} ${y + r - 9}V${y + r - 4}M${x - r + 4} ${y}H${x - r + 9}M${x + r - 9} ${y}H${x + r - 4}M${x} ${y - r + 10}V${y}L${x + 12} ${y + 5}`}
+              />
+              <rect x={x - 2} y={y - 2} width="4" height="4" fill="var(--art-sun)" stroke="none" />
             </g>
           ))}
           <path
-            d="M92 65 69 92 44 182 68 163 58 207 90 186 103 213 119 189 139 214 135 174 166 194 151 129 135 72Z"
+            d="M92 61 65 88 35 182 62 165 48 211 86 187 102 216 119 190 143 216 137 177 174 198 154 126 136 69Z"
             fill="var(--art-spectral)"
-            opacity=".8"
+            opacity=".52"
+          />
+          <path
+            d="M92 65 69 92 44 182 68 163 58 207 90 186 103 213 119 189 139 214 135 174 166 194 151 129 135 72Z"
+            fill="var(--art-cloth)"
+          />
+          <path
+            d="M70 101 57 164 73 151 68 184 88 171M145 103 153 151 139 143 147 181 132 169"
+            fill="none"
+            stroke="var(--art-spectral-light)"
+            strokeWidth="3"
+            opacity=".62"
           />
           <path
             d="M96 24H130V31H142V50H150V77H139V88H91V80H77V61H84V33H96Z"
             fill="var(--art-cloth)"
           />
+          <path
+            d="M91 29H135M82 42H90M139 42H146"
+            stroke="var(--art-spectral-light)"
+            strokeWidth="3"
+          />
           <path d="M96 43H130V48H137V69H126V76H101V69H90V48H96Z" fill="var(--art-front)" />
-          <path d="M99 53H109V57H99ZM120 53H130V57H120Z" fill="var(--art-spectral-light)" />
+          <g className="boss-spectral-eyes">
+            <path d="M99 53H109V57H99ZM120 53H130V57H120Z" fill="var(--art-spectral-light)" />
+            <path d="M102 53H106V55H102ZM123 53H127V55H123Z" fill="var(--art-mist)" />
+          </g>
           <path d="M90 88H134V130H91Z" fill="var(--art-cloth)" />
           <path
-            d="M91 91 110 107 133 91M112 107V154"
+            d="M91 91 110 107 133 91M112 107V154M77 118 65 157M143 116 153 153"
             stroke="var(--art-spectral-light)"
             strokeWidth="3"
             fill="none"
@@ -497,14 +574,28 @@ export function BossArt({ kind, hurt = false }: { kind: BossId; hurt?: boolean }
             d="M86 88 65 101 55 130 70 136 94 108M134 88 161 102 173 122 163 133 138 106"
             fill="var(--art-cloth)"
           />
-          <path d="M59 121 33 62 40 56 71 117Z" fill="var(--art-spectral-light)" />
-          <path d="M50 124 74 114" stroke="var(--art-metal)" strokeWidth="5" />
           <path
-            d="M110 128 100 137 110 147 121 137Z"
+            d="M64 105 57 126 68 130M156 105 168 121 161 126"
+            stroke="var(--art-spectral)"
+            strokeWidth="4"
             fill="none"
-            stroke="var(--art-sun)"
-            strokeWidth="2"
           />
+          <g className="boss-blade">
+            <path d="M59 121 33 62 40 56 71 117Z" fill={`url(#${bladeGlow})`} />
+            <path d="M40 63 62 115" stroke="var(--art-mist)" strokeWidth="2" />
+            <path d="M34 61 38 52 43 57 40 64Z" fill="var(--art-sun)" />
+          </g>
+          <path d="M50 124 74 114" stroke="var(--art-metal)" strokeWidth="5" />
+          <path d="M53 121 72 114" stroke="var(--art-sun)" strokeWidth="2" />
+          <g className="boss-hourglass">
+            <path
+              d="M110 128 100 137 110 147 121 137Z"
+              fill="var(--art-front)"
+              stroke="var(--art-sun)"
+              strokeWidth="2"
+            />
+            <path d="M105 134H115L110 139ZM110 141 115 144H105Z" fill="var(--art-sun)" />
+          </g>
         </>
       )}
     </svg>

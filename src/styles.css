@@ -1327,32 +1327,193 @@
 }
 .boss-choices {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
-.boss-choice {
-  text-align: left;
-  padding: 15px;
+.boss-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 7px;
   background: var(--background);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
-.boss-choice.selected {
-  border-color: var(--primary);
+.boss-card.selected {
+  box-shadow:
+    0 0 0 1px currentColor,
+    0 10px 28px color-mix(in oklab, currentColor 18%, transparent);
+}
+.boss-card-architecte {
+  color: var(--art-fire);
+}
+.boss-card-sablier {
+  color: var(--art-spectral-light);
+}
+.boss-card.selected {
+  border-color: currentColor;
+}
+.boss-choice {
+  display: block;
+  flex: 1;
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--foreground);
+  text-align: left;
+}
+.boss-choice:focus-visible {
+  outline-offset: -3px;
+}
+.boss-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 158px;
+  margin: -15px -15px 14px;
+  padding: 9px 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+.boss-card-architecte .boss-portrait {
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    color-mix(in oklab, var(--art-fire) 28%, transparent),
+    color-mix(in oklab, var(--art-front) 70%, var(--card)) 72%
+  );
+}
+.boss-card-sablier .boss-portrait {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    color-mix(in oklab, var(--art-spectral) 32%, transparent),
+    color-mix(in oklab, var(--art-front) 65%, var(--card)) 72%
+  );
 }
 .boss-choice .boss-art {
-  width: 130px;
-  height: 145px;
+  width: 138px;
+  height: 150px;
   margin: auto;
 }
+.boss-choice .overline {
+  color: currentColor;
+  font-size: 9px;
+}
 .boss-choice h3 {
-  font-size: 21px;
+  min-height: 2.3em;
   margin: 7px 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: normal;
+  text-wrap: balance;
 }
 .boss-choice p {
+  margin: 0;
   color: var(--muted-foreground);
-  font-size: 10px;
-  line-height: 1.7;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.boss-selected-badge {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 5px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--background) 80%, transparent);
+}
+.boss-info-trigger {
+  top: 8px;
+  right: 8px;
+}
+.boss-help-popover {
+  width: min(340px, calc(100vw - 24px));
+}
+.boss-art {
+  overflow: visible;
+}
+.boss-core {
+  filter: drop-shadow(0 0 5px var(--art-fire)) drop-shadow(0 0 12px var(--art-copper));
+}
+.boss-blade,
+.boss-spectral-eyes,
+.boss-hourglass {
+  filter: drop-shadow(0 0 4px var(--art-spectral-light));
+}
+.gift-reveal-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  margin-top: 18px;
+  padding: 13px 14px;
+  border: 1px solid color-mix(in oklab, var(--primary) 42%, var(--border));
+  border-radius: 7px;
+  background: linear-gradient(
+    120deg,
+    color-mix(in oklab, var(--primary) 10%, var(--card)),
+    color-mix(in oklab, var(--dusk) 12%, var(--card))
+  );
+  color: var(--primary);
+}
+.gift-reveal-note p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.65;
+}
+.gift-reveal-note strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+.victory-message-input {
+  min-height: 96px;
+  line-height: 1.6;
+}
+.reward-suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.reward-suggestion {
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
+}
+.reward-suggestion[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 13%, var(--background));
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent);
+}
+.reward-custom-field {
+  display: block;
 }
 .summary-row {
   display: flex;
@@ -2292,14 +2453,62 @@
   .field-label {
     font-size: 10px;
   }
+  .boss-choices {
+    gap: 10px;
+  }
   .boss-choice {
     padding: 10px;
   }
+  .boss-portrait {
+    min-height: 137px;
+    margin: -10px -10px 11px;
+    padding-top: 5px;
+  }
   .boss-choice h3 {
-    font-size: 19px;
+    min-height: 2.3em;
+    margin: 6px 0;
+    font-size: 17px;
+    line-height: 1.16;
+  }
+  .boss-choice p {
+    font-size: 10px;
+    line-height: 1.55;
   }
   .boss-choice .boss-art {
-    width: 115px;
+    width: 112px;
+    height: 130px;
+  }
+  .boss-choice .overline {
+    font-size: 8px;
+  }
+  .boss-selected-badge {
+    bottom: 6px;
+    left: 6px;
+    gap: 3px;
+    min-height: 25px;
+    padding: 4px 6px;
+    font-size: 8px;
+  }
+  .boss-info-trigger {
+    top: 2px;
+    right: 2px;
+  }
+  .gift-reveal-note {
+    margin-top: 15px;
+    padding: 12px;
+  }
+  .gift-reveal-note p {
+    font-size: 11px;
+  }
+  .victory-message-input {
+    min-height: 96px;
+  }
+  .reward-suggestions {
+    gap: 7px;
+  }
+  .reward-suggestion {
+    padding: 8px 6px;
+    font-size: 10px;
   }
   .chapter-bottom .rpg-button {
     padding: 12px 14px;

@@ -1,5 +1,10 @@
 # Évolution CHRONIQUES À DEUX
 
+- [x] Mettre en valeur le gardien sélectionné et enrichir les deux illustrations de boss.
+- [x] Ajouter une info-bulle « Sens & réalité » adaptée au lien, indépendante de la sélection.
+- [x] Compacter le message de victoire et les suggestions de récompense, avec une note sur leur révélation finale.
+- [x] Vérifier la sélection, les info-bulles et le rendu mobile/ordinateur, puis lancer les tests (360 et 1280 px ; 30 tests réussis).
+
 - [x] Compacter la grille mobile des six épreuves sur deux colonnes, sans carrousel horizontal.
 - [x] Séparer clairement la sélection des épreuves de la sous-section « Vos souvenirs liés aux épreuves ».
 - [x] Éditer les trois souvenirs avec des onglets accessibles, un seul bloc ouvert à la fois.

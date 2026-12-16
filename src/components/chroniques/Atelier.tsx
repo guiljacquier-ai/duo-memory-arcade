@@ -10,6 +10,7 @@ import {
   RotateCcw,
   ImagePlus,
   Trash2,
+  Gift,
 } from "lucide-react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import {
@@ -41,6 +42,7 @@ import { sealChronicle, copyText } from "@/lib/share";
 import { compressPhoto } from "@/lib/photo";
 import { BossArt, HeroArt, TrialArt, WorldArt } from "./Art";
 import { TrialInfo } from "./TrialInfo";
+import { BossInfo } from "./BossInfo";
 import { sfx } from "@/lib/sfx";
 
 const CHAPTERS = [
@@ -414,9 +416,9 @@ export function Atelier({
                                 memories[i - 1] = cur;
                                 memories[i] = prev;
                               }
-                          update({ trials: moveTrial(config.trials, i, -1), memories });
-                          selectMemory(i - 1);
-                        }}
+                              update({ trials: moveTrial(config.trials, i, -1), memories });
+                              selectMemory(i - 1);
+                            }}
                           >
                             <ChevronUp size={18} />
                           </button>
@@ -432,9 +434,9 @@ export function Atelier({
                                 memories[i + 1] = cur;
                                 memories[i] = next;
                               }
-                          update({ trials: moveTrial(config.trials, i, 1), memories });
-                          selectMemory(i + 1);
-                        }}
+                              update({ trials: moveTrial(config.trials, i, 1), memories });
+                              selectMemory(i + 1);
+                            }}
                           >
                             <ChevronDown size={18} />
                           </button>
@@ -631,48 +633,84 @@ export function Atelier({
                 détermineront votre puissance face à lui.
               </p>
               <div className="boss-choices">
-                {BOSSES.map((b) => (
-                  <button
-                    className={`boss-choice ${config.boss === b.id ? "selected" : ""}`}
-                    aria-pressed={config.boss === b.id}
-                    key={b.id}
-                    onClick={() => update({ boss: b.id })}
-                  >
-                    <BossArt kind={b.id} />
-                    <span className="overline">{b.subtitle}</span>
-                    <h3>{b.title}</h3>
-                    <p>{b.description}</p>
-                  </button>
-                ))}
+                {BOSSES.map((b) => {
+                  const selected = config.boss === b.id;
+                  return (
+                    <article
+                      className={`boss-card boss-card-${b.id} ${selected ? "selected" : ""}`}
+                      key={b.id}
+                    >
+                      <button
+                        type="button"
+                        className="boss-choice"
+                        aria-pressed={selected}
+                        aria-label={`Choisir ${b.title}`}
+                        onClick={() => update({ boss: b.id })}
+                      >
+                        <span className="boss-portrait">
+                          <BossArt kind={b.id} />
+                          {selected && (
+                            <span className="boss-selected-badge">
+                              <Check size={12} strokeWidth={3} aria-hidden="true" />
+                              Sélectionné
+                            </span>
+                          )}
+                        </span>
+                        <span className="overline">{b.subtitle}</span>
+                        <h3>{b.title}</h3>
+                        <p>{b.description}</p>
+                      </button>
+                      <BossInfo boss={b} bond={config.bond} />
+                    </article>
+                  );
+                })}
+              </div>
+              <div className="gift-reveal-note">
+                <Gift size={20} aria-hidden="true" />
+                <p>
+                  <strong>La surprise se dévoile à la toute fin.</strong>
+                  Votre message et votre récompense seront révélés dans l’épilogue, après la
+                  victoire contre le gardien.
+                </p>
               </div>
               <label className="field-group block">
                 <span className="field-label">Votre message de victoire</span>
                 <textarea
                   aria-label="Votre message de victoire"
-                  className="min-h-36"
+                  className="victory-message-input"
+                  rows={4}
                   maxLength={400}
                   value={config.victoryMessage}
                   onChange={(e) => update({ victoryMessage: e.target.value })}
                 />
               </label>
               <span className="field-label">La récompense qui attend votre proche</span>
-              <div className="flex flex-wrap gap-2 mb-3">
+              <div
+                className="reward-suggestions"
+                role="group"
+                aria-label="Suggestions de récompenses"
+              >
                 {REWARDS.map((r) => (
                   <button
+                    type="button"
                     key={r}
-                    className={`text-xs px-3 py-2 border rounded ${r === config.reward ? "border-primary text-primary" : "text-muted-foreground"}`}
+                    className="reward-suggestion"
+                    aria-pressed={r === config.reward}
                     onClick={() => update({ reward: r })}
                   >
                     {r}
                   </button>
                 ))}
               </div>
-              <input
-                aria-label="Récompense personnalisée"
-                value={config.reward}
-                maxLength={50}
-                onChange={(e) => update({ reward: e.target.value })}
-              />
+              <label className="reward-custom-field">
+                <span className="field-label">Ou écrivez votre propre récompense</span>
+                <input
+                  aria-label="Récompense personnalisée"
+                  value={config.reward}
+                  maxLength={50}
+                  onChange={(e) => update({ reward: e.target.value })}
+                />
+              </label>
             </>
           )}
           {chapter === 3 && (
