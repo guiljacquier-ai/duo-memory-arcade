@@ -1,5 +1,4 @@
-# Refonte graphique de l’aperçu de l’Atelier
+# Intégration des héros dans le décor de l’Atelier
 
-- [x] Remplacer le décor géométrique par un paysage faux 32-bit détaillé et atmosphérique.
-- [x] Redessiner les héros avec des traits fins en préservant toutes leurs options.
-- [x] Vérifier les choix des héros, les trois liens, les souvenirs et le scellement sur mobile/ordinateur (toutes les coupes, lunettes, barbes, tenues, accessoires, yeux et sourcils ; souvenirs conservés ; scellement/copie, jeu et reprise de l’exemple ; 360/1280 px ; 30 tests réussis).
+- [x] Donner aux héros illustrés un rendu peint : ombrage doux, grain, liseré doré, contours adoucis, ombre de contact.
+- [x] Vérifier toutes les options de personnalisation, les trois liens et les aperçus (360/1280 px).

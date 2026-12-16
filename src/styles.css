@@ -1067,8 +1067,8 @@
   );
 }
 .atelier-cozy-scene .hero-art {
-  filter: drop-shadow(3px 7px 4px color-mix(in oklab, var(--art-front) 42%, transparent))
-    drop-shadow(-2px -2px 3px color-mix(in oklab, var(--art-sun) 35%, transparent));
+  filter: drop-shadow(-3px 5px 4px color-mix(in oklab, var(--art-front) 55%, transparent))
+    saturate(0.94);
 }
 .chapter-bottom {
   display: flex;
