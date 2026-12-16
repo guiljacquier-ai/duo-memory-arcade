@@ -1,7 +1,7 @@
 import { useId } from "react";
 import type { BossId, Hero, TrialId } from "@/lib/chroniques";
-import { CozyHeroArt } from "./CozyHeroArt";
-import atelierForest from "@/assets/atelier-forest.asset.json";
+import { PixelHeroArt } from "./PixelHeroArt";
+import atelierForest from "@/assets/atelier-forest-pixel.png.asset.json";
 
 export function WorldArt({
   className = "",
@@ -18,10 +18,10 @@ export function WorldArt({
       <img
         className={`world-art atelier-forest-art ${className}`}
         src={atelierForest.url}
-        width={1536}
-        height={960}
+        width={352}
+        height={220}
         fetchPriority="high"
-        alt="Clairière dorée, montagnes dans la brume et lanterne au bord du chemin"
+        alt="Clairière dorée en pixel-art, montagnes dans la brume, arche de pierre et lanterne au bord du chemin"
       />
     );
   }
@@ -317,7 +317,7 @@ export function HeroArt({
     accessory,
   } = hero;
   const long = ["longs", "milong", "tresses", "frange"].includes(cut);
-  if (cozy) return <CozyHeroArt hero={hero} size={size} className={className} />;
+  if (cozy) return <PixelHeroArt hero={hero} size={size} className={className} />;
   return (
     <svg
       width={size}

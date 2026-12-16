@@ -475,6 +475,27 @@
   display: block;
   flex-shrink: 0;
 }
+.pixel-hero {
+  display: inline-grid;
+  flex-shrink: 0;
+}
+.pixel-hero > * {
+  grid-area: 1 / 1;
+}
+.pixel-hero canvas {
+  width: 0;
+  height: 0;
+  min-width: 100%;
+  min-height: 100%;
+  image-rendering: pixelated;
+  visibility: hidden;
+}
+.pixel-hero[data-pixel-hero="ready"] canvas {
+  visibility: visible;
+}
+.pixel-hero[data-pixel-hero="ready"] svg {
+  visibility: hidden;
+}
 .chapter-summary {
   padding: 25px;
   display: flex;
@@ -1033,6 +1054,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 55%;
+  image-rendering: pixelated;
 }
 .preview-heroes {
   position: absolute;
@@ -1066,9 +1088,8 @@
     transparent 45%
   );
 }
-.atelier-cozy-scene .hero-art {
-  filter: drop-shadow(-3px 5px 4px color-mix(in oklab, var(--art-front) 55%, transparent))
-    saturate(0.94);
+.atelier-cozy-scene .pixel-hero {
+  filter: drop-shadow(-2px 3px 0 color-mix(in oklab, var(--art-front) 38%, transparent));
 }
 .chapter-bottom {
   display: flex;

@@ -1,4 +1,5 @@
-# Intégration des héros dans le décor de l’Atelier
+# Pixel-art de l’aperçu de l’Atelier
 
-- [x] Donner aux héros illustrés un rendu peint : ombrage doux, grain, liseré doré, contours adoucis, ombre de contact.
-- [x] Vérifier toutes les options de personnalisation, les trois liens et les aperçus (360/1280 px).
+- [x] Décor « Votre légende prend vie » en pixel-art à grain fin.
+- [x] Héros en sprites pixel-art (scène, éditeur, récapitulatif), toutes options conservées.
+- [x] Vérifier options, liens et récapitulatif à 360/1280 px.

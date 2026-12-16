@@ -50,8 +50,7 @@ export function CozyHeroArt({
       height={size * 1.2}
       viewBox="0 0 88 106"
       className={`hero-art ${className}`}
-      role="img"
-      aria-label={`Personnage de ${hero.name}`}
+      aria-hidden="true"
       shapeRendering="geometricPrecision"
       data-illustrated-hero="true"
     >
@@ -160,7 +159,7 @@ export function CozyHeroArt({
           <stop offset="1" stopColor="var(--art-sun)" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <ellipse cx="40" cy="100.5" rx="30" ry="5" fill={`url(#${id}ground)`} />
+      <ellipse data-soft cx="40" cy="100.5" rx="30" ry="5" fill={`url(#${id}ground)`} />
       <g filter={`url(#${id}paint)`}>
         {accessory === "sac" && (
           <rect
@@ -279,6 +278,12 @@ export function CozyHeroArt({
           <g fill="var(--art-metal)" stroke="var(--art-stone-light)" strokeWidth=".7">
             <path d="M32 58L39 62H49L55 57L54 73L45 77L34 72Z" />
             <path d="M22 58Q25 53 31 56L30 63L21 64ZM58 55Q64 54 67 61L59 64Z" />
+          </g>
+        )}
+        {outfit === "urbain" && (
+          <g fill="none" strokeLinecap="round">
+            <path d="M44 62V79" stroke="var(--art-mist)" strokeWidth="1.2" opacity=".75" />
+            <path d="M32 72Q36 75 40 72M48 72Q52 75 56 72" stroke="var(--art-front)" opacity=".5" />
           </g>
         )}
         {outfit === "mage" && (
@@ -553,7 +558,9 @@ export function CozyHeroArt({
           </g>
         )}
       </g>
-      {accessory === "lanterne" && <circle cx="72" cy="90" r="17" fill={`url(#${id}lamp)`} />}
+      {accessory === "lanterne" && (
+        <circle data-soft cx="72" cy="90" r="17" fill={`url(#${id}lamp)`} />
+      )}
     </svg>
   );
 }
