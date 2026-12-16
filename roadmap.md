@@ -1,11 +1,8 @@
-# Mise à jour JOUEUR 2
+# Refonte CHRONIQUES À DEUX
 
-- [x] Enrichir la configuration : mode Amour/Amitié/Famille, avatars, choix de 3 mini-jeux parmi 9 et choix du boss.
-- [x] Faire évoluer le Studio et l’habillage vers un univers bucolique cosy, sans perdre les exemples ni les 6 étapes.
-- [x] Ajouter les accessoires, expressions et photos d’avatar avec assemblage local.
-- [x] Rendre les 9 mini-jeux jouables et transmettre un score de réussite pour chacun.
-- [x] Relier le score cumulé à l’ATK et créer les deux combats de boss tactiles.
-- [x] Garder le quiz du duo dans le parcours et enrichir l’écran final avec le résumé.
-- [x] Rendre « Embellir le texte » plus chaleureux, local et limité à 140 caractères.
-- [x] Ajouter les liens autonomes `/play/[id]`, leur rechargement et « Copier le lien » avec confirmation.
-- [x] Ajouter les tests des règles et vérifier les parcours dans le navigateur, sans erreur.
+- [ ] Identité RPG originale, accueil narratif et navigation en 3 espaces.
+- [ ] Atelier en 4 chapitres et héros SVG détaillés sans import photo.
+- [ ] Six épreuves de 15–25 secondes avec briefings, commandes tactiles et scores.
+- [ ] Puissance pondérée, compétences et deux boss en deux phases.
+- [ ] Épilogue complet, carte de victoire et liens autonomes.
+- [ ] Vérifications navigateur, tests et absence d'erreurs de compilation.

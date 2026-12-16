@@ -1,5 +1,5 @@
 let ctx: AudioContext | null = null;
-let muted = false;
+let muted = true;
 
 export function setMuted(m: boolean) {
   muted = m;
@@ -43,3 +43,13 @@ export const sfx = {
   win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.12, 0.9, 0.07, true)),
   type: () => note(1760, 0, 0.06, 0.012),
 };
+
+let ambience: ReturnType<typeof setInterval> | null = null;
+/** Quiet modal arpeggio, starts only after the user enables sound. */
+export function startAmbience() {
+  if (ambience) return;
+  let step = 0;
+  const melody = [220, 330, 293.66, 440, 261.63, 330, 392, 293.66];
+  const play = () => { if (typeof document !== "undefined" && document.hidden) return; note(melody[step % melody.length] ?? 220, 0, 2.5, .018, true); step++; };
+  play(); ambience = setInterval(play, 1500);
+}
