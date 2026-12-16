@@ -1028,6 +1028,12 @@
   position: absolute;
   inset: 0;
 }
+.preview-scene .atelier-forest-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
 .preview-heroes {
   position: absolute;
   inset: 0;

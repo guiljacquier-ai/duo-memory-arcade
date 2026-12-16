@@ -1,5 +1,5 @@
-# Profondeur et coffret cadeau dans l’Atelier
+# Refonte graphique de l’aperçu de l’Atelier
 
-- [x] Adoucir le décor et harmoniser les héros de l’éditeur et des aperçus.
-- [x] Renforcer le coffret cadeau et raccourcir les explications sans masquer les règles du lien.
-- [x] Vérifier le rendu mobile/ordinateur, les choix des héros et les actions de partage ; lancer les tests (360 et 1280 px, lien court réellement scellé/copié, accès au jeu et reprise de l’exemple, 30 tests réussis).
+- [x] Remplacer le décor géométrique par un paysage faux 32-bit détaillé et atmosphérique.
+- [x] Redessiner les héros avec des traits fins en préservant toutes leurs options.
+- [x] Vérifier les choix des héros, les trois liens, les souvenirs et le scellement sur mobile/ordinateur (toutes les coupes, lunettes, barbes, tenues, accessoires, yeux et sourcils ; souvenirs conservés ; scellement/copie, jeu et reprise de l’exemple ; 360/1280 px ; 30 tests réussis).
