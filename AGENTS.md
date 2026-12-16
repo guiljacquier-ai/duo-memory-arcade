@@ -34,6 +34,8 @@ use the editor.
 - Memory photos are compressed in the browser (lib/photo.ts) and stored as data URLs inside the Chronicle, validated by normalizeConfig, so drafts and sealed rows stay self-contained.
 - The three spaces are file routes /, /atelier and /aventure; /play/$id preserves gift links and uses the same Game orchestrator.
 - Original RPG illustrations and detailed no-photo heroes are SVG in components/chroniques/Art.tsx; their shared semantic palette lives in styles.css.
+- Display typography uses the shared Fraunces token; homepage cover avatars stay in normal flow before its text so longer names cannot cause overlap.
+- Homepage review examples must be visibly labelled fictitious until replaced with verified customer testimonials, to avoid misleading visitors.
 - Each of the six trials has a separate module under components/chroniques/trials and a paused, visibility-aware clock; scoring, generated maps and the Veille layout/sentinels live in lib/trial-rules.ts to permit unit tests.
 - The Game orchestrator always briefs before each trial, then unlocks its memory; weighted power is computed once from the three scores for both two-phase bosses.
 - Boss timing/defense rules live in lib/combat-rules.ts; both bosses share BossBattle with distinct telegraphs and mechanics.

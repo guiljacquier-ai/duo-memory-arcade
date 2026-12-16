@@ -1,5 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Clock3, Feather, Gift, Play, Sparkles, Swords } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Clock3,
+  Feather,
+  Gift,
+  Link2,
+  Play,
+  Sparkles,
+  Swords,
+} from "lucide-react";
 import { BOSSES, BONDS, TRIALS, type Chronicle } from "@/lib/chroniques";
 import { HeroArt, TrialArt, WorldArt } from "./Art";
 
@@ -56,11 +66,11 @@ export function Home({ config }: { config: Chronicle }) {
             <span className="cover-tag">Une chronique vous attend</span>
             <span className="cover-tag">{BONDS.find((b) => b.id === config.bond)?.label} · I</span>
           </div>
-          <div className="hero-duo-cover">
-            <HeroArt hero={config.h1} size={70} />
-            <HeroArt hero={config.h2} size={70} />
-          </div>
           <div className="cover-bottom">
+            <div className="hero-duo-cover" aria-hidden="true">
+              <HeroArt hero={config.h1} size={70} />
+              <HeroArt hero={config.h2} size={70} />
+            </div>
             <span className="overline">La légende de</span>
             <h2>
               {config.h1.name} & {config.h2.name}
@@ -139,6 +149,79 @@ export function Home({ config }: { config: Chronicle }) {
           </article>
         ))}
       </div>
+      <section className="home-how rpg-panel" aria-labelledby="home-how-title">
+        <span className="overline">Un cadeau qui ne ressemble qu'à vous</span>
+        <h2 id="home-how-title">Trois petits pas. Une grande aventure.</h2>
+        <ol className="home-steps">
+          <li>
+            <span className="step-icon" aria-hidden="true">
+              <Feather size={20} />
+            </span>
+            <h3>1. Personnalisez en quelques minutes</h3>
+            <p>
+              Deux héros, vos souvenirs, vos photos : donnez vie à votre histoire dans l'Atelier.
+            </p>
+          </li>
+          <li>
+            <span className="step-icon" aria-hidden="true">
+              <Link2 size={20} />
+            </span>
+            <h3>2. Partagez le lien unique</h3>
+            <p>Scellez votre chronique, copiez son lien court et offrez-le à votre proche.</p>
+          </li>
+          <li>
+            <span className="step-icon" aria-hidden="true">
+              <Gift size={20} />
+            </span>
+            <h3>3. Vivez l'aventure et gardez votre carte souvenir</h3>
+            <p>
+              Traversez les épreuves, retrouvez vos souvenirs et téléchargez votre carte de
+              victoire.
+            </p>
+          </li>
+        </ol>
+        <div className="home-reassurance">
+          <p>
+            <Check size={17} aria-hidden="true" />
+            <span>
+              Aperçu immédiat dans l'Atelier · Modifiable avant scellement · Sans inscription
+            </span>
+          </p>
+          <Link to="/atelier" className="rpg-button">
+            Créer notre chronique <ArrowRight size={14} />
+          </Link>
+        </div>
+        <p className="home-seal-note">
+          Après scellement, votre cadeau reste intact. Une modification ? Scellez une nouvelle
+          version pour obtenir un nouveau lien.
+        </p>
+      </section>
+      <aside className="home-reviews" aria-labelledby="home-reviews-title">
+        <div className="reviews-heading">
+          <h2 id="home-reviews-title">Un cadeau à jouer, une histoire à garder.</h2>
+          <span>Exemples d'avis fictifs — pas de témoignages clients vérifiés</span>
+        </div>
+        <div className="reviews-grid">
+          <figure className="rpg-panel">
+            <blockquote>
+              « J'aurais choisi nos petits fous rires plutôt qu'un long discours. Les retrouver au
+              fil d'une quête, c'est une jolie idée de cadeau. »
+            </blockquote>
+            <figcaption>
+              Camille · Pour un anniversaire <span>Personnage fictif</span>
+            </figcaption>
+          </figure>
+          <figure className="rpg-panel">
+            <blockquote>
+              « Personnaliser les deux héros, glisser nos souvenirs et garder une carte à la fin :
+              c'est le genre d'attention que j'aimerais offrir à mon meilleur ami. »
+            </blockquote>
+            <figcaption>
+              Alex · Pour une amitié <span>Personnage fictif</span>
+            </figcaption>
+          </figure>
+        </div>
+      </aside>
       <footer className="site-footer">
         <span>CHRONIQUES À DEUX · Les liens font les légendes.</span>
         <span>Créé pour être offert. Joué pour se souvenir.</span>
