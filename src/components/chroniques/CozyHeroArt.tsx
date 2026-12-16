@@ -30,7 +30,7 @@ export function CozyHeroArt({
   const hairShapes: Record<string, string> = {
     court: "M28 31Q24 16 36 13Q51 7 60 18Q66 23 62 34L58 27Q44 31 34 23Z",
     degrade: "M28 31Q25 17 38 13Q57 10 62 23L61 36L57 27Q43 29 34 23Z",
-    meche: "M27 32Q24 17 38 13Q59 8 63 25Q53 23 46 31Q40 36 31 34L35 25Z",
+    meche: "M27 32Q24 17 38 13Q59 8 63 25L61 34L58 27Q52 22 45 26Q38 31 30 30Z",
     boucles:
       "M27 33Q19 29 25 22Q22 14 31 15Q34 5 42 12Q51 5 56 13Q66 11 64 22Q71 28 63 34L57 28Q51 33 47 26Q39 31 34 26Z",
     afro: "M27 35Q16 34 20 24Q14 17 24 13Q23 4 34 7Q40 0 47 7Q60 2 62 13Q73 17 67 25Q73 35 62 37L57 28Q43 32 33 27Z",
@@ -275,9 +275,44 @@ export function CozyHeroArt({
           />
         )}
         {outfit === "armure" && (
-          <g fill="var(--art-metal)" stroke="var(--art-stone-light)" strokeWidth=".7">
-            <path d="M32 58L39 62H49L55 57L54 73L45 77L34 72Z" />
-            <path d="M22 58Q25 53 31 56L30 63L21 64ZM58 55Q64 54 67 61L59 64Z" />
+          <g
+            stroke="color-mix(in oklab, var(--art-stone) 55%, var(--art-front))"
+            strokeWidth=".8"
+            strokeLinejoin="round"
+          >
+            <path
+              d="M31 57Q44 62 57 57L58 75Q44 80 30 75Z"
+              fill="color-mix(in oklab, var(--art-stone) 80%, var(--art-front))"
+            />
+            <path
+              d="M21 63Q22 54 30 55L31 64Q26 67 21 66ZM58 55Q66 54 68 63L68 66Q62 67 58 64Z"
+              fill="var(--art-stone-light)"
+            />
+            <path
+              d="M35 60Q44 64 54 60L54 63Q44 67 35 63Z"
+              fill="var(--art-stone-light)"
+              stroke="none"
+            />
+            <path d="M44 65V77M36 70Q44 73 52 70" fill="none" />
+          </g>
+        )}
+        {outfit === "cape" && (
+          <g>
+            <path
+              d="M31 55Q44 62 57 55L58 60Q44 67 30 60Z"
+              fill={clothFill}
+              stroke="var(--art-front)"
+              strokeOpacity=".45"
+              strokeWidth=".7"
+            />
+            <circle
+              cx="44"
+              cy="61"
+              r="2.2"
+              fill="var(--art-sun)"
+              stroke="var(--art-trunk)"
+              strokeWidth=".6"
+            />
           </g>
         )}
         {outfit === "urbain" && (
@@ -298,6 +333,17 @@ export function CozyHeroArt({
           <g fill="var(--art-trunk)" opacity=".65">
             <rect x="32" y="68" width="6" height="7" rx="1" />
             <rect x="49" y="68" width="6" height="7" rx="1" />
+          </g>
+        )}
+        {accessory === "sac" && (
+          <g
+            fill="none"
+            stroke="color-mix(in oklab, var(--art-copper) 60%, var(--art-trunk))"
+            strokeLinecap="round"
+          >
+            <path d="M34 56L33 78M55 56L56 78" strokeWidth="2.6" />
+            <path d="M34 68H55" strokeWidth="1.4" />
+            <rect x="42.5" y="66.5" width="4" height="3" fill="var(--art-sun)" stroke="none" />
           </g>
         )}
         {outfit !== "pull" && (
@@ -383,55 +429,79 @@ export function CozyHeroArt({
         <g strokeLinecap="round">
           {eyes === "rieurs" ? (
             <path
-              d="M33 36Q36 32 39 36M49 36Q52 32 55 36"
+              d="M32.5 37Q36 32 39.5 37M48.5 37Q52 32 55.5 37"
               fill="none"
-              stroke={eyeColor}
+              stroke={`color-mix(in oklab, ${eyeColor} 60%, black)`}
               strokeWidth="1.8"
             />
           ) : (
             <>
-              {[36, 52].map((x) => (
-                <g key={x}>
-                  <path
-                    d={`M${x - 4} 36q4 ${eyes === "ronds" ? -6 : -3} 8 0q-4 ${eyes === "percants" ? 1 : 4} -8 0Z`}
-                    fill="var(--art-eye-white)"
-                  />
-                  <ellipse
-                    cx={x}
-                    cy="36"
-                    rx={eyes === "ronds" ? 2.5 : 2}
-                    ry={eyes === "doux" ? 2 : 2.8}
-                    fill={eyeColor}
-                  />
-                  <path
-                    d={`M${x - 4} 36q4 -2.2 8 0q-4 -4.6 -8 0Z`}
-                    fill="var(--art-trunk)"
-                    opacity=".28"
-                  />
-                  <circle cx={x} cy="36.2" r=".9" fill="var(--art-front)" opacity=".75" />
-                  <circle cx={x + 0.9} cy="35" r=".75" fill="var(--art-eye-white)" />
-                  <circle cx={x - 0.9} cy="37.2" r=".35" fill="var(--art-eye-white)" opacity=".7" />
-                  <path
-                    d={`M${x - 4} 35.5q4-3 8 0`}
-                    fill="none"
-                    stroke="var(--art-trunk)"
-                    strokeWidth=".7"
-                  />
-                </g>
-              ))}
+              {[36, 52].map((x) => {
+                // Block-built eyes stay legible once rasterised to the sprite grid.
+                const top = eyes === "ronds" ? 32.8 : eyes === "percants" ? 34.8 : 33.8;
+                const tall = eyes === "ronds" ? 6.6 : eyes === "percants" ? 3.8 : 5.2;
+                const out = x === 36 ? -1 : 1;
+                return (
+                  <g key={x}>
+                    <rect
+                      x={x - 3.6}
+                      y={top}
+                      width="7.2"
+                      height={tall}
+                      rx={eyes === "ronds" ? 3 : 1.6}
+                      fill="var(--art-eye-white)"
+                    />
+                    <rect
+                      x={x - 1.7}
+                      y={top + 0.3}
+                      width="3.4"
+                      height={tall - 0.5}
+                      rx="1"
+                      fill={eyeColor}
+                    />
+                    <rect
+                      x={x - 0.8}
+                      y={top + 1.4}
+                      width="1.6"
+                      height={tall - 2.6}
+                      fill="color-mix(in oklab, var(--art-front) 60%, black)"
+                    />
+                    <rect
+                      x={x + 0.2}
+                      y={top + 0.5}
+                      width="1.5"
+                      height="1.5"
+                      fill="var(--art-eye-white)"
+                    />
+                    <path
+                      d={
+                        eyes === "percants"
+                          ? `M${x + out * 4} ${top - 1.2}L${x - out * 4} ${top + 0.4}`
+                          : eyes === "doux"
+                            ? `M${x - out * 3.8} ${top}H${x + out * 2.6}L${x + out * 4.4} ${top + 1.8}`
+                            : `M${x - 3.8} ${top}H${x + 3.8}`
+                      }
+                      fill="none"
+                      stroke="color-mix(in oklab, var(--art-trunk) 55%, black)"
+                      strokeWidth="1.1"
+                      strokeLinecap="butt"
+                    />
+                  </g>
+                );
+              })}
             </>
           )}
           <path
             d={
               brows === "fronces"
-                ? "M32 30L39 32M49 32L56 30"
+                ? "M32 26.6L39 30M49 30L56 26.6"
                 : brows === "arques"
-                  ? "M32 31Q35 27 39 30M49 30Q53 27 56 31"
-                  : "M32 31Q36 29 39 30M49 30Q53 29 56 31"
+                  ? "M32 30Q35.5 25.4 39 28.6M49 28.6Q52.5 25.4 56 30"
+                  : "M32 29.4Q36 27.4 39 28.4M49 28.4Q53 27.4 56 29.4"
             }
             fill="none"
             stroke={hair}
-            strokeWidth={brows === "epais" ? 2 : 1}
+            strokeWidth={brows === "epais" ? 2.4 : 1.3}
           />
           <path
             d="M44 36L43 41Q45 43 47 41"
@@ -441,7 +511,7 @@ export function CozyHeroArt({
             opacity=".65"
           />
           <circle cx="46.2" cy="39.6" r=".8" fill="var(--art-sun)" opacity=".45" />
-          <path d="M39 46Q44 50 50 45" fill="none" stroke="var(--art-mouth)" strokeWidth="1.1" />
+          <path d="M39 46Q44 50 50 45" fill="none" stroke="var(--art-mouth)" strokeWidth="1.4" />
           <path
             d="M42 50.3Q44.5 51.4 47 50.2"
             fill="none"
@@ -458,8 +528,15 @@ export function CozyHeroArt({
           />
         </g>
         {freckles &&
-          [32, 35, 38, 51, 54, 57].map((x, i) => (
-            <circle key={x} cx={x} cy={42 + (i % 2)} r=".6" fill="var(--art-copper)" opacity=".8" />
+          [32, 36, 52, 56].map((x, i) => (
+            <rect
+              key={x}
+              x={x}
+              y={41 + (i % 2) * 1.6}
+              width="1.6"
+              height="1.6"
+              fill={`color-mix(in oklab, ${skin} 62%, var(--art-trunk))`}
+            />
           ))}
         {facial !== "none" && (
           <g fill={hairFill}>
@@ -499,33 +576,43 @@ export function CozyHeroArt({
           </g>
         )}
         {accessory === "echarpe" && (
-          <path
-            d="M34 53Q44 59 55 53L56 58Q51 62 48 60L50 77L43 75L43 60Q38 60 32 57Z"
+          <g
             fill="var(--art-sunset)"
-            stroke="var(--art-mist)"
-            strokeWidth=".6"
-          />
+            stroke="color-mix(in oklab, var(--art-sunset) 55%, var(--art-trunk))"
+            strokeWidth=".8"
+            strokeLinejoin="round"
+          >
+            <path d="M36 59L43 61L42 76L36 75Z" />
+            <path d="M33 52Q44 59 56 52L57 58Q44 65 32 58Z" />
+            <path d="M34 55.5Q44 62 56 55.5M36 71.5L42 72.5" fill="none" />
+          </g>
         )}
         {accessory === "casque" && (
-          <g fill="var(--art-cloth)" stroke="var(--art-metal)" strokeWidth="1">
-            <path d="M26 35Q22 12 44 11Q66 12 63 35" fill="none" strokeWidth="3" />
-            <rect x="23" y="32" width="7" height="13" rx="3" />
-            <rect x="59" y="32" width="7" height="13" rx="3" />
+          <g
+            fill="color-mix(in oklab, var(--art-front) 65%, var(--art-stone))"
+            stroke="color-mix(in oklab, var(--art-front) 70%, black)"
+            strokeWidth=".8"
+          >
+            <path d="M28 33Q27 12 44.5 12Q62 12 61 33" fill="none" strokeWidth="2.8" />
+            <rect x="24.5" y="30" width="6" height="13" rx="2.5" />
+            <rect x="58.5" y="30" width="6" height="13" rx="2.5" />
+            <path d="M26.5 34V39M62.5 34V39" stroke="var(--art-copper)" strokeWidth="1.4" />
           </g>
         )}
         {accessory === "livre" && (
           <g>
             <rect
-              x="64"
-              y="75"
+              x="62"
+              y="84"
               width="13"
-              height="20"
-              rx="2"
-              fill="var(--art-copper)"
-              stroke="var(--art-sun)"
-              strokeWidth=".7"
+              height="15"
+              rx="1"
+              fill="color-mix(in oklab, var(--art-copper) 55%, var(--art-trunk))"
+              stroke="color-mix(in oklab, var(--art-trunk) 70%, black)"
+              strokeWidth=".8"
             />
-            <path d="M67 77V93M70 80H74M70 83H74" stroke="var(--art-mist)" strokeWidth=".7" />
+            <rect x="63.4" y="85.4" width="2.2" height="12.2" fill="var(--art-eye-white)" />
+            <path d="M68 89H72.5M68 92H72.5" stroke="var(--art-sun)" strokeWidth="1.2" />
           </g>
         )}
         {accessory === "lanterne" && (
@@ -533,8 +620,8 @@ export function CozyHeroArt({
             <path
               d="M68 85V79Q72 74 76 79V85"
               fill="none"
-              stroke="var(--art-metal)"
-              strokeWidth="1.3"
+              stroke="color-mix(in oklab, var(--art-front) 55%, var(--art-metal))"
+              strokeWidth="1.5"
             />
             <rect x="66" y="84" width="12" height="15" rx="2" fill="var(--art-trunk)" />
             <rect x="69" y="86" width="6" height="10" rx="1" fill="var(--art-sun)" />
@@ -550,12 +637,18 @@ export function CozyHeroArt({
               width="18"
               height="12"
               rx="2"
-              fill="var(--art-cloth)"
-              stroke="var(--art-metal)"
-              strokeWidth=".7"
+              fill="color-mix(in oklab, var(--art-front) 70%, var(--art-stone))"
+              stroke="color-mix(in oklab, var(--art-front) 70%, black)"
+              strokeWidth=".8"
             />
-            <circle cx="45" cy="77" r="4" fill="var(--art-metal)" />
-            <circle cx="45" cy="77" r="2.5" fill="var(--art-sky)" />
+            <rect x="38" y="69.5" width="5" height="2.5" fill="var(--art-stone)" />
+            <circle cx="45" cy="77" r="4" fill="var(--art-stone-light)" />
+            <circle
+              cx="45"
+              cy="77"
+              r="2.6"
+              fill="color-mix(in oklab, var(--art-front) 80%, black)"
+            />
             <circle cx="44" cy="76" r="1" fill="var(--art-mist)" />
           </g>
         )}
