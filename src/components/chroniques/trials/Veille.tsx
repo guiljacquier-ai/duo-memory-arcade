@@ -1,44 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { inVision, infiltrationScore } from "@/lib/trial-rules";
+import { VEILLE, infiltrationScore, veilleGuards, veilleSeen } from "@/lib/trial-rules";
 import { sfx } from "@/lib/sfx";
 import { DPad, MapViewport, TrialFrame, useTrialClock, type TrialProps } from "./Common";
-const hides = [
-  [2, 8],
-  [3, 8],
-  [5, 5],
-  [5, 6],
-  [8, 3],
-  [9, 3],
-];
-const walls = [
-  [3, 3],
-  [4, 3],
-  [3, 4],
-  [7, 7],
-  [8, 7],
-  [7, 8],
-];
+const { hides, walls, start, goal } = VEILLE;
 export function Veille({ onDone }: TrialProps) {
   const clock = useTrialClock(),
-    [pos, setPos] = useState({ x: 1, y: 10 }),
+    [pos, setPos] = useState({ ...start }),
     [alerts, setAlerts] = useState(0),
-    [feedback, setFeedback] = useState("Rejoins le refuge au nord-est."),
+    [feedback, setFeedback] = useState(
+      "Quatre sentinelles veillent. Rejoins le refuge au nord-est.",
+    ),
     [reached, setReached] = useState(false);
   const immunity = useRef(-2),
     done = useRef(false);
   const t = clock.elapsed;
-  const guards = [
-    { x: 5 + Math.sin(t * 0.7) * 2, y: 3.6, a: t * 0.75 },
-    { x: 6.5, y: 7 + Math.sin(t * 0.85) * 1.7, a: Math.PI + t * 0.6 },
-  ];
+  const guards = veilleGuards(t);
   const hidden = hides.some(([x, y]) => x === pos.x && y === pos.y);
   useEffect(() => {
     if (clock.paused || done.current) return;
-    if (
-      !hidden &&
-      t - immunity.current > 1.5 &&
-      guards.some((g) => inVision(pos.x, pos.y, g.x, g.y, g.a))
-    ) {
+    if (t - immunity.current > 1.5 && veilleSeen(pos.x, pos.y, t)) {
       immunity.current = t;
       setAlerts((a) => a + 1);
       setFeedback("Repéré ! −20 %. Cache-toi dans les hautes herbes.");
@@ -48,7 +28,9 @@ export function Veille({ onDone }: TrialProps) {
   useEffect(() => {
     if ((clock.finished || reached) && !done.current) {
       done.current = true;
-      onDone(infiltrationScore(alerts, t, reached, 1 - Math.hypot(10 - pos.x, 1 - pos.y) / 13));
+      onDone(
+        infiltrationScore(alerts, t, reached, 1 - Math.hypot(goal.x - pos.x, goal.y - pos.y) / 13),
+      );
     }
   }, [clock.finished, reached, alerts, t, onDone, pos]);
   const move = (dx: number, dy: number) => {
@@ -57,7 +39,7 @@ export function Veille({ onDone }: TrialProps) {
       const x = Math.max(1, Math.min(10, p.x + dx)),
         y = Math.max(1, Math.min(10, p.y + dy));
       if (walls.some(([wx, wy]) => wx === x && wy === y)) return p;
-      if (x === 10 && y === 1) {
+      if (x === goal.x && y === goal.y) {
         setReached(true);
         sfx.chest();
       }
@@ -75,7 +57,11 @@ export function Veille({ onDone }: TrialProps) {
         <span>{hidden ? "Dissimulé" : "Visible"}</span>
       </div>
       <MapViewport onSwipe={move}>
-        <svg viewBox="0 0 360 360" role="img" aria-label="Carte des patrouilles, abris et refuge">
+        <svg
+          viewBox="0 0 360 360"
+          role="img"
+          aria-label="Carte des quatre patrouilles, des trois abris et du refuge"
+        >
           <rect width="360" height="360" fill="var(--art-ground)" />
           {Array.from({ length: 144 }, (_, i) => (
             <path

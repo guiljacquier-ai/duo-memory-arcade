@@ -1,12 +1,8 @@
-import { normalizeConfig, type Chronicle } from "./chroniques";
+import { DEFAULT_CONFIG, normalizeConfig, type Chronicle } from "./chroniques";
 
 const SAVE_PREFIX = "chroniques-creation-";
 
-export function createCreationId(): string {
-  return crypto.randomUUID().replaceAll("-", "").slice(0, 12);
-}
-
-/** UTF-8 safe, URL-safe encoding. The payload stays in the hash, not on a server. */
+/** UTF-8 safe, URL-safe encoding, kept so older self-contained links still open. */
 export function encodeGame(config: Chronicle): string {
   const bytes = new TextEncoder().encode(JSON.stringify(config));
   let binary = "";
@@ -28,17 +24,20 @@ export function decodeGame(payload: string): Chronicle | null {
   }
 }
 
-export function createShareUrl(config: Chronicle, id = createCreationId()): string {
+/** Saves the chronicle online and returns its short gift link. */
+export async function sealChronicle(config: Chronicle): Promise<string> {
   const normalized = normalizeConfig(config);
-  try {
-    localStorage.setItem(`${SAVE_PREFIX}${id}`, JSON.stringify(normalized));
-  } catch {
-    /* The autonomous hash remains available. */
-  }
-  return `${window.location.origin}/play/${id}#${encodeGame(normalized)}`;
+  const { supabase } = await import("@/integrations/supabase/client");
+  const { data, error } = await supabase.rpc("save_chronicle", {
+    p_data: JSON.parse(JSON.stringify(normalized)),
+  });
+  if (error || typeof data !== "string" || !data) throw new Error("seal-failed");
+  return `${window.location.origin}/play/${data}`;
 }
 
-export function loadSharedGame(id: string, payload: string): Chronicle | null {
+/** The demo, older self-contained links and this device's old saves need no network. */
+export function loadLocalGame(id: string, payload: string): Chronicle | null {
+  if (id === "demo") return DEFAULT_CONFIG;
   if (payload) return decodeGame(payload);
   try {
     const saved =
@@ -47,6 +46,15 @@ export function loadSharedGame(id: string, payload: string): Chronicle | null {
   } catch {
     return null;
   }
+}
+
+export async function loadSharedGame(id: string, payload: string): Promise<Chronicle | null> {
+  const local = loadLocalGame(id, payload);
+  if (local || payload) return local;
+  const { supabase } = await import("@/integrations/supabase/client");
+  const { data, error } = await supabase.rpc("get_chronicle", { p_id: id });
+  if (error) throw new Error("load-failed");
+  return data ? normalizeConfig(data) : null;
 }
 
 export async function copyText(value: string): Promise<boolean> {

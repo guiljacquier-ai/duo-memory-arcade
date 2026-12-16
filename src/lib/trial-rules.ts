@@ -116,3 +116,38 @@ export function generateMaze(seed: string): Maze {
   ];
   return { size, cells, fragments, exit, start };
 }
+
+/** Layout of the forest watch: few covers, each one a real tactical stop. */
+export const VEILLE = {
+  start: { x: 1, y: 10 },
+  goal: { x: 10, y: 1 },
+  hides: [
+    [3, 8],
+    [6, 6],
+    [8, 3],
+  ] as [number, number][],
+  walls: [
+    [3, 3],
+    [4, 3],
+    [3, 4],
+    [7, 7],
+    [8, 7],
+    [7, 8],
+    [5, 9],
+    [10, 4],
+  ] as [number, number][],
+};
+export type Sentinel = { x: number; y: number; a: number };
+/** Four sentinels: brisk patrols whose gaze sweeps instead of drifting. */
+export function veilleGuards(t: number): Sentinel[] {
+  return [
+    { x: 5.5 + Math.sin(t * 1.05) * 2.6, y: 3.5, a: Math.PI / 2 + Math.sin(t * 1.5) * 1.1 },
+    { x: 6.5, y: 7 + Math.sin(t * 1.2) * 1.9, a: Math.PI + Math.sin(t * 1.3 + 1) * 1.2 },
+    { x: 8.6, y: 1.4, a: t * 1.35 },
+    { x: 2.6 + Math.sin(t * 0.9 + 2) * 1.4, y: 5.6, a: Math.PI / 2 + Math.sin(t * 1.15) * 0.9 },
+  ];
+}
+export function veilleSeen(x: number, y: number, t: number) {
+  if (VEILLE.hides.some(([hx, hy]) => hx === x && hy === y)) return false;
+  return veilleGuards(t).some((g) => inVision(x, y, g.x, g.y, g.a));
+}

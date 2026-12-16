@@ -30,10 +30,11 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- The client-only Chronicle model lives in src/lib/chroniques.ts; browser state/localStorage holds editing drafts and autonomous /play/$id hash links carry shared creations without a backend.
+- The Chronicle model lives in src/lib/chroniques.ts; localStorage holds editing drafts. Sealed creations are immutable rows read/written only through the save_chronicle/get_chronicle database functions (no direct table access), so a link id is the only key; /play/demo and legacy hash links load without network.
+- Memory photos are compressed in the browser (lib/photo.ts) and stored as data URLs inside the Chronicle, validated by normalizeConfig, so drafts and sealed rows stay self-contained.
 - The three spaces are file routes /, /atelier and /aventure; /play/$id preserves gift links and uses the same Game orchestrator.
 - Original RPG illustrations and detailed no-photo heroes are SVG in components/chroniques/Art.tsx; their shared semantic palette lives in styles.css.
-- Each of the six trials has a separate module under components/chroniques/trials and a paused, visibility-aware clock; scoring and generated maps live in lib/trial-rules.ts to permit unit tests.
+- Each of the six trials has a separate module under components/chroniques/trials and a paused, visibility-aware clock; scoring, generated maps and the Veille layout/sentinels live in lib/trial-rules.ts to permit unit tests.
 - The Game orchestrator always briefs before each trial, then unlocks its memory; weighted power is computed once from the three scores for both two-phase bosses.
 - Boss timing/defense rules live in lib/combat-rules.ts; both bosses share BossBattle with distinct telegraphs and mechanics.
 - Sound and optional ambient music are synthesized with Web Audio in lib/sfx.ts after the user enables sound; no audio assets.

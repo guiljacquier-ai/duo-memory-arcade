@@ -39,7 +39,7 @@ export type Hero = {
   outfitColor: string;
   accessory: Accessory;
 };
-export type Memory = { title: string; text: string };
+export type Memory = { title: string; text: string; photo?: string };
 export type QuizQuestion = { question: string; choices: string[]; correct: number; hint: string };
 export type Chronicle = {
   bond: Bond;
@@ -54,6 +54,15 @@ export type Chronicle = {
 };
 
 export const MAX_TEXT = 140;
+/** Compressed JPEG data URL; larger values are dropped when a chronicle is validated. */
+export const MAX_PHOTO_CHARS = 260000;
+export function isPhoto(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    value.length <= MAX_PHOTO_CHARS &&
+    /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value)
+  );
+}
 export const STORAGE_KEY = "chroniques-a-deux-v1";
 
 export const BONDS: { id: Bond; label: string; description: string }[] = [
@@ -162,6 +171,8 @@ export type TrialMeta = {
   title: string;
   tagline: string;
   glyph: string;
+  /** Displayed duration in seconds. */
+  seconds: string;
   objective: string;
   controls: string;
   tip: string;
@@ -169,16 +180,18 @@ export type TrialMeta = {
 export const TRIALS: TrialMeta[] = [
   {
     id: "veille",
+    seconds: "20",
     title: "La Veille de la Forêt",
     tagline: "Infiltration tactique",
     glyph: "◐",
     objective:
-      "Traverse la clairière jusqu'au refuge sans entrer dans le cône de lumière des sentinelles.",
-    controls: "Flèches à l'écran ou du clavier. Les buissons et cabanes te cachent.",
-    tip: "Observe le rythme des rondes : chaque alerte coûte 20 %, la lenteur aussi.",
+      "Traverse la clairière jusqu'au refuge sans entrer dans le cône de lumière des quatre sentinelles.",
+    controls: "Flèches à l'écran ou du clavier. Seules trois touffes de hautes herbes te cachent.",
+    tip: "Les rondes sont vives : avance d'abri en abri quand les regards se détournent. Chaque alerte coûte 20 %.",
   },
   {
     id: "runes",
+    seconds: "30",
     title: "Les Runes Jumelles",
     tagline: "Mémoire à contraintes",
     glyph: "◆",
@@ -189,15 +202,17 @@ export const TRIALS: TrialMeta[] = [
   },
   {
     id: "harmonie",
+    seconds: "20",
     title: "L'Harmonie des Astres",
     tagline: "Rythme à 3 voies",
     glyph: "♪",
-    objective: "Frappe les notes quand elles touchent la ligne dorée, maintiens les notes longues.",
-    controls: "Touche les 3 pads (ou D, F, J). Garde le doigt appuyé sur les notes longues.",
+    objective: "Frappe chaque note d'un appui bref quand elle touche la ligne dorée.",
+    controls: "Touche les 3 pads (ou D, F, J) : un appui court par note, sans rien maintenir.",
     tip: "Parfait = 100 %, Bien = 60 %. Le combo multiplie ton éclat.",
   },
   {
     id: "sanctuaire",
+    seconds: "20",
     title: "Le Sanctuaire Sylvestre",
     tagline: "Gestion multi-besoins",
     glyph: "✦",
@@ -207,6 +222,7 @@ export const TRIALS: TrialMeta[] = [
   },
   {
     id: "arcanes",
+    seconds: "20",
     title: "L'Épreuve des Arcanes",
     tagline: "Quiz stratégique",
     glyph: "✶",
@@ -217,6 +233,7 @@ export const TRIALS: TrialMeta[] = [
   },
   {
     id: "labyrinthe",
+    seconds: "20–25",
     title: "Le Labyrinthe des Échos",
     tagline: "Exploration dans le brouillard",
     glyph: "▦",
@@ -496,7 +513,10 @@ export function applyBond(config: Chronicle, bond: Bond): Chronicle {
   return {
     ...config,
     bond,
-    memories: preset.memories.map((m) => ({ ...m })),
+    memories: preset.memories.map((m, i) => {
+      const photo = config.memories[i]?.photo;
+      return photo ? { ...m, photo } : { ...m };
+    }),
     quiz: preset.quiz.map((q) => ({ ...q, choices: [...q.choices] })),
     victoryMessage: preset.victoryMessage,
     reward: preset.reward,
@@ -610,7 +630,12 @@ export function normalizeConfig(value: unknown): Chronicle {
     trials,
     memories: preset.memories.map((fb, i) => {
       const m = isRecord(mems[i]) ? mems[i] : {};
-      return { title: str(m["title"], fb.title, 40), text: str(m["text"], fb.text, MAX_TEXT) };
+      const memory: Memory = {
+        title: str(m["title"], fb.title, 40),
+        text: str(m["text"], fb.text, MAX_TEXT),
+      };
+      if (isPhoto(m["photo"])) memory.photo = m["photo"];
+      return memory;
     }),
     quiz: preset.quiz.map((fb, i) => {
       const q = isRecord(rawQuiz[i]) ? rawQuiz[i] : {};

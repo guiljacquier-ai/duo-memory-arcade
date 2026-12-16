@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Clock3, Gift, Play, Swords } from "lucide-react";
+import { ArrowRight, Clock3, Feather, Gift, Play, Sparkles, Swords } from "lucide-react";
 import { BOSSES, BONDS, TRIALS, type Chronicle } from "@/lib/chroniques";
 import { HeroArt, TrialArt, WorldArt } from "./Art";
 
@@ -17,16 +17,36 @@ export function Home({ config }: { config: Chronicle }) {
           <h1>
             Les grandes aventures
             <br />
-            commencent à deux.
+            <em>commencent à deux.</em>
           </h1>
+          <p>
+            Offrez bien plus qu'un message : transformez vos souvenirs et vos photos en une quête
+            dont votre proche est le héros.
+          </p>
+          <div className="home-cta">
+            <Link to="/atelier" className="rpg-button rpg-cta">
+              <Feather size={16} /> Créer notre chronique <ArrowRight size={15} />
+            </Link>
+            <Link to="/play/$id" params={{ id: "demo" }} className="rpg-button rpg-demo">
+              <Play size={15} /> Tester une démo
+            </Link>
+          </div>
+          <ul className="home-badges">
+            <li className="badge-gold">
+              <Sparkles size={12} /> 100 % personnalisé
+            </li>
+            <li className="badge-emerald">
+              <Clock3 size={12} /> Prêt en 5 minutes
+            </li>
+            <li className="badge-coral">
+              <Gift size={12} /> Sans inscription
+            </li>
+          </ul>
         </div>
-        <p>
-          Offrez bien plus qu'un message.
-          <br />
-          Transformez vos souvenirs en une quête
-          <br />
-          dont votre proche est le héros.
-        </p>
+        <div className="home-duo" aria-hidden>
+          <HeroArt hero={config.h1} size={120} />
+          <HeroArt hero={config.h2} size={120} />
+        </div>
       </div>
       <div className="home-grid">
         <section className="adventure-cover">
@@ -79,13 +99,13 @@ export function Home({ config }: { config: Chronicle }) {
           </h2>
           <div className="chapter-route">
             {config.trials.map((id, i) => (
-              <div className="chapter-stop" key={id}>
+              <div className={`chapter-stop stop-${i}`} key={id}>
                 <small>Épreuve 0{i + 1}</small>
                 <h3>{TRIALS.find((t) => t.id === id)?.title}</h3>
                 <p>{config.memories[i]?.title}</p>
               </div>
             ))}
-            <div className="chapter-stop">
+            <div className="chapter-stop stop-boss">
               <small>Le gardien final</small>
               <h3>{boss.title}</h3>
               <p>{boss.subtitle}</p>
@@ -109,10 +129,12 @@ export function Home({ config }: { config: Chronicle }) {
       <div className="trial-gallery">
         {TRIALS.map((t) => (
           <article key={t.id} className="trial-small rpg-panel">
-            <TrialArt id={t.id} />
+            <TrialArt id={t.id} duo={[config.h1, config.h2]} />
             <div className="trial-small-body">
               <h3>{t.title}</h3>
-              <p>{t.tagline}</p>
+              <p>
+                {t.tagline} · {t.seconds} s
+              </p>
             </div>
           </article>
         ))}

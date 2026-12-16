@@ -2,20 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { rhythmJudgement, rhythmScore } from "@/lib/trial-rules";
 import { sfx } from "@/lib/sfx";
 import { TrialFrame, useTrialClock, type TrialProps } from "./Common";
+/** Short taps only: 24 notes on a steady pulse, never two lanes at once. */
 const NOTES = Array.from({ length: 24 }, (_, i) => ({
   id: i,
   lane: (i * 7 + Math.floor(i / 4)) % 3,
   at: 2 + i * 0.7,
-  long: i % 5 === 3,
-  duration: 0.48,
 }));
 export function Harmonie({ onDone }: TrialProps) {
   const clock = useTrialClock(),
     [judged, setJudged] = useState<Record<number, number>>({}),
     [combo, setCombo] = useState(0),
-    [feedback, setFeedback] = useState("D · F · J — frappe sur la ligne dorée.");
+    [flash, setFlash] = useState(-1),
+    [feedback, setFeedback] = useState("D · F · J — un appui bref sur la ligne dorée.");
   const scores = useRef<Record<number, number>>({}),
-    holding = useRef(new Map<number, { id: number; quality: number; start: number }>()),
     done = useRef(false);
   const record = (id: number, value: number) => {
     if (scores.current[id] !== undefined) return;
@@ -27,7 +26,8 @@ export function Harmonie({ onDone }: TrialProps) {
     } else setCombo(0);
   };
   const press = (lane: number) => {
-    if (clock.paused || done.current || holding.current.has(lane)) return;
+    if (clock.paused || done.current) return;
+    setFlash(lane);
     const note = NOTES.filter((n) => n.lane === lane && scores.current[n.id] === undefined).sort(
       (a, b) => Math.abs(a.at - clock.time.current) - Math.abs(b.at - clock.time.current),
     )[0];
@@ -39,58 +39,28 @@ export function Harmonie({ onDone }: TrialProps) {
       return;
     }
     setFeedback(quality === 1 ? "Parfait !" : "Bien !");
-    if (note.long) {
-      holding.current.set(lane, { id: note.id, quality, start: clock.time.current });
-      setFeedback("Maintiens la note…");
-    } else record(note.id, quality);
+    record(note.id, quality);
   };
-  const release = (lane: number) => {
-    const held = holding.current.get(lane);
-    if (!held) return;
-    const note = NOTES[held.id]!;
-    const ratio = Math.min(1, (clock.time.current - held.start) / note.duration);
-    record(note.id, held.quality * Math.max(0, ratio));
-    holding.current.delete(lane);
-    setFeedback(ratio > 0.85 ? "Note longue maîtrisée !" : "Note lâchée trop tôt.");
-  };
-  const handlers = useRef({ press, release });
-  handlers.current = { press, release };
+  const handler = useRef(press);
+  handler.current = press;
   useEffect(() => {
     const keys = ["d", "f", "j"];
     const down = (e: KeyboardEvent) => {
       const lane = keys.indexOf(e.key.toLowerCase());
       if (lane >= 0 && !e.repeat) {
         e.preventDefault();
-        handlers.current.press(lane);
+        handler.current(lane);
       }
     };
-    const up = (e: KeyboardEvent) => {
-      const lane = keys.indexOf(e.key.toLowerCase());
-      if (lane >= 0) handlers.current.release(lane);
-    };
     window.addEventListener("keydown", down);
-    window.addEventListener("keyup", up);
-    return () => {
-      window.removeEventListener("keydown", down);
-      window.removeEventListener("keyup", up);
-    };
+    return () => window.removeEventListener("keydown", down);
   }, []);
   useEffect(() => {
     if (clock.paused) return;
     for (const n of NOTES) {
-      if (
-        scores.current[n.id] === undefined &&
-        clock.elapsed > n.at + 0.3 &&
-        !holding.current.has(n.lane)
-      ) {
+      if (scores.current[n.id] === undefined && clock.elapsed > n.at + 0.3) {
         record(n.id, 0);
         setFeedback("Raté — retrouve le tempo.");
-      }
-      const h = holding.current.get(n.lane);
-      if (h?.id === n.id && clock.elapsed >= h.start + n.duration) {
-        record(n.id, h.quality);
-        holding.current.delete(n.lane);
-        setFeedback("Note longue maîtrisée !");
       }
     }
     if (clock.finished && !done.current) {
@@ -98,7 +68,7 @@ export function Harmonie({ onDone }: TrialProps) {
       onDone(
         rhythmScore(
           NOTES.map((n) => scores.current[n.id] ?? 0),
-          NOTES.map((n) => (n.long ? 1.5 : 1)),
+          NOTES.map(() => 1),
         ),
       );
     }
@@ -114,7 +84,7 @@ export function Harmonie({ onDone }: TrialProps) {
       </div>
       <div className="rhythm-board">
         {[0, 1, 2].map((lane) => (
-          <div className="rhythm-lane" key={lane}>
+          <div className={`rhythm-lane lane-${lane}`} key={lane}>
             {NOTES.filter(
               (n) =>
                 n.lane === lane &&
@@ -124,11 +94,8 @@ export function Harmonie({ onDone }: TrialProps) {
             ).map((n) => (
               <div
                 key={n.id}
-                className={`rhythm-note ${n.long ? "long" : ""}`}
-                style={{
-                  top: `${(1 - (n.at - clock.elapsed) / 2) * 80}%`,
-                  height: n.long ? "44px" : "14px",
-                }}
+                className="rhythm-note"
+                style={{ top: `${(1 - (n.at - clock.elapsed) / 2) * 80}%` }}
               />
             ))}
           </div>
@@ -140,20 +107,21 @@ export function Harmonie({ onDone }: TrialProps) {
           <button
             key={lane}
             aria-label={`Piste ${lane + 1}`}
+            className={`lane-${lane} ${flash === lane ? "pressed" : ""}`}
             onPointerDown={(e) => {
               e.preventDefault();
-              e.currentTarget.setPointerCapture(e.pointerId);
               press(lane);
             }}
-            onPointerUp={() => release(lane)}
-            onPointerCancel={() => release(lane)}
+            onPointerUp={() => setFlash(-1)}
+            onPointerLeave={() => setFlash(-1)}
+            onPointerCancel={() => setFlash(-1)}
           >
             {label}
           </button>
         ))}
       </div>
       <p className="mt-3 text-center text-xs text-muted-foreground">
-        Cuivre : frappe · Vert : maintiens
+        Un appui bref par note — rien à maintenir.
       </p>
     </TrialFrame>
   );

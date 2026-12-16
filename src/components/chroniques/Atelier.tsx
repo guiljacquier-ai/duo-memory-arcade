@@ -8,6 +8,8 @@ import {
   ChevronDown,
   WandSparkles,
   RotateCcw,
+  ImagePlus,
+  Trash2,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -33,8 +35,10 @@ import {
   toggleTrial,
   type Chronicle,
   type Hero,
+  type Memory,
 } from "@/lib/chroniques";
-import { createCreationId, createShareUrl, copyText } from "@/lib/share";
+import { sealChronicle, copyText } from "@/lib/share";
+import { compressPhoto } from "@/lib/photo";
 import { BossArt, HeroArt, TrialArt, WorldArt } from "./Art";
 import { sfx } from "@/lib/sfx";
 
@@ -58,7 +62,8 @@ export function Atelier({
     [variant, setVariant] = useState(0);
   const [share, setShare] = useState(""),
     [status, setStatus] = useState(""),
-    [creationId, setCreationId] = useState("");
+    [sealing, setSealing] = useState(false),
+    [photoError, setPhotoError] = useState(-1);
   const hero = heroIndex === 0 ? config.h1 : config.h2;
   const update = (patch: Partial<Chronicle>) => {
     onChange({ ...config, ...patch });
@@ -77,16 +82,39 @@ export function Atelier({
           config.memories.every((m) => m.title.trim() && m.text.trim())
         : !!config.victoryMessage.trim() && !!config.reward.trim();
   const copy = async () => {
-    const id = creationId || createCreationId();
-    setCreationId(id);
-    const url = createShareUrl(config, id);
-    setShare(url);
-    const ok = await copyText(url);
-    setStatus(
-      ok
-        ? "Sceau apposé. Le lien a été copié !"
-        : "Ton lien est prêt. Sélectionne-le ci-dessous pour le copier.",
-    );
+    setSealing(true);
+    setStatus("");
+    try {
+      const url = share || (await sealChronicle(config));
+      setShare(url);
+      const ok = await copyText(url);
+      setStatus(
+        ok
+          ? "Sceau apposé. Le lien a été copié !"
+          : "Ton lien est prêt. Sélectionne-le ci-dessous pour le copier.",
+      );
+    } catch {
+      setStatus("Le scellement a échoué. Vérifie ta connexion, puis réessaie.");
+    } finally {
+      setSealing(false);
+    }
+  };
+  const setPhoto = (index: number, photo: string | null) =>
+    update({
+      memories: config.memories.map((m, j): Memory => {
+        if (j !== index) return m;
+        const { title, text } = m;
+        return photo ? { title, text, photo } : { title, text };
+      }),
+    });
+  const pickPhoto = async (index: number, file: File | undefined) => {
+    if (!file) return;
+    try {
+      setPhoto(index, await compressPhoto(file));
+      setPhotoError(-1);
+    } catch {
+      setPhotoError(index);
+    }
   };
   return (
     <>
@@ -277,11 +305,13 @@ export function Atelier({
                       disabled={index < 0 && config.trials.length === 3}
                       onClick={() => update({ trials: toggleTrial(config.trials, t.id) })}
                     >
-                      <TrialArt id={t.id} />
+                      <TrialArt id={t.id} duo={[config.h1, config.h2]} />
                       {index >= 0 && <span className="order-badge">{index + 1}</span>}
                       <div className="text">
                         <h3>{t.title}</h3>
-                        <p>{t.tagline} · 20 secondes</p>
+                        <p>
+                          {t.tagline} · {t.seconds} secondes
+                        </p>
                       </div>
                     </button>
                   );
@@ -376,6 +406,61 @@ export function Atelier({
                       <WandSparkles size={12} /> Embellir le texte
                     </button>
                     <span>{config.memories[i]?.text.length ?? 0}/140</span>
+                  </div>
+                  <div className="photo-field">
+                    {config.memories[i]?.photo ? (
+                      <>
+                        <img
+                          className="photo-thumb"
+                          src={config.memories[i]?.photo}
+                          alt={`Aperçu de la photo du souvenir ${i + 1}`}
+                        />
+                        <div className="photo-actions">
+                          <label className="text-button flex items-center gap-1">
+                            <ImagePlus size={13} /> Remplacer la photo
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="sr-only"
+                              aria-label={`Remplacer la photo du souvenir ${i + 1}`}
+                              onChange={(e) => {
+                                void pickPhoto(i, e.target.files?.[0]);
+                                e.target.value = "";
+                              }}
+                            />
+                          </label>
+                          <button
+                            className="text-button flex items-center gap-1"
+                            aria-label={`Retirer la photo du souvenir ${i + 1}`}
+                            onClick={() => setPhoto(i, null)}
+                          >
+                            <Trash2 size={13} /> Retirer
+                          </button>
+                        </div>
+                      </>
+                    ) : (
+                      <label className="photo-add">
+                        <ImagePlus size={16} />
+                        <span>
+                          Ajouter une photo <small>(facultatif)</small>
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="sr-only"
+                          aria-label={`Ajouter une photo au souvenir ${i + 1}`}
+                          onChange={(e) => {
+                            void pickPhoto(i, e.target.files?.[0]);
+                            e.target.value = "";
+                          }}
+                        />
+                      </label>
+                    )}
+                    {photoError === i && (
+                      <p role="alert" className="photo-error">
+                        Cette image n'a pas pu être ajoutée. Essaie une autre photo.
+                      </p>
+                    )}
                   </div>
                 </div>
               ))}
@@ -539,19 +624,28 @@ export function Atelier({
                 </strong>
               </div>
               <p className="share-info mt-6">
-                Le lien contient votre récit, sans compte ni serveur. Copiez-le en entier, y compris
-                la longue partie après #. Seules les personnes à qui vous le transmettez pourront
-                découvrir votre cadeau ; elles pourront aussi le retransmettre.
+                En scellant, votre récit et ses photos sont enregistrés en ligne et reçoivent un
+                lien court, sans compte à créer. Seules les personnes à qui vous le transmettez
+                pourront découvrir votre cadeau ; elles pourront aussi le retransmettre. Une
+                chronique scellée ne change plus : modifiez puis scellez à nouveau pour obtenir un
+                nouveau lien.
               </p>
               <button
                 className="rpg-button mt-3 w-full"
                 disabled={
-                  config.trials.length !== 3 || !config.h1.name.trim() || !config.h2.name.trim()
+                  sealing ||
+                  config.trials.length !== 3 ||
+                  !config.h1.name.trim() ||
+                  !config.h2.name.trim()
                 }
                 onClick={() => void copy()}
               >
                 {status.includes("copié") ? <Check size={15} /> : <Copy size={15} />}{" "}
-                {status.includes("copié") ? "Lien copié !" : "Sceller & copier le lien"}
+                {sealing
+                  ? "Scellement en cours…"
+                  : status.includes("copié")
+                    ? "Lien copié !"
+                    : "Sceller & copier le lien"}
               </button>
               {status && (
                 <p role="status" className="share-status">

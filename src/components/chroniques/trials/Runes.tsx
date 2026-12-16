@@ -5,7 +5,7 @@ import { sfx } from "@/lib/sfx";
 import { TrialFrame, useTrialClock, type TrialProps } from "./Common";
 const glyphs = ["ᛟ", "ᚨ", "ᚱ", "ᛉ", "◈", "ᛞ"];
 export function Runes({ config, onDone }: TrialProps) {
-  const clock = useTrialClock();
+  const clock = useTrialClock(30);
   const [deck] = useState(() => {
     const d = [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5],
       rand = seeded(config.h1.name + config.h2.name);

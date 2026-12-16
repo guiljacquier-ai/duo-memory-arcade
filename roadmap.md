@@ -1,8 +1,9 @@
-# Refonte CHRONIQUES À DEUX
+# Évolution CHRONIQUES À DEUX
 
-- [x] Identité RPG originale, accueil narratif et navigation en 3 espaces.
-- [x] Atelier en 4 chapitres et héros SVG détaillés sans import photo.
-- [x] Six épreuves de 15–25 secondes avec briefings, commandes tactiles et scores.
-- [x] Puissance pondérée, compétences et deux boss en deux phases.
-- [x] Épilogue complet, carte de victoire et liens autonomes.
-- [x] Vérifications navigateur, tests et absence d'erreurs de compilation.
+- [ ] Accueil plus coloré : palette réchauffée, boutons « Créer notre chronique » et « Tester une démo », illustrations enrichies.
+- [ ] Photos facultatives sur les 3 souvenirs (Atelier, souvenir débloqué, écran final).
+- [ ] Lien court : créations et photos enregistrées en ligne avec Lovable Cloud (anciens liens longs toujours lisibles).
+- [ ] Harmonie : appuis courts uniquement.
+- [ ] Runes : +10 secondes.
+- [ ] Veille : plus de patrouilles, moins d'abris.
+- [ ] Vérifications : tests, navigateur, absence d'erreurs.

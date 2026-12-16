@@ -14,7 +14,7 @@ import {
   normalizeConfig,
   toggleTrial,
 } from "@/lib/chroniques";
-import { decodeGame, encodeGame } from "@/lib/share";
+import { decodeGame, encodeGame, loadLocalGame } from "@/lib/share";
 import {
   generateMaze,
   infiltrationScore,
@@ -24,6 +24,9 @@ import {
   rhythmJudgement,
   rhythmScore,
   runeScore,
+  VEILLE,
+  veilleGuards,
+  veilleSeen,
 } from "@/lib/trial-rules";
 import { bossPhase, defenseOutcome, actionReady } from "@/lib/combat-rules";
 describe("Chroniques creation", () => {
@@ -171,5 +174,89 @@ describe("boss tactics", () => {
     expect(defenseOutcome("architecte", "none", 9, 2, true).damage).toBe(0);
     expect(actionReady(0.3, 0)).toBe(false);
     expect(actionReady(0.7, 0)).toBe(true);
+  });
+});
+describe("Souvenir photos", () => {
+  const photo = "data:image/jpeg;base64,/9j/4AAQSkZJRg==";
+  it("keeps an optional photo per memory and stays valid without any", () => {
+    const withPhoto = normalizeConfig({
+      ...DEFAULT_CONFIG,
+      memories: DEFAULT_CONFIG.memories.map((m, i) => (i === 1 ? { ...m, photo } : m)),
+    });
+    expect(withPhoto.memories[1]?.photo).toBe(photo);
+    expect(withPhoto.memories[0]).not.toHaveProperty("photo");
+    expect(DEFAULT_CONFIG.memories.every((m) => m.photo === undefined)).toBe(true);
+  });
+  it("drops anything that is not a light embedded picture", () => {
+    for (const bad of ["https://example.com/a.jpg", "data:text/html;base64,AAAA", 12]) {
+      const c = normalizeConfig({
+        ...DEFAULT_CONFIG,
+        memories: DEFAULT_CONFIG.memories.map((m) => ({ ...m, photo: bad })),
+      });
+      expect(c.memories.some((m) => "photo" in m)).toBe(false);
+    }
+    const huge = photo + "A".repeat(300000);
+    const c = normalizeConfig({
+      ...DEFAULT_CONFIG,
+      memories: [{ title: "t", text: "x", photo: huge }],
+    });
+    expect(c.memories[0]).not.toHaveProperty("photo");
+  });
+  it("keeps photos when the bond changes its example texts", () => {
+    const base = normalizeConfig({
+      ...DEFAULT_CONFIG,
+      memories: DEFAULT_CONFIG.memories.map((m) => ({ ...m, photo })),
+    });
+    expect(applyBond(base, "family").memories.every((m) => m.photo === photo)).toBe(true);
+  });
+  it("opens the demo without any link payload", () => {
+    expect(loadLocalGame("demo", "")).toEqual(DEFAULT_CONFIG);
+  });
+});
+describe("Rebalanced trials", () => {
+  it("gives the runes ten more seconds than the other 20-second trials", () => {
+    expect(TRIALS.find((t) => t.id === "runes")?.seconds).toBe("30");
+    expect(TRIALS.find((t) => t.id === "veille")?.seconds).toBe("20");
+  });
+  it("describes the rhythm trial with short taps only", () => {
+    const harmonie = TRIALS.find((t) => t.id === "harmonie")!;
+    expect(`${harmonie.objective} ${harmonie.controls}`).not.toMatch(/mainti|longue/i);
+  });
+  it("guards the forest with four sentinels and only three covers", () => {
+    expect(veilleGuards(0)).toHaveLength(4);
+    expect(VEILLE.hides).toHaveLength(3);
+    for (const [x, y] of VEILLE.hides) expect(veilleSeen(x, y, 3)).toBe(false);
+  });
+  it("never spots the hero waiting at the start", () => {
+    for (let t = 0; t < 20; t += 0.04)
+      expect(veilleSeen(VEILLE.start.x, VEILLE.start.y, t)).toBe(false);
+  });
+  it("catches a hero who rushes straight to the refuge", () => {
+    const wall = (x: number, y: number) => VEILLE.walls.some(([a, b]) => a === x && b === y);
+    const rush = (first: 0 | 1, t0: number) => {
+      let x = VEILLE.start.x,
+        y = VEILLE.start.y,
+        t = t0,
+        last = -2,
+        alerts = 0;
+      for (let i = 0; i < 18; i++) {
+        const horizontal = i % 2 === first;
+        const nx = horizontal ? x + 1 : x,
+          ny = horizontal ? y : y - 1;
+        if (!wall(nx, ny)) [x, y] = [nx, ny];
+        for (let k = 0; k < 3; k++) {
+          if (t - last > 1.5 && veilleSeen(x, y, t)) {
+            last = t;
+            alerts++;
+          }
+          t += 0.04;
+        }
+      }
+      return alerts;
+    };
+    for (let t0 = 0; t0 < 6; t0 += 0.5) {
+      expect(rush(0, t0)).toBeGreaterThan(0);
+      expect(rush(1, t0)).toBeGreaterThan(0);
+    }
   });
 });

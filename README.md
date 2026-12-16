@@ -15,7 +15,7 @@ bun run test --maxWorkers=2
 - `/`: narrative overview and quick launch.
 - `/atelier`: four creation chapters, live hero editor and sharing.
 - `/aventure`: immersive play using the local creation.
-- `/play/$id#payload`: autonomous gift link, playable on another device without accounts or a server. Keep the entire hash when sharing.
+- `/play/$id`: short gift link; the sealed chronicle (with its optional memory photos) is stored in Lovable Cloud. `/play/demo` plays the built-in example and older `#payload` links still open.
 - `src/lib/chroniques.ts`: configuration, examples, normalization, power and rank.
 - `src/lib/trial-rules.ts`: scores and seeded maze generation.
 - `src/lib/combat-rules.ts`: boss phases, timing and defense outcomes.

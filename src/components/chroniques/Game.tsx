@@ -93,7 +93,7 @@ export function Game({ config }: { config: Chronicle }) {
           <section className="briefing rpg-panel reveal">
             <span className="overline">Briefing · Épreuve 0{chapter + 1} / 03</span>
             <h2>{meta.title}</h2>
-            <TrialArt id={id} />
+            <TrialArt id={id} duo={[config.h1, config.h2]} />
             <div className="briefing-block">
               <strong>Votre objectif</strong>
               <p>{meta.objective}</p>
@@ -107,8 +107,7 @@ export function Game({ config }: { config: Chronicle }) {
               <p>{meta.tip}</p>
             </div>
             <p className="text-xs text-muted-foreground my-5">
-              Durée : {id === "labyrinthe" ? "20–25" : "20"} secondes · Score de 0 à 100 % · Pause
-              disponible
+              Durée : {meta.seconds} secondes · Score de 0 à 100 % · Pause disponible
             </p>
             <button
               className="rpg-button w-full"
@@ -158,6 +157,11 @@ export function Game({ config }: { config: Chronicle }) {
             <span className="overline">Souvenir débloqué · Chapitre 0{chapter + 1}</span>
             <h2>{memory?.title}</h2>
             <div className="text-primary text-xl">─ ◇ ─</div>
+            {memory?.photo && (
+              <figure className="memory-photo">
+                <img src={memory.photo} alt={`Photo du souvenir : ${memory.title}`} />
+              </figure>
+            )}
             <blockquote>« {memory?.text} »</blockquote>
             <p className="text-xs text-muted-foreground mb-6">
               Votre lien s'affirme. Ce souvenir renforce votre puissance.
@@ -259,6 +263,11 @@ export function Game({ config }: { config: Chronicle }) {
                   Chapitre 0{i + 1} · {scores[i]} %
                 </span>
                 <h3>{m.title}</h3>
+                {m.photo && (
+                  <figure className="memory-photo small">
+                    <img src={m.photo} alt={`Photo du souvenir : ${m.title}`} />
+                  </figure>
+                )}
                 <p>{m.text}</p>
               </div>
             ))}

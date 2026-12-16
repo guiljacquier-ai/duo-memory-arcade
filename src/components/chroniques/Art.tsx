@@ -44,7 +44,26 @@ export function WorldArt({
           opacity={0.25 + (i % 4) * 0.1}
         />
       ))}
+      {[
+        [70, 120, 1.2],
+        [250, 80, 0.9],
+        [610, 110, 1.3],
+        [720, 170, 0.8],
+      ].map(([x, y, k], i) => (
+        <path
+          key={i}
+          transform={`translate(${x} ${y}) scale(${k})`}
+          d="M0 12H22V6H40V0H78V6H98V12H120V20H0Z"
+          fill="var(--art-bloom)"
+          opacity=".38"
+        />
+      ))}
       <circle cx="485" cy="235" r="148" fill={`url(#${id}glow)`} />
+      <path
+        d="M485 210 250 620H330ZM485 210 620 620H700ZM485 210 420 620H470Z"
+        fill="var(--art-sun)"
+        opacity=".07"
+      />
       <circle cx="485" cy="210" r="57" fill="var(--art-sun)" />
       <path
         d="M0 295 60 267 110 281 200 205 278 269 330 242 407 280 530 170 592 222 680 197 800 270V620H0Z"
@@ -110,6 +129,34 @@ export function WorldArt({
           </g>
         ))}
       </g>
+      <path d="M0 430 Q180 400 330 452 L300 520 0 540Z" fill="var(--art-emerald)" opacity=".5" />
+      <path
+        d="M800 420 Q650 410 560 470 L600 540 800 520Z"
+        fill="var(--art-emerald)"
+        opacity=".45"
+      />
+      {Array.from({ length: 26 }, (_, i) => {
+        const x = 20 + ((i * 97) % 760),
+          y = 430 + ((i * 53) % 150);
+        return (
+          <g key={i}>
+            <rect x={x + 1} y={y + 4} width="2" height="7" fill="var(--art-tree)" />
+            <rect
+              x={x}
+              y={y}
+              width="4"
+              height="4"
+              fill={
+                i % 3 === 0
+                  ? "var(--art-coral)"
+                  : i % 3 === 1
+                    ? "var(--art-sun)"
+                    : "var(--art-bloom)"
+              }
+            />
+          </g>
+        );
+      })}
       <g fill="var(--art-front)">
         <path d="M0 529 57 501 117 521 154 505 237 565 311 584 330 620H0Z" />
         <path d="M800 489 735 482 683 515 626 516 591 573 512 592 490 620H800Z" />
@@ -464,74 +511,321 @@ export function BossArt({ kind, hurt = false }: { kind: BossId; hurt?: boolean }
   );
 }
 
-export function TrialArt({ id }: { id: TrialId }) {
+const STARS = [
+  [14, 9],
+  [41, 20],
+  [72, 7],
+  [103, 16],
+  [131, 6],
+  [160, 19],
+  [188, 9],
+  [206, 26],
+  [55, 33],
+  [148, 34],
+];
+/** Colourful vignette of a trial; the duo stands in the scene when provided. */
+export function TrialArt({ id, duo }: { id: TrialId; duo?: [Hero, Hero] }) {
   return (
     <div className={`trial-art trial-art-${id}`} aria-hidden>
-      <svg viewBox="0 0 220 110" shapeRendering="crispEdges">
-        <path d="M0 100 30 57 58 78 94 31 140 62 173 30 220 58V110H0Z" fill="var(--art-distance)" />
+      <svg viewBox="0 0 220 110" preserveAspectRatio="xMidYMid slice" shapeRendering="crispEdges">
+        {STARS.map(([x, y], i) => (
+          <rect
+            key={i}
+            x={x}
+            y={y}
+            width={i % 3 === 0 ? 2 : 1}
+            height={i % 3 === 0 ? 2 : 1}
+            fill="var(--art-sun)"
+            opacity={0.45 + (i % 3) * 0.2}
+          />
+        ))}
         {id === "veille" && (
           <>
-            <path d="M25 78 36 55 47 78ZM165 71 177 41 189 71Z" fill="var(--art-tree)" />
-            <path d="M114 70 153 20 176 91Z" fill="var(--art-sun)" opacity=".2" />
-            <path d="M57 70H90V48H82V38H65V48H57Z" fill="var(--art-stone)" />
-            <rect x="67" y="56" width="13" height="17" fill="var(--art-sun)" />
+            <circle cx="176" cy="24" r="12" fill="var(--art-sun)" />
+            <circle cx="176" cy="24" r="20" fill="var(--art-sun)" opacity=".18" />
+            <path
+              d="M0 78 22 60 40 72 66 50 92 70 120 54 150 72 180 58 220 74V110H0Z"
+              fill="var(--art-far-tree)"
+            />
+            <path d="M0 84H220V110H0Z" fill="var(--art-ground)" />
+            {[18, 150, 198].map((x, i) => (
+              <g key={x} transform={`translate(${x} ${70 - i * 3})`}>
+                <path d="M0-34 -9-16H-5L-14 0H14L5-16H9Z" fill="var(--art-tree)" />
+                <path d="M-6-6H4M-2-20H5" stroke="var(--art-leaf-light)" strokeWidth="2" />
+                <rect x="-2" y="0" width="4" height="14" fill="var(--art-trunk)" />
+              </g>
+            ))}
+            <path d="M118 62 172 34 180 98Z" fill="var(--art-sun)" opacity=".28" />
+            <rect x="110" y="56" width="10" height="12" fill="var(--art-coral)" />
+            <rect x="112" y="50" width="6" height="6" fill="var(--art-stone-light)" />
+            <path d="M58 84V58H66V48H86V58H94V84Z" fill="var(--art-stone)" />
+            <path d="M58 58H94M66 48H86" stroke="var(--art-stone-light)" strokeWidth="2" />
+            <rect x="70" y="64" width="12" height="20" fill="var(--art-sun)" />
+            {[30, 36, 42, 128, 134, 186].map((x) => (
+              <path
+                key={x}
+                d={`M${x} 92v-10m3 10v-13m3 13v-9`}
+                stroke="var(--art-emerald)"
+                strokeWidth="2"
+              />
+            ))}
+            {[
+              [48, 44],
+              [104, 38],
+              [140, 82],
+              [204, 50],
+            ].map(([x, y], i) => (
+              <rect key={i} x={x} y={y} width="2" height="2" fill="var(--art-sun)" />
+            ))}
           </>
         )}
-        {id === "runes" &&
-          [45, 82, 119, 156].map((x, i) => (
-            <g key={i}>
-              <rect x={x} y="24" width="27" height="57" fill="var(--art-stone)" />
-              <path
-                d={`M${x + 13} 37 ${x + 22} 52 ${x + 13} 66 ${x + 4} 52Z`}
-                stroke="var(--art-sun)"
-                strokeWidth="2"
-                fill="none"
+        {id === "runes" && (
+          <>
+            <path d="M0 80 40 62 86 74 130 58 176 72 220 60V110H0Z" fill="var(--art-mountain)" />
+            <path d="M0 90H220V110H0Z" fill="var(--art-ground)" />
+            {[
+              [40, "var(--art-sun)"],
+              [80, "var(--art-coral)"],
+              [120, "var(--art-emerald)"],
+              [160, "var(--art-spectral-light)"],
+            ].map(([x, color], i) => {
+              const px = Number(x),
+                top = 26 + (i % 2) * 6;
+              return (
+                <g key={i}>
+                  <rect
+                    x={px - 4}
+                    y={top - 4}
+                    width="36"
+                    height="74"
+                    fill={String(color)}
+                    opacity=".14"
+                  />
+                  <path
+                    d={`M${px} ${top + 6}H${px + 6}V${top}H${px + 22}V${top + 6}H${px + 28}V94H${px}Z`}
+                    fill="var(--art-stone)"
+                  />
+                  <path
+                    d={`M${px} ${top + 6}H${px + 6}V${top}H${px + 22}`}
+                    stroke="var(--art-stone-light)"
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                  <path
+                    d={`M${px + 14} ${top + 16} ${px + 23} ${top + 31} ${px + 14} ${top + 46} ${px + 5} ${top + 31}Z M${px + 14} ${top + 24}V${top + 38}`}
+                    stroke={String(color)}
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                </g>
+              );
+            })}
+            {[
+              [30, 40],
+              [72, 22],
+              [112, 44],
+              [152, 20],
+              [196, 46],
+            ].map(([x, y], i) => (
+              <rect key={i} x={x} y={y} width="3" height="3" fill="var(--art-sun)" opacity=".8" />
+            ))}
+          </>
+        )}
+        {id === "harmonie" && (
+          <>
+            <path
+              d="M20 40 62 22 104 38 150 16 198 34"
+              stroke="var(--art-spectral-light)"
+              fill="none"
+              opacity=".7"
+            />
+            {[
+              [20, 40],
+              [62, 22],
+              [104, 38],
+              [150, 16],
+              [198, 34],
+            ].map(([x, y], i) => (
+              <rect
+                key={i}
+                x={(x ?? 0) - 2}
+                y={(y ?? 0) - 2}
+                width="5"
+                height="5"
+                fill="var(--art-sun)"
               />
-            </g>
-          ))}
-        {id === "harmonie" &&
-          [65, 110, 155].map((x, i) => (
-            <g key={i}>
-              <path d={`M${x} 0V92`} stroke="var(--art-spectral)" opacity=".4" />
-              <rect x={x - 8} y={15 + i * 18} width="16" height="10" fill="var(--art-sun)" />
-              <path d={`M${x - 14} 87H${x + 14}`} stroke="var(--art-sunset)" strokeWidth="4" />
-            </g>
-          ))}
+            ))}
+            {[
+              [60, "var(--art-coral)"],
+              [110, "var(--art-sun)"],
+              [160, "var(--art-emerald)"],
+            ].map(([x, color], i) => {
+              const px = Number(x);
+              return (
+                <g key={i}>
+                  <path
+                    d={`M${px - 12} 0H${px + 12}L${px + 20} 110H${px - 20}Z`}
+                    fill={String(color)}
+                    opacity=".2"
+                  />
+                  <rect
+                    x={px - 10}
+                    y={30 + ((i * 23) % 40)}
+                    width="20"
+                    height="9"
+                    fill={String(color)}
+                  />
+                  <rect
+                    x={px - 10}
+                    y={62 + ((i * 17) % 16)}
+                    width="20"
+                    height="9"
+                    fill={String(color)}
+                    opacity=".65"
+                  />
+                </g>
+              );
+            })}
+            <path d="M24 94H196" stroke="var(--art-sun)" strokeWidth="3" />
+            <path d="M24 98H196" stroke="var(--art-sun)" strokeWidth="2" opacity=".3" />
+          </>
+        )}
         {id === "sanctuaire" && (
           <>
-            <path d="M44 71 52 40 64 49 80 35 99 62 84 81H57Z" fill="var(--art-metal)" />
-            <path d="M129 75 126 48 139 55 151 45 172 72 157 89Z" fill="var(--art-copper)" />
-            <path d="M76 12 78 23 89 25 78 28 76 38 73 28 63 25 73 23Z" fill="var(--art-sun)" />
+            <circle cx="40" cy="26" r="13" fill="var(--art-sun)" />
+            <circle cx="40" cy="26" r="22" fill="var(--art-sun)" opacity=".2" />
+            <path d="M0 84 60 70 120 82 170 68 220 80V110H0Z" fill="var(--art-ground)" />
+            <rect x="106" y="50" width="10" height="38" fill="var(--art-trunk)" />
+            <path d="M84 52H138V40H146V22H132V10H92V22H78V40H84Z" fill="var(--art-emerald)" />
+            <path d="M92 22H120M84 40H110" stroke="var(--art-leaf-light)" strokeWidth="3" />
+            <g fill="var(--art-copper)">
+              <path d="M40 92V78H44V72H48V78H56V72H60V78H64V92H58V86H46V92Z" />
+              <rect x="64" y="80" width="10" height="5" />
+            </g>
+            <rect x="46" y="80" width="3" height="3" fill="var(--art-front)" />
+            <g fill="var(--art-spectral-light)">
+              <path d="M150 90V72H154V66H170V72H174V90Z" />
+            </g>
+            <path d="M155 74H160V79H155ZM164 74H169V79H164Z" fill="var(--art-sun)" />
+            <path d="M160 81H164V84H160Z" fill="var(--art-coral)" />
+            <g fill="var(--art-mist)">
+              <path d="M188 96V86H192V80H204V86H208V96H202V92H194V96Z" />
+              <path d="M192 80V72H194V78H202V72H204V80Z" />
+            </g>
+            {[
+              [22, 96, "var(--art-coral)"],
+              [84, 98, "var(--art-sun)"],
+              [128, 94, "var(--art-coral)"],
+              [178, 100, "var(--art-sun)"],
+              [100, 102, "var(--art-bloom)"],
+            ].map(([x, y, color], i) => (
+              <g key={i}>
+                <rect x={Number(x)} y={Number(y)} width="4" height="4" fill={String(color)} />
+                <rect
+                  x={Number(x) + 1}
+                  y={Number(y) + 4}
+                  width="2"
+                  height="5"
+                  fill="var(--art-tree)"
+                />
+              </g>
+            ))}
           </>
         )}
         {id === "arcanes" && (
           <>
+            <path d="M0 92H220V110H0Z" fill="var(--art-front)" opacity=".55" />
+            <ellipse
+              cx="110"
+              cy="54"
+              rx="70"
+              ry="18"
+              fill="none"
+              stroke="var(--art-spectral-light)"
+              opacity=".5"
+            />
+            <ellipse
+              cx="110"
+              cy="54"
+              rx="46"
+              ry="38"
+              fill="none"
+              stroke="var(--art-coral)"
+              opacity=".45"
+            />
+            <path d="M110 14 152 52 110 96 68 52Z" fill="var(--art-cloth)" />
             <path
-              d="M110 20 160 48 110 91 60 48Z"
-              fill="var(--art-cloth)"
+              d="M110 14 152 52 110 96 68 52Z"
+              fill="none"
               stroke="var(--art-sun)"
               strokeWidth="2"
             />
+            <path d="M110 14 124 52 110 96 96 52Z" fill="var(--art-spectral)" opacity=".6" />
             <path
-              d="M95 39Q110 27 123 41Q129 55 110 60V68M110 75V80"
+              d="M98 42Q110 30 121 42Q126 54 110 59V66M110 74V79"
               fill="none"
               stroke="var(--art-sun)"
-              strokeWidth="3"
+              strokeWidth="4"
             />
+            {[30, 190].map((x) => (
+              <g key={x}>
+                <rect x={x - 4} y="70" width="8" height="24" fill="var(--art-mist)" />
+                <path d={`M${x} 56 ${x + 5} 66 ${x} 70 ${x - 5} 66Z`} fill="var(--art-fire)" />
+                <rect x={x - 1} y="62" width="3" height="5" fill="var(--art-sun)" />
+                <circle cx={x} cy="64" r="14" fill="var(--art-fire)" opacity=".18" />
+              </g>
+            ))}
+            {[
+              [52, 26],
+              [168, 30],
+              [42, 52],
+              [180, 58],
+            ].map(([x, y], i) => (
+              <path
+                key={i}
+                d={`M${x} ${(y ?? 0) - 4}l2 3 3 1-3 1-2 3-2-3-3-1 3-1Z`}
+                fill="var(--art-sun)"
+              />
+            ))}
           </>
         )}
         {id === "labyrinthe" && (
           <>
+            <rect x="34" y="12" width="152" height="88" fill="var(--art-front)" opacity=".5" />
+            <circle cx="112" cy="58" r="34" fill="var(--art-sun)" opacity=".2" />
+            <circle cx="112" cy="58" r="18" fill="var(--art-sun)" opacity=".25" />
             <path
-              d="M45 20H175V90H45ZM70 20V69H110V90M95 20V45H148V70H132M45 45H60M175 45H158"
+              d="M38 16H182V96H38ZM64 16V70H104V96M90 16V42H146V70H128M38 44H52M182 44H164M146 70V84H164"
               stroke="var(--art-stone-light)"
-              strokeWidth="8"
+              strokeWidth="7"
               fill="none"
             />
-            <rect x="109" y="53" width="7" height="9" fill="var(--art-sun)" />
+            <path d="M38 16H182" stroke="var(--art-mist)" strokeWidth="2" opacity=".6" />
+            <rect x="109" y="52" width="6" height="10" fill="var(--art-trunk)" />
+            <path d="M112 42 117 50 112 54 107 50Z" fill="var(--art-fire)" />
+            {[
+              [52, 30],
+              [160, 30],
+              [78, 84],
+            ].map(([x, y], i) => (
+              <path
+                key={i}
+                d={`M${x} ${(y ?? 0) - 6}l5 6-5 6-5-6Z`}
+                fill="var(--art-coral)"
+                stroke="var(--art-sun)"
+              />
+            ))}
+            <path d="M166 78H178V94H166Z" fill="var(--art-emerald)" />
+            <rect x="170" y="82" width="4" height="8" fill="var(--art-sun)" />
           </>
         )}
       </svg>
+      {duo && (
+        <div className="trial-duo">
+          <HeroArt hero={duo[0]} size={30} />
+          <HeroArt hero={duo[1]} size={30} />
+        </div>
+      )}
     </div>
   );
 }
