@@ -40,6 +40,7 @@ import {
 import { sealChronicle, copyText } from "@/lib/share";
 import { compressPhoto } from "@/lib/photo";
 import { BossArt, HeroArt, TrialArt, WorldArt } from "./Art";
+import { TrialInfo } from "./TrialInfo";
 import { sfx } from "@/lib/sfx";
 
 const CHAPTERS = [
@@ -304,29 +305,34 @@ export function Atelier({
               <p className="intro">
                 Choisissez 3 épreuves parmi 6, ordonnez-les et associez vos souvenirs à chaque
                 chapitre.{" "}
-                <strong className="text-primary">{config.trials.length}/3 choisies</strong>
+                <strong className="selection-count" aria-live="polite">
+                  {config.trials.length}/3 choisies
+                </strong>
               </p>
               <div className="trial-selection">
                 {TRIALS.map((t) => {
                   const index = config.trials.indexOf(t.id);
                   return (
-                    <button
-                      key={t.id}
-                      aria-pressed={index >= 0}
-                      aria-label={`Choisir ${t.title}`}
-                      className={`select-trial ${index >= 0 ? "selected" : ""}`}
-                      disabled={index < 0 && config.trials.length === 3}
-                      onClick={() => update({ trials: toggleTrial(config.trials, t.id) })}
-                    >
-                      <TrialArt id={t.id} duo={[config.h1, config.h2]} />
-                      {index >= 0 && <span className="order-badge">{index + 1}</span>}
-                      <div className="text">
-                        <h3>{t.title}</h3>
-                        <p>
-                          {t.tagline} · {t.seconds} secondes
-                        </p>
-                      </div>
-                    </button>
+                    <article key={t.id} className={`select-trial ${index >= 0 ? "selected" : ""}`}>
+                      <button
+                        type="button"
+                        className="trial-select-button"
+                        aria-pressed={index >= 0}
+                        aria-label={`Choisir ${t.title}`}
+                        disabled={index < 0 && config.trials.length === 3}
+                        onClick={() => update({ trials: toggleTrial(config.trials, t.id) })}
+                      >
+                        <TrialArt id={t.id} />
+                        {index >= 0 && <span className="order-badge">{index + 1}</span>}
+                        <div className="text">
+                          <h3>{t.title}</h3>
+                          <p>
+                            {t.tagline} · {t.seconds} secondes
+                          </p>
+                        </div>
+                      </button>
+                      <TrialInfo trial={t} />
+                    </article>
                   );
                 })}
               </div>

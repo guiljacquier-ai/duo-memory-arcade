@@ -587,65 +587,121 @@
 .trial-gallery {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 .trial-small {
-  overflow: hidden;
-}
-.trial-art {
   position: relative;
-  background: linear-gradient(180deg, var(--art-sky), var(--art-distance));
-  height: 104px;
   overflow: hidden;
-}
-.trial-art-veille {
-  background: linear-gradient(180deg, var(--art-sky), var(--art-distance) 70%, var(--art-emerald));
-}
-.trial-art-runes {
-  background: linear-gradient(180deg, var(--art-mountain), var(--art-sunset));
-}
-.trial-art-harmonie {
-  background: linear-gradient(180deg, var(--art-cloth), var(--art-spectral));
-}
-.trial-art-sanctuaire {
-  background: linear-gradient(180deg, var(--art-sunset), var(--art-mist) 55%, var(--art-emerald));
-}
-.trial-art-arcanes {
-  background: linear-gradient(160deg, var(--art-cloth), var(--art-mountain) 55%, var(--art-coral));
-}
-.trial-art-labyrinthe {
-  background: linear-gradient(180deg, var(--art-stone), var(--art-sky));
-}
-.trial-duo {
-  position: absolute;
-  left: 4px;
-  bottom: 0;
-  display: flex;
-  align-items: end;
-  pointer-events: none;
-}
-.trial-small {
   transition: transform 0.2s;
 }
 .trial-small:hover {
   transform: translateY(-3px);
 }
+.trial-art-frame {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.trial-art {
+  position: relative;
+  height: 112px;
+  overflow: hidden;
+  background: var(--art-sky);
+}
+.trial-art-veille {
+  background: linear-gradient(180deg, var(--art-front), var(--art-sky) 65%, var(--art-ground));
+}
+.trial-art-runes {
+  background: linear-gradient(180deg, var(--art-front), var(--art-mountain));
+}
+.trial-art-harmonie {
+  background: linear-gradient(180deg, var(--art-front), var(--art-cloth));
+}
+.trial-art-sanctuaire {
+  background: linear-gradient(180deg, var(--art-sunset), var(--art-mist) 55%, var(--art-emerald));
+}
+.trial-art-arcanes {
+  background: linear-gradient(160deg, var(--art-front), var(--art-cloth));
+}
+.trial-art-labyrinthe {
+  background: linear-gradient(180deg, var(--art-front), var(--art-stone));
+}
 .trial-art svg {
+  display: block;
   width: 100%;
   height: 100%;
 }
+.trial-info-trigger {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid color-mix(in oklab, var(--primary) 58%, var(--border));
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 88%, transparent);
+  color: var(--primary);
+  box-shadow: 0 4px 16px color-mix(in oklab, var(--background) 75%, transparent);
+  backdrop-filter: blur(4px);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.trial-info-trigger:hover,
+.trial-info-trigger[aria-expanded="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transform: scale(1.05);
+}
+.trial-help-popover {
+  max-width: calc(100vw - 24px);
+  padding: 16px;
+  border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--card) 92%, var(--dusk)),
+    var(--background)
+  );
+  box-shadow: var(--shadow-glow);
+}
+.trial-help-popover .overline {
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+.trial-help-popover h3 {
+  margin: 7px 0 8px;
+  color: var(--foreground);
+  font-size: 20px;
+  line-height: 1.25;
+}
+.trial-help-popover p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.65;
+}
 .trial-small-body {
-  padding: 13px 12px;
+  min-height: 100px;
+  padding: 14px 13px 15px;
 }
 .trial-small h3 {
   margin: 0;
-  font-size: 17px;
-  line-height: 1.3;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: normal;
+  text-wrap: balance;
 }
 .trial-small p {
-  font-size: 11px;
+  margin: 8px 0 0;
   color: var(--muted-foreground);
-  margin: 7px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
 }
 .home-how {
   margin-top: 32px;
@@ -997,50 +1053,92 @@
   padding-top: 22px;
   border-top: 1px solid var(--border);
 }
+.selection-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-left: 4px;
+  padding: 4px 9px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  color: var(--primary);
+  white-space: nowrap;
+}
 .trial-selection {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
 }
 .select-trial {
-  padding: 0;
-  text-align: left;
+  position: relative;
+  min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 7px;
   background: var(--background);
-  position: relative;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 .select-trial.selected {
   border-color: var(--primary);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 28%, transparent);
+}
+.trial-select-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--foreground);
+  text-align: left;
+}
+.trial-select-button:focus-visible {
+  outline-offset: -3px;
+}
+.trial-select-button:disabled {
+  opacity: 0.72;
 }
 .select-trial .trial-art {
-  height: 105px;
+  height: 122px;
+  border-bottom: 1px solid var(--border);
 }
 .select-trial .text {
-  padding: 13px;
+  min-height: 91px;
+  padding: 15px;
 }
 .select-trial h3 {
   margin: 0;
-  font-size: 20px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: normal;
+  text-wrap: balance;
 }
 .select-trial p {
-  font-size: 10px;
+  margin: 7px 0 0;
   color: var(--muted-foreground);
-  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
 }
 .order-badge {
   position: absolute;
-  top: 9px;
-  right: 9px;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--foreground);
+  border-radius: 5px;
   background: var(--primary);
   color: var(--primary-foreground);
+  box-shadow: 0 4px 12px color-mix(in oklab, var(--background) 65%, transparent);
+  font-size: 15px;
   font-weight: 700;
-  border-radius: 3px;
 }
 .memory-editor {
   padding: 18px;
@@ -1940,7 +2038,39 @@
     margin-top: 0;
   }
   .trial-gallery {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .trial-small .trial-art {
+    height: 106px;
+  }
+  .trial-small-body {
+    min-height: 104px;
+    padding: 13px 11px 15px;
+  }
+  .trial-small h3 {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .trial-small p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .trial-info-trigger {
+    top: 2px;
+    right: 2px;
+    width: 44px;
+    height: 44px;
+  }
+  .trial-help-popover {
+    padding: 15px;
+  }
+  .trial-help-popover h3 {
+    font-size: 21px;
+  }
+  .trial-help-popover p {
+    font-size: 13px;
+    line-height: 1.6;
   }
   .section-head {
     margin-top: 29px;
@@ -2101,10 +2231,30 @@
     font-size: 11px;
   }
   .trial-selection {
-    gap: 9px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .select-trial .trial-art {
+    height: 150px;
+  }
+  .select-trial .text {
+    min-height: 0;
+    padding: 16px 18px 18px;
   }
   .select-trial h3 {
-    font-size: 19px;
+    font-size: 23px;
+    line-height: 1.25;
+  }
+  .select-trial p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .order-badge {
+    top: 11px;
+    left: 11px;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
   }
   .game-screen {
     padding: 15px 13px;

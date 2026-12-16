@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { BOSSES, BONDS, TRIALS, type Chronicle } from "@/lib/chroniques";
 import { HeroArt, TrialArt, WorldArt } from "./Art";
+import { TrialInfo } from "./TrialInfo";
 
 export function Home({ config }: { config: Chronicle }) {
   const boss = BOSSES.find((b) => b.id === config.boss)!;
@@ -139,7 +140,10 @@ export function Home({ config }: { config: Chronicle }) {
       <div className="trial-gallery">
         {TRIALS.map((t) => (
           <article key={t.id} className="trial-small rpg-panel">
-            <TrialArt id={t.id} duo={[config.h1, config.h2]} />
+            <div className="trial-art-frame">
+              <TrialArt id={t.id} />
+              <TrialInfo trial={t} />
+            </div>
             <div className="trial-small-body">
               <h3>{t.title}</h3>
               <p>

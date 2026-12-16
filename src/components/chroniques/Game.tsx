@@ -93,7 +93,7 @@ export function Game({ config }: { config: Chronicle }) {
           <section className="briefing rpg-panel reveal">
             <span className="overline">Briefing · Épreuve 0{chapter + 1} / 03</span>
             <h2>{meta.title}</h2>
-            <TrialArt id={id} duo={[config.h1, config.h2]} />
+            <TrialArt id={id} />
             <div className="briefing-block">
               <strong>Votre objectif</strong>
               <p>{meta.objective}</p>
