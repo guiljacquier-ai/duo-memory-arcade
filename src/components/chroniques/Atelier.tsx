@@ -185,6 +185,14 @@ export function Atelier({
                   onChange={(e) => updateHero({ name: e.target.value })}
                 />
               </label>
+              <div className="mobile-hero-preview" data-testid="mobile-hero-preview">
+                <HeroArt hero={hero} size={54} />
+                <div className="mobile-hero-preview-copy">
+                  <span>Aperçu en direct</span>
+                  <strong>{hero.name || `Héros ${heroIndex + 1}`}</strong>
+                  <small>Vos choix s’affichent ici</small>
+                </div>
+              </div>
               <h3 className="text-xl mb-4 mt-6">Visage & regard</h3>
               <Swatches
                 label="Carnation"
@@ -269,15 +277,20 @@ export function Atelier({
                 value={hero.outfitColor}
                 onChange={(outfitColor) => updateHero({ outfitColor })}
               />
-              <label className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
-                Couleur sur mesure
-                <input
-                  aria-label="Couleur personnalisée de tenue"
-                  type="color"
-                  value={hero.outfitColor}
-                  className="w-12 h-9 p-1"
-                  onChange={(e) => updateHero({ outfitColor: e.target.value })}
-                />
+              <label className="custom-color-field">
+                <span className="custom-color-copy">
+                  <strong>Couleur sur mesure</strong>
+                  <small>Choisissez la teinte exacte de la tenue</small>
+                </span>
+                <span className="custom-color-control">
+                  <span>{hero.outfitColor.toUpperCase()}</span>
+                  <input
+                    aria-label="Couleur personnalisée de tenue"
+                    type="color"
+                    value={hero.outfitColor}
+                    onChange={(e) => updateHero({ outfitColor: e.target.value })}
+                  />
+                </span>
               </label>
               <p className="intro mt-6">
                 Chaque trait compose votre personnage en temps réel. Aucun import photo : vos héros
