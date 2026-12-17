@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
-import type { Chronicle } from "@/lib/chroniques";
+import type { Chronicle, TrialId } from "@/lib/chroniques";
+import { TRIAL_SCENES } from "../trial-scenes";
 export type TrialProps = { config: Chronicle; onDone: (score: number) => void };
 export function useTrialClock(duration = 20) {
   const [elapsed, setElapsed] = useState(0),
@@ -28,19 +29,24 @@ export function useTrialClock(duration = 20) {
   };
 }
 export function TrialFrame({
+  id,
   title,
   clock,
   children,
   feedback,
 }: {
+  id: TrialId;
   title: string;
   clock: ReturnType<typeof useTrialClock>;
   children: ReactNode;
   feedback: string;
 }) {
   return (
-    <section className="rpg-panel">
-      <header className="trial-head">
+    <section className={`rpg-panel trial-frame trial-frame-${id}`}>
+      <header
+        className="trial-head"
+        style={{ backgroundImage: `var(--trial-head-veil), url(${TRIAL_SCENES[id]})` }}
+      >
         <span>{title}</span>
         <div className="flex items-center gap-3">
           <span className="timer" role="timer">

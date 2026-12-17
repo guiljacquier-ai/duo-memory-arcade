@@ -346,7 +346,7 @@ export function Atelier({
                           </p>
                         </div>
                       </button>
-                      <TrialInfo trial={t} />
+                      <TrialInfo trial={t} bond={config.bond} />
                     </article>
                   );
                 })}

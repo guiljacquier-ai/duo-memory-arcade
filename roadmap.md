@@ -1,5 +1,6 @@
-# Pixel-art de l’aperçu de l’Atelier
+# Univers des mini-jeux
 
-- [x] Décor « Votre légende prend vie » en pixel-art à grain fin.
-- [x] Héros en sprites pixel-art (scène, éditeur, récapitulatif), toutes options conservées.
-- [x] Vérifier options, liens et récapitulatif à 360/1280 px.
+- [x] Sens & symbolique de chaque épreuve (briefing et info-bulles), selon le lien.
+- [x] Illustrations pixel-art des six épreuves (cartes et briefings).
+- [x] Ambiance pixel-art des écrans de jeu, règles inchangées.
+- [x] Vérifier les six épreuves (chrono, pause, progression) à 360 px.

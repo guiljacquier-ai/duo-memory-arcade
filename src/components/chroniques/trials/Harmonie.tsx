@@ -75,7 +75,7 @@ export function Harmonie({ onDone }: TrialProps) {
   }, [clock.elapsed, clock.finished, clock.paused, onDone]);
   const hit = Object.values(judged).filter((v) => v > 0).length;
   return (
-    <TrialFrame title="L'Harmonie des Astres" clock={clock} feedback={feedback}>
+    <TrialFrame id="harmonie" title="L'Harmonie des Astres" clock={clock} feedback={feedback}>
       <div className="flex justify-between mb-3 text-xs text-muted-foreground">
         <span>
           Combo {combo} · éclat ×{Math.min(4, 1 + Math.floor(combo / 5))}

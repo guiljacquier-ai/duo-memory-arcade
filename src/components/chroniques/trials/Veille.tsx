@@ -48,6 +48,7 @@ export function Veille({ onDone }: TrialProps) {
   };
   return (
     <TrialFrame
+      id="veille"
       title="La Veille de la Forêt"
       clock={clock}
       feedback={hidden ? "À couvert. Observe les sentinelles…" : feedback}

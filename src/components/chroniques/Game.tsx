@@ -5,6 +5,7 @@ import {
   BOSSES,
   SKILLS,
   TRIALS,
+  TRIAL_MEANINGS,
   computePower,
   computeRank,
   type Chronicle,
@@ -93,7 +94,12 @@ export function Game({ config }: { config: Chronicle }) {
           <section className="briefing rpg-panel reveal">
             <span className="overline">Briefing · Épreuve 0{chapter + 1} / 03</span>
             <h2>{meta.title}</h2>
-            <TrialArt id={id} />
+            <TrialArt id={id} eager />
+            <div className="briefing-meaning">
+              <span className="overline">Sens & symbolique</span>
+              <strong>{TRIAL_MEANINGS[id].theme}</strong>
+              <p>{TRIAL_MEANINGS[id].byBond[config.bond]}</p>
+            </div>
             <div className="briefing-block">
               <strong>Votre objectif</strong>
               <p>{meta.objective}</p>

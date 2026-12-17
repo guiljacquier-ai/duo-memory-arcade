@@ -1,6 +1,6 @@
 import { Info } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import type { TrialId, TrialMeta } from "@/lib/chroniques";
+import { TRIAL_MEANINGS, type Bond, type TrialId, type TrialMeta } from "@/lib/chroniques";
 
 const TRIAL_HELP: Record<TrialId, string> = {
   veille:
@@ -17,7 +17,8 @@ const TRIAL_HELP: Record<TrialId, string> = {
     "Ramasse les trois fragments puis rejoins la sortie avant que la torche ne s’éteigne. Évite les ombres et avance sans détour : chaque collision coûte 10 % et du temps.",
 };
 
-export function TrialInfo({ trial }: { trial: TrialMeta }) {
+export function TrialInfo({ trial, bond }: { trial: TrialMeta; bond: Bond }) {
+  const meaning = TRIAL_MEANINGS[trial.id];
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -40,6 +41,11 @@ export function TrialInfo({ trial }: { trial: TrialMeta }) {
         <span className="overline">Comment jouer · Bien scorer</span>
         <h3>{trial.title}</h3>
         <p>{TRIAL_HELP[trial.id]}</p>
+        <div className="trial-meaning">
+          <span className="overline">Sens & symbolique</span>
+          <strong>{meaning.theme}</strong>
+          <p>{meaning.byBond[bond]}</p>
+        </div>
       </PopoverContent>
     </Popover>
   );

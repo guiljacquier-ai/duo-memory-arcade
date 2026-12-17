@@ -244,6 +244,70 @@ export const TRIALS: TrialMeta[] = [
   },
 ];
 
+/** What each trial says about the duo: a short theme, then a reading adapted to the bond. */
+export const TRIAL_MEANINGS: Record<TrialId, { theme: string; byBond: Record<Bond, string> }> = {
+  veille: {
+    theme: "Patience · Attention · Le bon moment",
+    byBond: {
+      love: "Aimer, c’est aussi savoir attendre : lire les signaux de l’autre et avancer au bon moment, ensemble, sans jamais forcer ni brusquer.",
+      friendship:
+        "Une amitié solide sait attendre : remarquer ce que l’autre ne dit pas, respecter son rythme et faire un pas au bon moment, sans forcer.",
+      family:
+        "En famille, on veille les uns sur les autres : écouter les signaux discrets, laisser à chacun son temps et avancer au bon moment, sans brusquer.",
+    },
+  },
+  runes: {
+    theme: "Mémoire partagée · Observation · Patience",
+    byBond: {
+      love: "Chaque paire retrouvée est un souvenir gardé à deux. S’observer, se souvenir et laisser le temps révéler ce qui est encore scellé : c’est ainsi que l’on se connaît vraiment.",
+      friendship:
+        "Chaque paire retrouvée est une histoire que vous êtes seuls à connaître. Se souvenir ensemble, s’observer et patienter pour ouvrir ce qui reste scellé : la complicité naît ainsi.",
+      family:
+        "Chaque paire retrouvée est un souvenir de famille transmis. Se rappeler ensemble, s’observer et laisser le temps révéler ce qui est encore scellé : voilà ce qui relie les générations.",
+    },
+  },
+  harmonie: {
+    theme: "Écoute · Rythme partagé · Justesse",
+    byBond: {
+      love: "Un couple trouve sa musique en s’écoutant : accorder vos rythmes et choisir le moment juste compte plus que la précipitation.",
+      friendship:
+        "Entre amis, on n’avance pas toujours au même tempo : s’écouter, retrouver un rythme commun et arriver au moment juste vaut mieux que se presser.",
+      family:
+        "Dans une famille, chacun a son tempo : s’écouter, s’accorder et être là au moment juste compte davantage que la précipitation.",
+    },
+  },
+  sanctuaire: {
+    theme: "Soin · Présence · Équilibre",
+    byBond: {
+      love: "Prendre soin de l’autre, c’est répondre à son vrai besoin, pas à celui qu’on imagine : une attention juste, donnée à temps, nourrit l’amour au quotidien.",
+      friendship:
+        "Être un ami, c’est sentir ce dont l’autre a besoin, réconfort, écoute ou simple présence, et le lui offrir avant qu’il ne s’épuise.",
+      family:
+        "Dans une famille, chacun a des besoins différents : partager son attention avec justesse, sans oublier personne, garde le foyer en harmonie.",
+    },
+  },
+  arcanes: {
+    theme: "Connaissance de l’autre · Confiance · Intuition",
+    byBond: {
+      love: "Bien répondre, c’est se rappeler tout ce que vous savez l’un de l’autre : les détails retenus sont des preuves d’amour, et l’intuition fait le reste.",
+      friendship:
+        "Bien répondre, c’est mesurer tout ce que vous savez l’un de l’autre : les détails retenus et l’intuition racontent des années de complicité.",
+      family:
+        "Bien répondre, c’est honorer l’histoire commune : les détails que l’on retient et l’intuition que l’on partage disent combien on se connaît.",
+    },
+  },
+  labyrinthe: {
+    theme: "Confiance · Persévérance · Lumière commune",
+    byBond: {
+      love: "Toute histoire traverse des périodes de brouillard : rassembler vos souvenirs ravive la flamme et vous guide ensemble vers la sortie.",
+      friendship:
+        "Même quand la vie brouille les chemins, les souvenirs partagés éclairent la route : on ne se perd pas vraiment quand on avance à deux.",
+      family:
+        "Quand les repères se troublent, les souvenirs de famille servent de lumière : les rassembler, c’est retrouver ensemble le chemin de la maison.",
+    },
+  },
+};
+
 export const BOSSES: { id: BossId; title: string; subtitle: string; description: string }[] = [
   {
     id: "architecte",

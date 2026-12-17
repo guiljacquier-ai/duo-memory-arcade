@@ -142,7 +142,7 @@ export function Home({ config }: { config: Chronicle }) {
           <article key={t.id} className="trial-small rpg-panel">
             <div className="trial-art-frame">
               <TrialArt id={t.id} />
-              <TrialInfo trial={t} />
+              <TrialInfo trial={t} bond={config.bond} />
             </div>
             <div className="trial-small-body">
               <h3>{t.title}</h3>

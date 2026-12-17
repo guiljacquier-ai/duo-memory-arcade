@@ -69,7 +69,7 @@ export function Labyrinthe({ config, onDone }: TrialProps) {
     });
   };
   return (
-    <TrialFrame title="Le Labyrinthe des Échos" clock={clock} feedback={feedback}>
+    <TrialFrame id="labyrinthe" title="Le Labyrinthe des Échos" clock={clock} feedback={feedback}>
       <div className="flex justify-between mb-3 text-xs text-muted-foreground">
         <span>Fragments {fragments.length}/3</span>
         <span>Torche {Math.max(0, Math.ceil(remaining))} s</span>

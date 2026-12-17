@@ -66,7 +66,7 @@ export function Sanctuaire({ onDone }: TrialProps) {
   };
   const harmony = Math.round(companions.reduce((s, c) => s + c.patience, 0) / 3);
   return (
-    <TrialFrame title="Le Sanctuaire Sylvestre" clock={clock} feedback={feedback}>
+    <TrialFrame id="sanctuaire" title="Le Sanctuaire Sylvestre" clock={clock} feedback={feedback}>
       <div className="hud">
         <div className="hud-stat">
           <span>

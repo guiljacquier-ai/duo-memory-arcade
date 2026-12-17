@@ -58,7 +58,7 @@ export function Arcanes({ config, onDone }: TrialProps) {
   }, [clock.elapsed, clock.finished, clock.paused, index, left, result, onDone]);
   if (!q) return null;
   return (
-    <TrialFrame title="L'Épreuve des Arcanes" clock={clock} feedback={feedback}>
+    <TrialFrame id="arcanes" title="L'Épreuve des Arcanes" clock={clock} feedback={feedback}>
       <span className="overline">Question {index + 1} / 4</span>
       <div className="meter">
         <div className="meter-fill" style={{ width: `${(left / 5) * 100}%` }} />

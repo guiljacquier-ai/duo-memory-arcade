@@ -62,7 +62,7 @@ export function Runes({ config, onDone }: TrialProps) {
     }
   }, [clock.elapsed, clock.finished, matched, moves, onDone]);
   return (
-    <TrialFrame title="Les Runes Jumelles" clock={clock} feedback={feedback}>
+    <TrialFrame id="runes" title="Les Runes Jumelles" clock={clock} feedback={feedback}>
       <div className="flex justify-between mb-4 text-xs text-muted-foreground">
         <span>{matched.length}/6 paires</span>
         <span>{moves} coups · optimum 9</span>
