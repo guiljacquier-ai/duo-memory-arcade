@@ -2916,24 +2916,6 @@
   color: var(--foreground);
   font-weight: 600;
 }
-.trial-content {
-  background:
-    radial-gradient(
-      120% 70% at 50% 0%,
-      color-mix(in oklab, var(--primary) 9%, transparent),
-      transparent 70%
-    ),
-    repeating-linear-gradient(
-      0deg,
-      color-mix(in oklab, var(--foreground) 2.5%, transparent) 0 1px,
-      transparent 1px 4px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--foreground) 1.5%, transparent) 0 1px,
-      transparent 1px 4px
-    );
-}
 .trial-feedback {
   border-top: 1px solid color-mix(in oklab, var(--primary) 22%, var(--border));
   background: color-mix(in oklab, var(--primary) 6%, transparent);
@@ -3117,4 +3099,222 @@
 }
 .quiz-question {
   text-shadow: 0 0 22px color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
+/* Trial screens: a living decor behind each play area. Decoration only. */
+.trial-frame {
+  --trial-content-veil: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--background) 80%, transparent),
+    color-mix(in oklab, var(--background) 56%, transparent) 32%,
+    color-mix(in oklab, var(--background) 70%, transparent)
+  );
+}
+.trial-content {
+  background-image: var(--trial-content-veil), var(--trial-backdrop);
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+  text-shadow: 0 1px 2px color-mix(in oklab, var(--background) 85%, transparent);
+}
+.trial-content .text-muted-foreground {
+  color: color-mix(in oklab, var(--foreground) 82%, var(--muted-foreground));
+}
+.trial-frame-veille,
+.trial-frame-labyrinthe {
+  --trial-content-veil: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--background) 84%, transparent),
+    color-mix(in oklab, var(--background) 74%, transparent)
+  );
+}
+.map-viewport {
+  background: var(--art-front);
+  box-shadow: 0 6px 18px -8px var(--background);
+}
+.trial-frame-labyrinthe .map-viewport::after {
+  background: none;
+  box-shadow: inset 0 0 40px color-mix(in oklab, var(--background) 80%, transparent);
+}
+/* Runes: carved slabs on a temple wall */
+.rune-card {
+  border-color: color-mix(in oklab, var(--art-front) 70%, var(--art-stone));
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--background) 18%, transparent),
+      color-mix(in oklab, var(--background) 52%, transparent)
+    ),
+    var(--rune-slab) center / cover;
+  box-shadow:
+    0 3px 0 color-mix(in oklab, var(--background) 70%, transparent),
+    0 6px 10px -4px var(--background);
+  color: var(--art-sun);
+  text-shadow:
+    0 1px 0 var(--art-front),
+    0 0 10px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+.rune-card.revealed {
+  border-color: var(--primary);
+  background:
+    radial-gradient(
+      circle at 50% 46%,
+      color-mix(in oklab, var(--art-front) 78%, transparent) 0 34%,
+      color-mix(in oklab, var(--primary) 34%, transparent) 78%
+    ),
+    var(--rune-slab) center / cover;
+  box-shadow:
+    0 0 16px -2px color-mix(in oklab, var(--primary) 75%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--art-sun) 55%, transparent);
+}
+.rune-card.matched {
+  opacity: 0.5;
+  box-shadow: none;
+}
+.rune-card:disabled:not(.revealed) {
+  filter: saturate(0.75);
+}
+/* Harmonie: night sky, light beams and a glowing horizon line */
+.trial-frame-harmonie {
+  --trial-content-veil: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--background) 82%, transparent),
+    color-mix(in oklab, var(--background) 72%, transparent)
+  );
+}
+.rhythm-board {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--background) 30%, transparent),
+      color-mix(in oklab, var(--background) 8%, transparent) 60%,
+      color-mix(in oklab, var(--background) 40%, transparent)
+    ),
+    var(--trial-backdrop) center / cover;
+  box-shadow: inset 0 0 26px color-mix(in oklab, var(--background) 70%, transparent);
+}
+.rhythm-lane {
+  --lane: var(--primary);
+  border-right-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 22%,
+      color-mix(in oklab, var(--lane) 16%, transparent) 50%,
+      transparent 78%
+    ),
+    linear-gradient(180deg, transparent, color-mix(in oklab, var(--lane) 20%, transparent));
+}
+.rhythm-lane.lane-0 {
+  --lane: var(--coral);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 22%,
+      color-mix(in oklab, var(--lane) 16%, transparent) 50%,
+      transparent 78%
+    ),
+    linear-gradient(180deg, transparent, color-mix(in oklab, var(--lane) 20%, transparent));
+}
+.rhythm-lane.lane-2 {
+  --lane: var(--emerald);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 22%,
+      color-mix(in oklab, var(--lane) 16%, transparent) 50%,
+      transparent 78%
+    ),
+    linear-gradient(180deg, transparent, color-mix(in oklab, var(--lane) 20%, transparent));
+}
+.rhythm-lane::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  width: 56%;
+  top: calc(80% - 3px);
+  height: 20px;
+  border: 1px dashed color-mix(in oklab, var(--lane) 75%, transparent);
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--lane) 12%, transparent);
+  pointer-events: none;
+}
+.rhythm-note {
+  z-index: 1;
+  border-color: var(--art-sun);
+}
+.rhythm-line::before {
+  content: "";
+  position: absolute;
+  inset: -22px 0;
+  pointer-events: none;
+  background: radial-gradient(
+    60% 50% at 50% 50%,
+    color-mix(in oklab, var(--art-sun) 26%, transparent),
+    transparent 75%
+  );
+}
+/* Sanctuaire: creatures gathered in a warm glade */
+.companion {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--background) 68%, transparent),
+    color-mix(in oklab, var(--background) 88%, transparent)
+  );
+  border-color: color-mix(in oklab, var(--emerald) 34%, var(--border));
+  box-shadow: 0 6px 14px -8px var(--background);
+}
+.companion.selected {
+  border-color: var(--primary);
+  background: radial-gradient(
+    circle at 50% 18%,
+    color-mix(in oklab, var(--primary) 30%, transparent),
+    color-mix(in oklab, var(--background) 84%, transparent) 78%
+  );
+}
+.companion small {
+  color: color-mix(in oklab, var(--foreground) 80%, var(--muted-foreground));
+}
+.trial-frame-sanctuaire .hud {
+  background: color-mix(in oklab, var(--background) 62%, transparent);
+}
+/* Arcanes: parchment question on a candlelit table */
+.trial-frame-arcanes {
+  --trial-content-veil: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--background) 62%, transparent),
+    color-mix(in oklab, var(--background) 44%, transparent) 30%,
+    color-mix(in oklab, var(--background) 66%, transparent)
+  );
+}
+.trial-frame-arcanes .quiz-question {
+  padding: 16px 16px 18px;
+  border: 1px solid color-mix(in oklab, var(--art-trunk) 70%, var(--art-copper));
+  border-radius: 3px;
+  color: var(--art-front);
+  text-shadow: none;
+  background:
+    radial-gradient(
+      90% 120% at 15% 0%,
+      color-mix(in oklab, var(--art-sun) 45%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      165deg,
+      color-mix(in oklab, var(--art-mist) 92%, var(--art-copper)),
+      color-mix(in oklab, var(--art-mist) 68%, var(--art-copper))
+    );
+  box-shadow:
+    0 8px 18px -8px var(--background),
+    inset 0 0 0 3px color-mix(in oklab, var(--art-copper) 22%, transparent);
+}
+.quiz-answers button {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--art-trunk) 55%, var(--background)),
+    color-mix(in oklab, var(--background) 90%, transparent)
+  );
+  border-color: color-mix(in oklab, var(--art-copper) 46%, var(--border));
+  border-left: 3px solid var(--art-copper);
+  box-shadow: 0 5px 12px -8px var(--background);
 }

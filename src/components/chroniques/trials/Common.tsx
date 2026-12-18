@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
 import type { Chronicle, TrialId } from "@/lib/chroniques";
-import { TRIAL_SCENES } from "../trial-scenes";
+import { TRIAL_BACKDROPS, TRIAL_SCENES } from "../trial-scenes";
 export type TrialProps = { config: Chronicle; onDone: (score: number) => void };
 export function useTrialClock(duration = 20) {
   const [elapsed, setElapsed] = useState(0),
@@ -42,7 +42,10 @@ export function TrialFrame({
   feedback: string;
 }) {
   return (
-    <section className={`rpg-panel trial-frame trial-frame-${id}`}>
+    <section
+      className={`rpg-panel trial-frame trial-frame-${id}`}
+      style={{ "--trial-backdrop": `url(${TRIAL_BACKDROPS[id]})` } as CSSProperties}
+    >
       <header
         className="trial-head"
         style={{ backgroundImage: `var(--trial-head-veil), url(${TRIAL_SCENES[id]})` }}

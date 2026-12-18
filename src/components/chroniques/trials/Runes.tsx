@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { seeded } from "@/lib/chroniques";
 import { runeScore } from "@/lib/trial-rules";
 import { sfx } from "@/lib/sfx";
+import { TRIAL_TEXTURES } from "../trial-scenes";
 import { TrialFrame, useTrialClock, type TrialProps } from "./Common";
 const glyphs = ["ᛟ", "ᚨ", "ᚱ", "ᛉ", "◈", "ᛞ"];
 export function Runes({ config, onDone }: TrialProps) {
@@ -67,7 +68,10 @@ export function Runes({ config, onDone }: TrialProps) {
         <span>{matched.length}/6 paires</span>
         <span>{moves} coups · optimum 9</span>
       </div>
-      <div className="rune-grid">
+      <div
+        className="rune-grid"
+        style={{ "--rune-slab": `url(${TRIAL_TEXTURES.runesSlab})` } as CSSProperties}
+      >
         {deck.map((v, i) => {
           const locked = v === 5 && matched.length < 2,
             shown = open.includes(i) || matched.includes(v) || hint.includes(i);

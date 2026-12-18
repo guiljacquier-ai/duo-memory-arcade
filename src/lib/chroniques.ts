@@ -247,63 +247,63 @@ export const TRIALS: TrialMeta[] = [
 /** What each trial says about the duo: a short theme, then a reading adapted to the bond. */
 export const TRIAL_MEANINGS: Record<TrialId, { theme: string; byBond: Record<Bond, string> }> = {
   veille: {
-    theme: "Patience · Attention · Le bon moment",
+    theme: "Le bon rythme · Les signaux · L’espace de chacun",
     byBond: {
-      love: "Aimer, c’est aussi savoir attendre : lire les signaux de l’autre et avancer au bon moment, ensemble, sans jamais forcer ni brusquer.",
+      love: "Aimer, c’est avancer au bon rythme : observer les signaux de l’autre et respecter son espace, sans jamais se précipiter.",
       friendship:
-        "Une amitié solide sait attendre : remarquer ce que l’autre ne dit pas, respecter son rythme et faire un pas au bon moment, sans forcer.",
+        "Une amitié durable avance au bon rythme : on observe les signaux de l’autre et on respecte son espace, sans rien précipiter.",
       family:
-        "En famille, on veille les uns sur les autres : écouter les signaux discrets, laisser à chacun son temps et avancer au bon moment, sans brusquer.",
+        "En famille, chacun avance à son rythme : observer les signaux discrets et respecter l’espace de chacun, sans précipitation, garde tout le monde proche.",
     },
   },
   runes: {
-    theme: "Mémoire partagée · Observation · Patience",
+    theme: "Mémoire partagée · Attention aux détails · Patience",
     byBond: {
-      love: "Chaque paire retrouvée est un souvenir gardé à deux. S’observer, se souvenir et laisser le temps révéler ce qui est encore scellé : c’est ainsi que l’on se connaît vraiment.",
+      love: "Chaque paire retrouvée est un souvenir gardé à deux : l’attention aux détails et la patience révèlent ce qui demande du temps.",
       friendship:
-        "Chaque paire retrouvée est une histoire que vous êtes seuls à connaître. Se souvenir ensemble, s’observer et patienter pour ouvrir ce qui reste scellé : la complicité naît ainsi.",
+        "Chaque paire retrouvée est une histoire que vous seuls connaissez : l’attention aux détails et la patience révèlent ce qui demande du temps.",
       family:
-        "Chaque paire retrouvée est un souvenir de famille transmis. Se rappeler ensemble, s’observer et laisser le temps révéler ce qui est encore scellé : voilà ce qui relie les générations.",
+        "Chaque paire retrouvée est un souvenir de famille transmis : l’attention aux détails et la patience révèlent ce qui demande du temps.",
     },
   },
   harmonie: {
-    theme: "Écoute · Rythme partagé · Justesse",
+    theme: "Écoute mutuelle · Justesse de l’instant · Temps accordés",
     byBond: {
-      love: "Un couple trouve sa musique en s’écoutant : accorder vos rythmes et choisir le moment juste compte plus que la précipitation.",
+      love: "Un couple trouve sa musique en s’écoutant : saisir l’instant juste et savourer le plaisir d’accorder vos temps, plutôt que d’aller trop vite.",
       friendship:
-        "Entre amis, on n’avance pas toujours au même tempo : s’écouter, retrouver un rythme commun et arriver au moment juste vaut mieux que se presser.",
+        "Entre amis, on ne vit pas toujours au même tempo : s’écouter, saisir l’instant juste et prendre plaisir à accorder ses temps vaut mieux qu’aller trop vite.",
       family:
-        "Dans une famille, chacun a son tempo : s’écouter, s’accorder et être là au moment juste compte davantage que la précipitation.",
+        "Dans une famille, chacun a son tempo : s’écouter, être là à l’instant juste et prendre plaisir à accorder ses temps, plutôt que d’aller trop vite.",
     },
   },
   sanctuaire: {
-    theme: "Soin · Présence · Équilibre",
+    theme: "Besoins de chacun · Soutien · Priorités",
     byBond: {
-      love: "Prendre soin de l’autre, c’est répondre à son vrai besoin, pas à celui qu’on imagine : une attention juste, donnée à temps, nourrit l’amour au quotidien.",
+      love: "Prendre soin de l’autre, c’est voir que ses besoins diffèrent des vôtres et trouver l’équilibre entre le soutenir et choisir ce qui compte d’abord.",
       friendship:
-        "Être un ami, c’est sentir ce dont l’autre a besoin, réconfort, écoute ou simple présence, et le lui offrir avant qu’il ne s’épuise.",
+        "Être un ami, c’est remarquer que chacun a des besoins différents et trouver l’équilibre entre soutenir et donner la priorité à ce qui presse.",
       family:
-        "Dans une famille, chacun a des besoins différents : partager son attention avec justesse, sans oublier personne, garde le foyer en harmonie.",
+        "Dans une famille, chacun a des besoins différents : y prêter attention et équilibrer soutien et priorités permet de n’oublier personne.",
     },
   },
   arcanes: {
-    theme: "Connaissance de l’autre · Confiance · Intuition",
+    theme: "Souvenirs communs · Intuition · Le sel de votre histoire",
     byBond: {
-      love: "Bien répondre, c’est se rappeler tout ce que vous savez l’un de l’autre : les détails retenus sont des preuves d’amour, et l’intuition fait le reste.",
+      love: "Bien répondre, c’est retrouver la complicité de vos souvenirs communs : l’intuition et les petits détails font tout le sel de votre histoire.",
       friendship:
-        "Bien répondre, c’est mesurer tout ce que vous savez l’un de l’autre : les détails retenus et l’intuition racontent des années de complicité.",
+        "Bien répondre, c’est retrouver la complicité de vos souvenirs communs : l’intuition et les anecdotes partagées font tout le sel de votre amitié.",
       family:
-        "Bien répondre, c’est honorer l’histoire commune : les détails que l’on retient et l’intuition que l’on partage disent combien on se connaît.",
+        "Bien répondre, c’est retrouver la complicité des souvenirs de famille : l’intuition et les petites histoires transmises font tout le sel de votre histoire.",
     },
   },
   labyrinthe: {
-    theme: "Confiance · Persévérance · Lumière commune",
+    theme: "Pas à pas · Se repérer ensemble · Confiance",
     byBond: {
-      love: "Toute histoire traverse des périodes de brouillard : rassembler vos souvenirs ravive la flamme et vous guide ensemble vers la sortie.",
+      love: "Toute histoire d’amour traverse l’inconnu : avancer pas à pas, se repérer ensemble et garder confiance quand la visibilité est réduite.",
       friendship:
-        "Même quand la vie brouille les chemins, les souvenirs partagés éclairent la route : on ne se perd pas vraiment quand on avance à deux.",
+        "Même les amis traversent l’inconnu : avancer pas à pas, se repérer ensemble et garder confiance quand la visibilité est réduite.",
       family:
-        "Quand les repères se troublent, les souvenirs de famille servent de lumière : les rassembler, c’est retrouver ensemble le chemin de la maison.",
+        "Une famille traverse aussi l’inconnu : avancer pas à pas, se repérer ensemble et garder confiance quand la visibilité est réduite.",
     },
   },
 };
