@@ -1,3 +1,4 @@
+import { drawHero } from "./hero-canvas";
 import { computeSummary, victoryMessageFor, type Chronicle } from "./chroniques";
 function wrap(
   c: CanvasRenderingContext2D,
@@ -67,6 +68,7 @@ export async function downloadSouvenirCard(config: Chronicle, scores: number[], 
     540,
     458,
   );
+  await Promise.all([drawHero(c, config.h1, 250, 268, 112), drawHero(c, config.h2, 718, 268, 112)]);
   c.textAlign = "left";
   let y = 535;
   config.memories.forEach((m, i) => {

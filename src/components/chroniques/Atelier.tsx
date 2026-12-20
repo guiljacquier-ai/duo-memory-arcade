@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import {
-  ACCESSORIES,
   BONDS,
   BOSSES,
   BROWS,
@@ -22,7 +21,6 @@ import {
   EYES,
   EYE_COLORS,
   FACIAL,
-  GLASSES,
   HAIR_COLORS,
   HAIR_STYLES,
   OUTFITS,
@@ -240,12 +238,6 @@ export function Atelier({
                   onChange={(brows) => updateHero({ brows })}
                 />
                 <Choice
-                  label="Lunettes"
-                  value={hero.glasses}
-                  options={GLASSES}
-                  onChange={(glasses) => updateHero({ glasses })}
-                />
-                <Choice
                   label="Barbe / moustache"
                   value={hero.facial}
                   options={FACIAL}
@@ -289,12 +281,6 @@ export function Atelier({
                   value={hero.outfit}
                   options={OUTFITS}
                   onChange={(outfit) => updateHero({ outfit })}
-                />
-                <Choice
-                  label="Accessoire emblématique"
-                  value={hero.accessory}
-                  options={ACCESSORIES}
-                  onChange={(accessory) => updateHero({ accessory })}
                 />
               </div>
               <Swatches

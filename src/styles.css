@@ -475,26 +475,32 @@
   display: block;
   flex-shrink: 0;
 }
-.pixel-hero {
-  display: inline-grid;
-  flex-shrink: 0;
+.layered-hero {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  isolation: isolate;
 }
-.pixel-hero > * {
-  grid-area: 1 / 1;
+.hero-layer {
+  position: absolute;
+  pointer-events: none;
 }
-.pixel-hero canvas {
-  width: 0;
-  height: 0;
-  min-width: 100%;
-  min-height: 100%;
+.hero-layer img,
+.hero-layer-tint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
   image-rendering: pixelated;
-  visibility: hidden;
 }
-.pixel-hero[data-pixel-hero="ready"] canvas {
-  visibility: visible;
-}
-.pixel-hero[data-pixel-hero="ready"] svg {
-  visibility: hidden;
+/* Recolours a layer while keeping its own light and dark values, so outlines stay dark. */
+.hero-layer-tint {
+  mix-blend-mode: color;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
 }
 .chapter-summary {
   padding: 25px;
@@ -1118,7 +1124,7 @@
     transparent 45%
   );
 }
-.atelier-cozy-scene .pixel-hero {
+.atelier-cozy-scene .layered-hero {
   filter: drop-shadow(-2px 3px 0 color-mix(in oklab, var(--art-front) 38%, transparent));
 }
 .chapter-bottom {
@@ -2673,10 +2679,6 @@
       color-mix(in oklab, var(--card) 90%, var(--dusk))
     );
     box-shadow: 0 10px 28px color-mix(in oklab, var(--background) 82%, transparent);
-  }
-  .mobile-hero-preview .hero-art {
-    width: 54px;
-    height: 65px;
   }
   .mobile-hero-preview-copy {
     display: flex;
