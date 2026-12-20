@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_CONFIG, FACIAL, HAIR_STYLES, OUTFITS, normalizeConfig, type Hero } from "@/lib/chroniques";
+import {
+  BROWS,
+  DEFAULT_CONFIG,
+  EYES,
+  FACIAL,
+  GLASSES,
+  HAIR_STYLES,
+  OUTFITS,
+  normalizeConfig,
+  type Hero,
+} from "@/lib/chroniques";
 import { DEFAULT_HAIR_SWATCH, HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
 import {
   ATELIER_HAIR_OPTIONS,
@@ -159,16 +169,34 @@ describe("calques des héros", () => {
     },
   );
 
-  it("relie le sélecteur au manifeste sans retirer les coupes existantes", () => {
-    expect(ATELIER_HAIR_OPTIONS.map((option) => option.id)).toEqual(
-      HAIR_STYLES.map((option) => option.id),
-    );
-    expect(ATELIER_HAIR_OPTIONS.find((option) => option.id === "chignon")).toMatchObject({
-      label: "Chignon",
-    });
-    expect(ATELIER_HAIR_OPTIONS.find((option) => option.id === "chignon")?.disabled).not.toBe(true);
-    expect(ATELIER_HAIR_OPTIONS.find((option) => option.id === "degrade")?.disabled).toBe(true);
+  it("n'affiche que les coiffures ready du manifeste", () => {
+    expect(ATELIER_HAIR_OPTIONS).toEqual([{ id: "chignon", label: "Chignon" }]);
+    expect(ATELIER_HAIR_OPTIONS.some((option) => option.id === "degrade")).toBe(false);
+    // Les 13 coupes historiques restent dans le modèle, mais ne sont plus toutes proposées.
+    expect(HAIR_STYLES).toHaveLength(13);
+    expect(
+      HAIR_STYLES.length +
+        EYES.length +
+        BROWS.length +
+        GLASSES.length +
+        FACIAL.length +
+        OUTFITS.length,
+    ).toBe(39);
   });
+
+  it.each(["degrade", "longs", "court", "ancienne-coupe"])(
+    "replie automatiquement la coiffure inactive « %s » sur la première entrée ready",
+    (hairStyle) => {
+      const normalized = normalizeConfig({
+        ...DEFAULT_CONFIG,
+        h1: { ...DEFAULT_CONFIG.h1, name: "Thomas", hairStyle },
+        h2: { ...DEFAULT_CONFIG.h2, name: "Léa", hairStyle: "longs" },
+      });
+      expect(normalized.h1.hairStyle).toBe("chignon");
+      expect(normalized.h2.hairStyle).toBe("chignon");
+      expect([normalized.h1.name, normalized.h2.name]).toEqual(["Thomas", "Léa"]);
+    },
+  );
 
   it("charge le fichier du manifeste et ignore proprement son absence", () => {
     const hero: Hero = { ...base, hairStyle: "chignon" };

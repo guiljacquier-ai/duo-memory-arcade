@@ -1,7 +1,7 @@
-import characterManifest from "../assets/characters/manifest.json";
 import { getHairSwatchById } from "@/config/hairPalette";
+import { hairManifestEntry } from "./hair-options";
 import {
-  HAIR_STYLES,
+  READY_HAIR_STYLES,
   type Brows,
   type EyeShape,
   type FacialHair,
@@ -52,26 +52,8 @@ export const LAYER_CATALOG: LayerCatalog = buildCatalog(
   }),
 );
 
-// The manifest uses its own ids; the Atelier keeps its existing option ids and saved values.
-const MANIFEST_HAIR_IDS: Record<string, HairStyle> = {
-  bun: "chignon",
-  fade: "degrade",
-};
-function hairManifestEntry(style: HairStyle) {
-  return characterManifest.hair.find((entry) => MANIFEST_HAIR_IDS[entry.id] === style);
-}
-
-/** Manifest statuses drive availability without removing any existing Atelier option. */
-export const ATELIER_HAIR_OPTIONS: { id: HairStyle; label: string; disabled?: boolean }[] =
-  HAIR_STYLES.map((option) => {
-    const entry = hairManifestEntry(option.id);
-    if (!entry) return option;
-    return {
-      ...option,
-      label: entry.label,
-      ...(entry.status === "wip" ? { disabled: true } : {}),
-    };
-  });
+/** The selector contains ready manifest entries only; wip and unlisted styles are hidden. */
+export const ATELIER_HAIR_OPTIONS = READY_HAIR_STYLES;
 
 // Option -> file stem. `null` means no layer exists yet for that option.
 const HAIR_FILES: Record<HairStyle, string | null> = {
