@@ -18,7 +18,7 @@
     { "id": "arques", "label": "Arqués", "file": "02_fin_arque.png", "status": "wip" },
     { "id": "epais", "label": "Épais", "file": "04_fin_droit.png", "status": "wip" },
     { "id": "fronces", "label": "Froncés", "file": "05_fin_élégant.png", "status": "wip" }
-  ]
+  ],
 "beard": [
     { "id": "none", "label": "Aucune", "file": null, "status": "ready" },
     { "id": "courte", "label": "Barbe courte", "file": "barbe_courte.png", "status": "ready" },
