@@ -1,4 +1,13 @@
-import type { Brows, EyeShape, FacialHair, HairStyle, Hero, Outfit } from "./chroniques";
+import characterManifest from "../assets/characters/manifest.json";
+import {
+  HAIR_STYLES,
+  type Brows,
+  type EyeShape,
+  type FacialHair,
+  type HairStyle,
+  type Hero,
+  type Outfit,
+} from "./chroniques";
 
 /** Bottom-to-top stacking order of the character layers. */
 export const LAYER_ORDER = [
@@ -41,6 +50,27 @@ export const LAYER_CATALOG: LayerCatalog = buildCatalog(
   }),
 );
 
+// The manifest uses its own ids; the Atelier keeps its existing option ids and saved values.
+const MANIFEST_HAIR_IDS: Record<string, HairStyle> = {
+  bun: "chignon",
+  fade: "degrade",
+};
+function hairManifestEntry(style: HairStyle) {
+  return characterManifest.hair.find((entry) => MANIFEST_HAIR_IDS[entry.id] === style);
+}
+
+/** Manifest statuses drive availability without removing any existing Atelier option. */
+export const ATELIER_HAIR_OPTIONS: { id: HairStyle; label: string; disabled?: boolean }[] =
+  HAIR_STYLES.map((option) => {
+    const entry = hairManifestEntry(option.id);
+    if (!entry) return option;
+    return {
+      ...option,
+      label: entry.label,
+      ...(entry.status === "wip" ? { disabled: true } : {}),
+    };
+  });
+
 // Option -> file stem. `null` means no layer exists yet for that option.
 const HAIR_FILES: Record<HairStyle, string | null> = {
   court: "01_homme_01_decoiffe",
@@ -57,6 +87,11 @@ const HAIR_FILES: Record<HairStyle, string | null> = {
   rase: null,
   chauve: null,
 };
+function hairStem(style: HairStyle) {
+  const entry = hairManifestEntry(style);
+  if (!entry) return HAIR_FILES[style];
+  return entry.file.toLowerCase().endsWith(".png") ? entry.file.slice(0, -4) : null;
+}
 const BEARD_FILES: Record<FacialHair, string | null> = {
   none: null,
   courte: "01_barbe_courte",
@@ -241,7 +276,7 @@ export function resolveHeroLayers(hero: Hero, catalog: LayerCatalog = LAYER_CATA
   const beard = hairColoured("beard", catalog["beard"], BEARD_FILES[hero.facial], hero.hairColor);
   if (beard) layers.push(beard);
 
-  const hair = hairColoured("hair", catalog["hair"], HAIR_FILES[hero.hairStyle], hero.hairColor);
+  const hair = hairColoured("hair", catalog["hair"], hairStem(hero.hairStyle), hero.hairColor);
   if (hair) layers.push(hair);
   return layers;
 }
