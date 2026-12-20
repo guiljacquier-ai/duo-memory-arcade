@@ -2,7 +2,9 @@
   "hair": [
     { "id": "bun", "label": "Chignon", "file": "chignon_base.png", "status": "ready" },
     { "id": "long-wavy", "label": "Long ondulé", "file": "long_ondule.png", "status": "ready" },
-    { "id": "rideau", "label": "Rideau", "file": "rideau_base.png", "status": "ready" }
+    { "id": "rideau", "label": "Rideau", "file": "rideau_base.png", "status": "ready" },
+    { "id": "decoiffe", "label": "Décoiffé", "file": "decoiffe_base.png", "status": "ready" }
+
   ],
   "clothes": [
     { "id": "explorateur", "label": "Manteau d'explorateur", "file": "cuir_base.png", "tintable": false, "status": "ready" },
