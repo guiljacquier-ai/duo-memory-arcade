@@ -10,3 +10,8 @@
 
 - [x] Relier les dix pastilles et valider leur identifiant avec repli par défaut.
 - [x] Synchroniser les trois calques et vérifier les tests et l’Atelier.
+
+# Manifeste autonome des coiffures
+
+- [x] Lire toutes les coiffures prêtes et leurs fichiers directement depuis le manifeste.
+- [x] Valider les anciens identifiants, les nouvelles entrées et le rendu dans l’Atelier.

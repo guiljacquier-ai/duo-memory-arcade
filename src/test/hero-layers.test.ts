@@ -30,12 +30,12 @@ const FULL_CATALOG: LayerCatalog = {
   eyebrow: { "04_fin_droit_brun": "eyebrow.png" },
   clothes: { "05_manteau_hiver": "clothes.png" },
   beard: { "01_barbe_courte_brun": "beard.png" },
-  hair: { "01_homme_01_decoiffe_blond": "hair.png" },
+  hair: { chignon_base: "hair.png" },
 };
 
 describe("calques des héros", () => {
   it("empile peau, yeux, sourcils, tenue, barbe puis cheveux", () => {
-    const order = parts({ ...base, facial: "courte", hairStyle: "court" }, FULL_CATALOG);
+    const order = parts({ ...base, facial: "courte", hairStyle: "bun" }, FULL_CATALOG);
     expect(order).toEqual(["skin", "eyes", "eyebrow", "clothes", "beard", "hair"]);
     expect(order).toEqual(LAYER_ORDER.filter((p) => order.includes(p)));
   });
@@ -62,10 +62,10 @@ describe("calques des héros", () => {
         }
   });
 
-  it("accorde cheveux, barbe et sourcils à la même couleur dédiée", () => {
-    const hero: Hero = { ...base, hairSwatchId: "auburn", facial: "barbe", hairStyle: "longs" };
+  it("accorde les cheveux du manifeste aux variantes dédiées de barbe et sourcils", () => {
+    const hero: Hero = { ...base, hairSwatchId: "auburn", facial: "barbe", hairStyle: "bun" };
     const catalog: LayerCatalog = {
-      hair: { "07_femme_07_long_lisse_roux": "hair-roux.png" },
+      hair: { chignon_base: "hair-roux.png" },
       beard: { "05_barbe_longue_roux": "beard-roux.png" },
       eyebrow: { "04_fin_droit_roux": "eyebrow-roux.png" },
     };
@@ -77,9 +77,9 @@ describe("calques des héros", () => {
   });
 
   it("teinte les trois calques avec la même couleur quand aucune variante n'existe", () => {
-    const hero: Hero = { ...base, hairSwatchId: "plum", facial: "bouc", hairStyle: "afro" };
+    const hero: Hero = { ...base, hairSwatchId: "plum", facial: "bouc", hairStyle: "bun" };
     const catalog: LayerCatalog = {
-      hair: { cheveux_afro: "hair.png" },
+      hair: { chignon_base: "hair.png" },
       beard: { "03_bouc": "beard.png" },
       eyebrow: { "04_fin_droit": "eyebrow.png" },
     };
@@ -90,12 +90,12 @@ describe("calques des héros", () => {
   it("synchronise les dix pastilles fixes sur les trois calques", () => {
     expect(HAIR_SWATCHES).toHaveLength(10);
     const catalog: LayerCatalog = {
-      hair: { cheveux_afro: "hair.png" },
+      hair: { chignon_base: "hair.png" },
       beard: { "03_bouc": "beard.png" },
       eyebrow: { "04_fin_droit": "eyebrow.png" },
     };
     for (const swatch of HAIR_SWATCHES) {
-      const hero = { ...base, hairStyle: "afro" as const, facial: "bouc" as const,
+      const hero = { ...base, hairStyle: "bun" as const, facial: "bouc" as const,
         hairSwatchId: swatch.id, hairColor: "#FFFFFF" };
       const normalized = normalizeConfig({ ...DEFAULT_CONFIG, h1: hero }).h1;
       expect(normalized.hairSwatchId).toBe(swatch.id);
@@ -106,9 +106,9 @@ describe("calques des héros", () => {
   });
 
   it("recolore hair, eyebrow et beard sans voile de teinte par-dessus", () => {
-    const hero: Hero = { ...base, hairSwatchId: "obsidian", hairStyle: "afro", facial: "bouc" };
+    const hero: Hero = { ...base, hairSwatchId: "obsidian", hairStyle: "bun", facial: "bouc" };
     const catalog: LayerCatalog = {
-      hair: { cheveux_afro: "hair.png" },
+      hair: { chignon_base: "hair.png" },
       beard: { "03_bouc": "beard.png" },
       eyebrow: { "04_fin_droit": "eyebrow.png" },
     };
@@ -158,7 +158,7 @@ describe("calques des héros", () => {
     "utilise la pastille par défaut pour un identifiant absent ou inconnu (%s)", (id) => {
       const { hairSwatchId: _, ...legacy } = base;
       const hero: Hero = { ...legacy, ...(id === undefined ? {} : { hairSwatchId: id }),
-        hairColor: "#123456", hairStyle: "court", facial: "courte" };
+        hairColor: "#123456", hairStyle: "bun", facial: "courte" };
       expect(getHairSwatchById(id)).toEqual(DEFAULT_HAIR_SWATCH);
       const normalized = normalizeConfig({ ...DEFAULT_CONFIG, h1: hero }).h1;
       expect(normalized.hairSwatchId).toBe(DEFAULT_HAIR_SWATCH.id);
@@ -170,7 +170,10 @@ describe("calques des héros", () => {
   );
 
   it("n'affiche que les coiffures ready du manifeste", () => {
-    expect(ATELIER_HAIR_OPTIONS).toEqual([{ id: "chignon", label: "Chignon" }]);
+    expect(ATELIER_HAIR_OPTIONS).toEqual([
+      { id: "bun", label: "Chignon" },
+      { id: "long-wavy", label: "Long ondulé" },
+    ]);
     expect(ATELIER_HAIR_OPTIONS.some((option) => option.id === "degrade")).toBe(false);
     // Les 13 coupes historiques restent dans le modèle, mais ne sont plus toutes proposées.
     expect(HAIR_STYLES).toHaveLength(13);
@@ -192,8 +195,8 @@ describe("calques des héros", () => {
         h1: { ...DEFAULT_CONFIG.h1, name: "Thomas", hairStyle },
         h2: { ...DEFAULT_CONFIG.h2, name: "Léa", hairStyle: "longs" },
       });
-      expect(normalized.h1.hairStyle).toBe("chignon");
-      expect(normalized.h2.hairStyle).toBe("chignon");
+      expect(normalized.h1.hairStyle).toBe("bun");
+      expect(normalized.h2.hairStyle).toBe("bun");
       expect([normalized.h1.name, normalized.h2.name]).toEqual(["Thomas", "Léa"]);
     },
   );
@@ -204,6 +207,18 @@ describe("calques des héros", () => {
       "chignon.png",
     );
     expect(parts(hero, { hair: {} })).not.toContain("hair");
+  });
+
+  it("conserve Long ondulé, sans correspondance historique, après chargement", () => {
+    const config = normalizeConfig({
+      ...DEFAULT_CONFIG,
+      h1: { ...base, name: "Thomas", hairStyle: "long-wavy" },
+      h2: { ...DEFAULT_CONFIG.h2, name: "Léa", hairStyle: "chignon" },
+    });
+    expect(config.h1.hairStyle).toBe("long-wavy");
+    expect(config.h2.hairStyle).toBe("bun");
+    expect([config.h1.name, config.h2.name]).toEqual(["Thomas", "Léa"]);
+    expect(layer(config.h1, "hair", { hair: { long_ondule: "ondulé.png" } })?.src).toBe("ondulé.png");
   });
 
   it("ignore proprement une option dont le PNG manque", () => {
