@@ -1,6 +1,11 @@
 {
   "hair": [
     { "id": "bun", "label": "Chignon", "file": "chignon_base.png", "status": "ready" },
-    { "id": "fade", "label": "Dégradé", "file": "degrade_base.png", "status": "wip" }
+    { "id": "fade", "label": "Long ongulé", "file": "long_ondulé.png", "status": "ready" }
+    { "id": "fade", "label": "Long ongulé", "file": "long_ondulé.png", "status": "wip" }
+    { "id": "fade", "label": "Long ongulé", "file": "long_ondulé.png", "status": "wip" }
+    { "id": "fade", "label": "Long ongulé", "file": "long_ondulé.png", "status": "wip" }
+    { "id": "fade", "label": "Long ongulé", "file": "long_ondulé.png", "status": "wip" }
+
   ]
 }
