@@ -1,7 +1,7 @@
 {
   "hair": [
     { "id": "bun", "label": "Chignon", "file": "chignon_base.png", "status": "ready" },
-    { "id": "long-wavy", "label": "Long ondulé", "file": "long_ondule.png", "status": "ready" }
+    { "id": "long-wavy", "label": "Long ondulé", "file": "long_ondule.png", "status": "ready" },
     { "id": "fade", "label": "Croisé", "file": "croisé.png", "status": "wip" }
   ]
 }
