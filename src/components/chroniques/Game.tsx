@@ -1,16 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Download, RotateCcw } from "lucide-react";
 import {
   BOSSES,
   SKILLS,
   TRIALS,
   TRIAL_MEANINGS,
-  computePower,
-  computeRank,
+  computeSummary,
+  TRIAL_WEIGHTS,
+  victoryMessageFor,
   type Chronicle,
   type TrialId,
 } from "@/lib/chroniques";
+import { PROGRESS_KEY, parseCheckpoint, chronicleSignature } from "@/lib/game-progress";
 import { sfx } from "@/lib/sfx";
 import { downloadSouvenirCard } from "@/lib/souvenir-card";
 import { HeroArt, TrialArt, WorldArt } from "./Art";
@@ -38,18 +40,60 @@ export function Game({ config }: { config: Chronicle }) {
     [scores, setScores] = useState<number[]>([]),
     [life, setLife] = useState(100),
     [download, setDownload] = useState(""),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = parseCheckpoint(localStorage.getItem(PROGRESS_KEY));
+      if (
+        saved &&
+        saved.signature === chronicleSignature(config) &&
+        saved.path === location.pathname + location.hash
+      ) {
+        setPhase(saved.phase);
+        setChapter(saved.chapter);
+        setScores(saved.scores);
+        setLife(saved.life);
+      }
+    } catch {
+      /* Storage unavailable: still playable. */
+    }
+    setLoaded(true);
+  }, [config]);
+  useEffect(() => {
+    if (!loaded || phase === "prologue") return;
+    try {
+      if (phase === "epilogue") {
+        localStorage.removeItem(PROGRESS_KEY);
+        return;
+      }
+      localStorage.setItem(
+        PROGRESS_KEY,
+        JSON.stringify({
+          phase: phase === "trial" ? "brief" : phase === "boss" ? "power" : phase,
+          chapter,
+          scores,
+          life,
+          path: location.pathname + location.hash,
+          signature: chronicleSignature(config),
+        }),
+      );
+    } catch {
+      /* A full storage must not interrupt the game. */
+    }
+  }, [loaded, phase, chapter, scores, life, config]);
   const id = config.trials[chapter] ?? "veille",
     meta = TRIALS.find((t) => t.id === id)!,
     Active = GAMES[id],
-    power = computePower(scores),
-    rank = computeRank(power.average, life),
+    rank = computeSummary(scores, life),
+    power = rank.power,
     memory = config.memories[chapter],
     boss = BOSSES.find((b) => b.id === config.boss)!;
   const begin = () => {
     setPhase("brief");
     sfx.click();
   };
+  if (!loaded) return <div className="game-screen">Le récit s’ouvre…</div>;
   return (
     <div className="game-screen">
       <main className="game-shell">
@@ -199,7 +243,7 @@ export function Game({ config }: { config: Chronicle }) {
                 <div key={i}>
                   <strong>{s} %</strong>
                   <small>
-                    ÉPREUVE {i + 1} · ×{[1, 1.2, 1.5][i]}
+                    ÉPREUVE {i + 1} · ×{TRIAL_WEIGHTS[i]}
                   </small>
                 </div>
               ))}
@@ -254,7 +298,13 @@ export function Game({ config }: { config: Chronicle }) {
             <span className="overline">Épilogue · Le dernier chapitre</span>
             <h1>Votre légende est écrite.</h1>
             <div className="rank">{rank.rank}</div>
-            <span className="overline">Rang du duo · {rank.final} / 100</span>
+            <span className="overline">Rang du duo · Bilan final {rank.final} / 100</span>
+            <p className="text-xs text-primary mt-3">
+              Puissance {power.index} · Réussite pondérée {power.average} %
+            </p>
+            <h2 className="text-xl mt-4">
+              {config.h1.name} & {config.h2.name}
+            </h2>
             <div className="flex justify-center mt-5 mb-6">
               <HeroArt hero={config.h1} size={85} />
               <HeroArt hero={config.h2} size={85} />
@@ -278,7 +328,7 @@ export function Game({ config }: { config: Chronicle }) {
               </div>
             ))}
             <div className="personal-message">
-              « {config.victoryMessage} »
+              « {victoryMessageFor(config)} »
               <div className="text-right text-base mt-3">— {config.h1.name}</div>
             </div>
             <div className="reward">
@@ -312,6 +362,12 @@ export function Game({ config }: { config: Chronicle }) {
             <button
               className="text-button mx-auto flex items-center gap-2 mt-5"
               onClick={() => {
+                try {
+                  localStorage.removeItem(PROGRESS_KEY);
+                } catch {
+                  /* Optional storage. */
+                }
+                setLife(100);
                 setPhase("prologue");
                 setChapter(0);
                 setScores([]);

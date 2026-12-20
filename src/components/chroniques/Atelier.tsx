@@ -32,6 +32,8 @@ import {
   TRIALS,
   applyBond,
   embellish,
+  defaultVictoryMessage,
+  victoryMessageFor,
   moveTrial,
   toggleTrial,
   type Chronicle,
@@ -83,10 +85,18 @@ export function Atelier({
     setShare("");
     setStatus("");
   };
-  const updateHero = (patch: Partial<Hero>) =>
-    update(
-      heroIndex === 0 ? { h1: { ...config.h1, ...patch } } : { h2: { ...config.h2, ...patch } },
-    );
+  const updateHero = (patch: Partial<Hero>) => {
+    const nextHero = { ...hero, ...patch };
+    const message = victoryMessageFor(config);
+    update({
+      ...(heroIndex === 0 ? { h1: nextHero } : { h2: nextHero }),
+      ...(heroIndex === 1 &&
+      patch.name !== undefined &&
+      message === defaultVictoryMessage(config.bond, config.h2.name)
+        ? { victoryMessage: defaultVictoryMessage(config.bond, patch.name) }
+        : {}),
+    });
+  };
   const canContinue =
     chapter === 0
       ? !!config.h1.name.trim() && !!config.h2.name.trim()

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/components/chroniques/Home";
 import { Shell } from "@/components/chroniques/Shell";
-import { useChronicle } from "@/components/chroniques/useChronicle";
+import { DEFAULT_CONFIG } from "@/lib/chroniques";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -20,11 +20,10 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 function Index() {
-  const { config, ready } = useChronicle();
   return (
     <Shell>
-      <div data-testid={ready ? "chronicle-ready" : "chronicle-loading"}>
-        <Home config={config} />
+      <div data-testid="chronicle-ready">
+        <Home config={DEFAULT_CONFIG} />
       </div>
     </Shell>
   );

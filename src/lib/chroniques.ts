@@ -390,6 +390,25 @@ export function computeRank(average: number, hpLeftPercent: number) {
   return { final, rank: final >= 90 ? "S" : final >= 75 ? "A" : final >= 55 ? "B" : "C" };
 }
 
+/** One summary for the power screen, epilogue and downloadable card. */
+export function computeSummary(scores: number[], life = 100) {
+  const power = computePower(scores);
+  return { power, ...computeRank(power.average, life) };
+}
+
+export function defaultVictoryMessage(bond: Bond, name: string) {
+  return PRESETS[bond].victoryMessage.replace("{hero2}", name);
+}
+
+/** Only the untouched example is migrated; personal messages remain verbatim. */
+export function victoryMessageFor(config: Chronicle) {
+  const template = PRESETS[config.bond].victoryMessage;
+  const legacy = template.replace("{hero2}", "Léa");
+  return config.victoryMessage === template || config.victoryMessage === legacy
+    ? defaultVictoryMessage(config.bond, config.h2.name)
+    : config.victoryMessage;
+}
+
 const hero = (name: string, look: Omit<Hero, "name">): Hero => ({ name, ...look });
 
 const PRESETS: Record<
@@ -438,7 +457,7 @@ const PRESETS: Record<
       },
     ],
     victoryMessage:
-      "Léa, chaque chapitre de ma vie est plus beau depuis que tu l'écris avec moi. Merci d'être ma partenaire de quête, aujourd'hui et pour toutes les aventures à venir. Je t'aime.",
+      "{hero2}, chaque chapitre de ma vie est plus beau depuis que tu l'écris avec moi. Merci d'être ma partenaire de quête, aujourd'hui et pour toutes les aventures à venir. Je t'aime.",
     reward: "Week-end surprise à deux",
   },
   friendship: {
@@ -567,7 +586,7 @@ export const DEFAULT_CONFIG: Chronicle = {
   memories: PRESETS.love.memories,
   quiz: PRESETS.love.quiz,
   boss: "architecte",
-  victoryMessage: PRESETS.love.victoryMessage,
+  victoryMessage: defaultVictoryMessage("love", "Léa"),
   reward: PRESETS.love.reward,
 };
 
@@ -582,7 +601,7 @@ export function applyBond(config: Chronicle, bond: Bond): Chronicle {
       return photo ? { ...m, photo } : { ...m };
     }),
     quiz: preset.quiz.map((q) => ({ ...q, choices: [...q.choices] })),
-    victoryMessage: preset.victoryMessage,
+    victoryMessage: defaultVictoryMessage(bond, config.h2.name),
     reward: preset.reward,
   };
 }
@@ -625,7 +644,7 @@ export function embellish(text: string, variant: number): string {
     const overflow = out.length - MAX_TEXT + 1;
     out = template(base.slice(0, Math.max(0, base.length - overflow)).trimEnd() + "…");
   }
-  return out.slice(0, MAX_TEXT);
+  return out.slice(0, MAX_TEXT).replace(/[.…]{2,}/g, "…");
 }
 
 /** Small seeded generator so a chronicle always produces the same maze. */
@@ -716,7 +735,11 @@ export function normalizeConfig(value: unknown): Chronicle {
       };
     }),
     boss: pick(r["boss"], BOSSES, DEFAULT_CONFIG.boss),
-    victoryMessage: str(r["victoryMessage"] ?? r["finalMessage"], preset.victoryMessage, 400),
+    victoryMessage: str(
+      r["victoryMessage"] ?? r["finalMessage"],
+      defaultVictoryMessage(bond, normalizeHero(r["h2"], DEFAULT_CONFIG.h2, r["p2"]).name),
+      400,
+    ),
     reward: str(r["reward"], preset.reward, 50),
   };
 }

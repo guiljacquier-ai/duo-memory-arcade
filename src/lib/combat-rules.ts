@@ -35,3 +35,27 @@ export function defenseOutcome(
 export function actionReady(now: number, last: number, cooldown = 0.6) {
   return now - last >= cooldown;
 }
+
+/** Clock anchored at the phase change, so a lower period never replays old impacts. */
+export function combatTiming(elapsed: number, started: number, phase: number) {
+  const period = phase === 2 ? 3.1 : 4;
+  const time = Math.max(0, elapsed - started);
+  return {
+    cycle: Math.floor(time / period),
+    step: time % period,
+    impact: phase === 2 ? 1.85 : 2.35,
+  };
+}
+export function strikeTarget(
+  boss: BossId,
+  hp: number,
+  pillars: number,
+  illusions: number,
+  damage: number,
+) {
+  if (boss === "architecte" && pillars > 0)
+    return { hp, pillars: Math.max(0, pillars - damage), blocked: "pillar" as const };
+  if (illusions > 0) return { hp, pillars, blocked: "illusion" as const };
+  return { hp: Math.max(0, hp - damage), pillars, blocked: null };
+}
+export const VICTORY_HOLD_SECONDS = 1.6;

@@ -3318,3 +3318,63 @@
   border-left: 3px solid var(--art-copper);
   box-shadow: 0 5px 12px -8px var(--background);
 }
+
+/* Stable feedback and legible patrol landmarks, without changing the pixel scenes. */
+.trial-frame-runes > .trial-feedback {
+  height: 76px;
+  display: grid;
+  align-content: center;
+  line-height: 1.6;
+  overflow: auto;
+}
+.veille-legend {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--foreground);
+  margin: 10px 0;
+}
+.veille-cone {
+  paint-order: stroke fill;
+}
+.resume-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  margin-bottom: 22px;
+}
+.resume-banner strong {
+  color: var(--primary);
+}
+.resume-banner p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+.boss-defeated .boss-art {
+  opacity: 0.35;
+  transform: translateY(18px) scale(0.92);
+  transition:
+    opacity 1s,
+    transform 1s;
+}
+.boss-defeated {
+  background: radial-gradient(
+    ellipse,
+    color-mix(in oklab, var(--primary) 25%, var(--secondary)),
+    var(--background)
+  );
+}
+.boss-victory h2 {
+  font-size: 28px;
+  color: var(--primary);
+}
+.boss-victory .rpg-button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 640px) {
+  .resume-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -20,7 +20,7 @@ export function Runes({ config, onDone }: TrialProps) {
     [matched, setMatched] = useState<number[]>([]),
     [moves, setMoves] = useState(0),
     [hint, setHint] = useState<number[]>([]),
-    [feedback, setFeedback] = useState("La rune Scellée s'ouvre après 2 paires.");
+    [feedback, setFeedback] = useState("La rune scellée s'ouvre après 2 paires.");
   const done = useRef(false),
     resolveAt = useRef(-1),
     hintUntil = useRef(-1);
@@ -65,8 +65,12 @@ export function Runes({ config, onDone }: TrialProps) {
   return (
     <TrialFrame id="runes" title="Les Runes Jumelles" clock={clock} feedback={feedback}>
       <div className="flex justify-between mb-4 text-xs text-muted-foreground">
-        <span>{matched.length}/6 paires</span>
-        <span>{moves} coups · optimum 9</span>
+        <span>
+          {matched.length}/6 {matched.length > 1 ? "paires" : "paire"}
+        </span>
+        <span>
+          {moves} {moves > 1 ? "coups" : "coup"} · objectif ≤ 9
+        </span>
       </div>
       <div
         className="rune-grid"

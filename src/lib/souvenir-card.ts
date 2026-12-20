@@ -1,4 +1,4 @@
-import { computePower, computeRank, type Chronicle } from "./chroniques";
+import { computeSummary, victoryMessageFor, type Chronicle } from "./chroniques";
 function wrap(
   c: CanvasRenderingContext2D,
   text: string,
@@ -46,24 +46,24 @@ export async function downloadSouvenirCard(config: Chronicle, scores: number[], 
   c.fillStyle = gold;
   c.font = '22px "DM Sans", sans-serif';
   c.fillText("CHRONIQUES À DEUX", 540, 115);
-  c.font = '72px "Cormorant Garamond", serif';
+  c.font = '72px "Fraunces", serif';
   c.fillStyle = ink;
   c.fillText(`${config.h1.name} & ${config.h2.name}`, 540, 205);
   c.fillStyle = muted;
   c.font = '22px "DM Sans", sans-serif';
   c.fillText("LES LIENS FONT LES LÉGENDES", 540, 252);
-  const power = computePower(scores),
-    rank = computeRank(power.average, life);
+  const rank = computeSummary(scores, life),
+    power = rank.power;
   c.strokeStyle = gold;
   c.beginPath();
   c.arc(540, 350, 65, 0, Math.PI * 2);
   c.stroke();
   c.fillStyle = gold;
-  c.font = '80px "Cormorant Garamond", serif';
+  c.font = '80px "Fraunces", serif';
   c.fillText(rank.rank, 540, 375);
-  c.font = '20px "DM Sans", sans-serif';
+  c.font = '17px "DM Sans", sans-serif';
   c.fillText(
-    `RANG ${rank.rank} · PUISSANCE ${power.index} · RÉUSSITE ${power.average} %`,
+    `RANG ${rank.rank} · PUISSANCE ${power.index} · RÉUSSITE ${power.average} % · BILAN ${rank.final} / 100`,
     540,
     458,
   );
@@ -74,7 +74,7 @@ export async function downloadSouvenirCard(config: Chronicle, scores: number[], 
     c.font = '18px "DM Sans", sans-serif';
     c.fillText(`CHAPITRE 0${i + 1} · ${scores[i] ?? 0} %`, 100, y);
     c.fillStyle = ink;
-    c.font = '38px "Cormorant Garamond", serif';
+    c.font = '38px "Fraunces", serif';
     c.fillText(m.title, 100, y + 45);
     c.fillStyle = muted;
     c.font = '23px "DM Sans", sans-serif';
@@ -82,18 +82,18 @@ export async function downloadSouvenirCard(config: Chronicle, scores: number[], 
     y += 110 + lines * 34;
   });
   c.fillStyle = ink;
-  c.font = '30px "Cormorant Garamond", serif';
-  const lines = wrap(c, `« ${config.victoryMessage} »`, 100, y + 10, 880, 38, 6);
+  c.font = '30px "Fraunces", serif';
+  const lines = wrap(c, `« ${victoryMessageFor(config)} »`, 100, y + 10, 880, 38, 6);
   y += lines * 38 + 45;
   c.textAlign = "right";
   c.fillStyle = gold;
-  c.font = '25px "Cormorant Garamond", serif';
+  c.font = '25px "Fraunces", serif';
   c.fillText(`— ${config.h1.name}`, 980, y);
   c.textAlign = "center";
   c.fillStyle = gold;
   c.font = '17px "DM Sans", sans-serif';
   c.fillText("RÉCOMPENSE DÉBLOQUÉE", 540, 1480);
-  c.font = '31px "Cormorant Garamond", serif';
+  c.font = '31px "Fraunces", serif';
   c.fillText(config.reward, 540, 1520);
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(
@@ -101,7 +101,7 @@ export async function downloadSouvenirCard(config: Chronicle, scores: number[], 
       "image/png",
     ),
   );
-  const filename = `chronique-${config.h1.name.toLowerCase()}-${config.h2.name.toLowerCase()}.png`;
+  const filename = `chronique-${config.h1.name.replace(/[\\/:*?"<>|]/g, "-")}-${config.h2.name.replace(/[\\/:*?"<>|]/g, "-")}.png`;
   const file = new File([blob], filename, { type: "image/png" });
   if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
     try {

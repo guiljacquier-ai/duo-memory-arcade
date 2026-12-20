@@ -1,6 +1,7 @@
-# Univers des mini-jeux
+# Corrections de cohérence
 
-- [x] Sens & symbolique de chaque épreuve (briefing et info-bulles), selon le lien.
-- [x] Illustrations pixel-art des six épreuves (cartes et briefings).
-- [x] Ambiance pixel-art des écrans de jeu, règles inchangées.
-- [x] Vérifier les six épreuves (chrono, pause, progression) à 360 px.
+- [ ] Unifier bilan final, carte et prénoms, préserver les textes personnels.
+- [ ] Synchroniser le combat et ajouter un temps de victoire.
+- [ ] Corriger les micro-textes et stabiliser Runes/repères de Veille.
+- [ ] Accueil vitrine et reprise uniquement sur progression réelle.
+- [ ] Vérifier les règles, le combat, la reprise et le téléchargement.

@@ -67,9 +67,9 @@ export function Veille({ onDone }: TrialProps) {
         >
           <defs>
             <radialGradient id={`${uid}-cone`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="120">
-              <stop offset="0" stopColor="var(--art-sun)" stopOpacity=".52" />
-              <stop offset=".55" stopColor="var(--art-sun)" stopOpacity=".22" />
-              <stop offset="1" stopColor="var(--art-sun)" stopOpacity=".05" />
+              <stop offset="0" stopColor="var(--art-sun)" stopOpacity=".65" />
+              <stop offset=".55" stopColor="var(--art-sun)" stopOpacity=".34" />
+              <stop offset="1" stopColor="var(--art-sun)" stopOpacity=".12" />
             </radialGradient>
             <radialGradient id={`${uid}-glow`}>
               <stop offset="0" stopColor="var(--art-sun)" stopOpacity=".7" />
@@ -143,10 +143,13 @@ export function Veille({ onDone }: TrialProps) {
               <path
                 transform={`rotate(${(g.a * 180) / Math.PI})`}
                 d="M0 0 97-70A120 120 0 0 1 97 70Z"
+                className="veille-cone"
                 fill={`url(#${uid}-cone)`}
                 stroke="var(--art-sun)"
-                strokeOpacity=".4"
-                strokeDasharray="2 4"
+                strokeOpacity=".85"
+                strokeWidth="1.7"
+                vectorEffect="non-scaling-stroke"
+                strokeDasharray="5 3"
               />
               <circle r="12" fill="var(--destructive)" opacity=".3" />
               <g shapeRendering="crispEdges">
@@ -170,6 +173,9 @@ export function Veille({ onDone }: TrialProps) {
           </g>
         </svg>
       </MapViewport>
+      <p className="veille-legend">
+        Vous : silhouette dorée · Sentinelles : rouge · Cônes dorés : danger · Herbes : abri
+      </p>
       <DPad onMove={move} />
     </TrialFrame>
   );

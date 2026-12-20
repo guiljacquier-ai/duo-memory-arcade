@@ -1,3 +1,10 @@
+import { useEffect, useState } from "react";
+import {
+  PROGRESS_KEY,
+  parseCheckpoint,
+  type Checkpoint,
+  chronicleSignature,
+} from "@/lib/game-progress";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -10,14 +17,62 @@ import {
   Sparkles,
   Swords,
 } from "lucide-react";
-import { BOSSES, BONDS, TRIALS, type Chronicle } from "@/lib/chroniques";
+import {
+  BOSSES,
+  BONDS,
+  TRIALS,
+  STORAGE_KEY,
+  DEFAULT_CONFIG,
+  normalizeConfig,
+  type Chronicle,
+} from "@/lib/chroniques";
 import { HeroArt, TrialArt, WorldArt } from "./Art";
 import { TrialInfo } from "./TrialInfo";
 
 export function Home({ config }: { config: Chronicle }) {
+  const [progress, setProgress] = useState<Checkpoint | null>(null);
+  useEffect(() => {
+    try {
+      const saved = parseCheckpoint(localStorage.getItem(PROGRESS_KEY));
+      const draft = normalizeConfig(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null"));
+      if (
+        saved &&
+        (saved.path !== "/aventure" || saved.signature === chronicleSignature(draft)) &&
+        (saved.path !== "/play/demo" || saved.signature === chronicleSignature(DEFAULT_CONFIG))
+      )
+        setProgress(saved);
+    } catch {
+      /* No resume banner. */
+    }
+  }, []);
   const boss = BOSSES.find((b) => b.id === config.boss)!;
   return (
     <>
+      {progress && (
+        <aside className="resume-banner rpg-panel">
+          <div>
+            <strong>Reprendre l’aventure en cours</strong>
+            <p>
+              Votre dernier chapitre est préservé. Une épreuve interrompue reprend à sa
+              présentation.
+            </p>
+          </div>
+          {progress.path === "/aventure" ? (
+            <Link to="/aventure" className="rpg-button">
+              Reprendre l’aventure en cours <ArrowRight size={14} />
+            </Link>
+          ) : (
+            <Link
+              to="/play/$id"
+              params={{ id: progress.path.split("/")[2]?.split("#")[0] ?? "demo" }}
+              hash={progress.path.split("#")[1] ?? ""}
+              className="rpg-button"
+            >
+              Reprendre l’aventure en cours <ArrowRight size={14} />
+            </Link>
+          )}
+        </aside>
+      )}
       <div className="breadcrumb">
         <span>VOTRE HISTOIRE MÉRITE UNE LÉGENDE</span>
         <span>ÉDITION PERSONNELLE · VOL. I</span>
@@ -81,7 +136,7 @@ export function Home({ config }: { config: Chronicle }) {
               séparent du dernier chapitre.
             </p>
             <div className="cover-actions">
-              <Link to="/aventure" className="rpg-button">
+              <Link to="/play/$id" params={{ id: "demo" }} className="rpg-button">
                 <Play size={14} /> Entrer dans l'aventure <ArrowRight size={14} />
               </Link>
               <Link to="/atelier" className="text-button">

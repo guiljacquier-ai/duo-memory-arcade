@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { BOSSES, SKILLS, computePower, type Chronicle, type SkillId } from "@/lib/chroniques";
-import { actionReady, bossPhase, defenseOutcome, type Defense } from "@/lib/combat-rules";
+import {
+  actionReady,
+  bossPhase,
+  defenseOutcome,
+  combatTiming,
+  strikeTarget,
+  VICTORY_HOLD_SECONDS,
+  type Defense,
+} from "@/lib/combat-rules";
 import { sfx } from "@/lib/sfx";
 import { BossArt } from "./Art";
 import { useTrialClock } from "./trials/Common";
@@ -16,15 +24,39 @@ export function BossBattle({
 }) {
   const power = computePower(scores),
     boss = BOSSES.find((b) => b.id === config.boss)!;
-  const [hp, setHp] = useState(MAX_HP),
-    [life, setLife] = useState(100),
-    [charge, setCharge] = useState(power.startCharge),
-    [pillars, setPillars] = useState(config.boss === "architecte" ? 60 : 0),
-    [illusions, setIllusions] = useState(0),
-    [shield, setShield] = useState(false),
-    [feedback, setFeedback] = useState("Vos lames sont prêtes. Observez ses gestes."),
+  const initial = {
+    hp: MAX_HP,
+    life: 100,
+    charge: power.startCharge,
+    pillars: config.boss === "architecte" ? 60 : 0,
+    illusions: 0,
+    shield: false,
+    feedback: "Vos lames sont prêtes. Observez ses gestes.",
+  };
+  const [battle, setBattle] = useState(initial),
     [hurt, setHurt] = useState(false),
     [retry, setRetry] = useState(0);
+  const state = useRef(battle);
+  state.current = battle;
+  const { hp, life, charge, pillars, illusions, shield, feedback } = battle;
+  const update = <K extends keyof typeof battle>(
+    key: K,
+    value: (typeof battle)[K] | ((old: (typeof battle)[K]) => (typeof battle)[K]),
+  ) => {
+    const next =
+      typeof value === "function"
+        ? (value as (old: (typeof battle)[K]) => (typeof battle)[K])(state.current[key])
+        : value;
+    state.current = { ...state.current, [key]: next };
+    setBattle(state.current);
+  };
+  const setHp = (v: number | ((n: number) => number)) => update("hp", v);
+  const setLife = (v: number | ((n: number) => number)) => update("life", v);
+  const setCharge = (v: number | ((n: number) => number)) => update("charge", v);
+  const setPillars = (v: number | ((n: number) => number)) => update("pillars", v);
+  const setIllusions = (v: number | ((n: number) => number)) => update("illusions", v);
+  const setShield = (v: boolean) => update("shield", v);
+  const setFeedback = (v: string) => update("feedback", v);
   const clock = useTrialClock(3600),
     lastAttack = useRef(-1),
     defense = useRef<{ type: Defense; at: number }>({ type: "none", at: -1 }),
@@ -32,16 +64,20 @@ export function BossBattle({
     cyclePrev = useRef(-1),
     counter = useRef(false),
     won = useRef(false),
-    state = useRef({ hp, life, charge, pillars, illusions, shield });
-  state.current = { hp, life, charge, pillars, illusions, shield };
-  const phase = bossPhase(hp, MAX_HP),
-    period = phase === 2 ? 3.1 : 4,
-    cycle = Math.floor(clock.elapsed / period),
-    step = clock.elapsed % period;
+    victoryAt = useRef(0),
+    phaseClock = useRef({ phase: 1, started: 0 });
+  const phase = bossPhase(hp, MAX_HP);
+  if (phaseClock.current.phase !== phase) {
+    phaseClock.current = { phase, started: clock.elapsed };
+    cyclePrev.current = -1;
+    resolved.current = -1;
+    counter.current = false;
+    defense.current = { type: "none", at: -1 };
+  }
+  const { cycle, step, impact } = combatTiming(clock.elapsed, phaseClock.current.started, phase);
   const feint = config.boss === "sablier" && cycle % 3 === 1;
-  const impact = phase === 2 ? 1.85 : 2.35;
   useEffect(() => {
-    if (clock.paused || life <= 0 || won.current) return;
+    if (clock.paused || state.current.life <= 0 || state.current.hp <= 0 || won.current) return;
     if (cyclePrev.current !== cycle) {
       cyclePrev.current = cycle;
       counter.current = false;
@@ -94,11 +130,18 @@ export function BossBattle({
     if (hp <= 0 && !won.current) {
       won.current = true;
       sfx.win();
-      onWin(life);
+      victoryAt.current = clock.elapsed;
+      setFeedback("Le gardien s’incline. Votre lien a triomphé !");
     }
-  }, [hp, life, onWin]);
+  }, [hp, life, clock.elapsed]);
   const attack = (skill?: SkillId) => {
-    if (life <= 0 || clock.paused || !actionReady(clock.time.current, lastAttack.current)) return;
+    if (
+      state.current.life <= 0 ||
+      state.current.hp <= 0 ||
+      clock.paused ||
+      !actionReady(clock.time.current, lastAttack.current)
+    )
+      return;
     const meta = skill ? SKILLS.find((s) => s.id === skill) : undefined;
     if (meta && (!power.skills.includes(meta.id) || state.current.charge < meta.cost)) return;
     lastAttack.current = clock.time.current;
@@ -115,15 +158,28 @@ export function BossBattle({
     );
     if (meta) setCharge((c) => Math.max(0, c - meta.cost));
     else setCharge((c) => Math.min(100, c + 10));
-    if (config.boss === "architecte" && state.current.pillars > 0) {
-      setPillars((p) => Math.max(0, p - damage));
-      setFeedback(`Pilier fissuré : −${damage}. Brisez-le pour exposer le cœur.`);
-    } else if (state.current.illusions > 0) {
+    const target = strikeTarget(
+      config.boss,
+      state.current.hp,
+      state.current.pillars,
+      state.current.illusions,
+      damage,
+    );
+    setPillars(target.pillars);
+    setHp(target.hp);
+    if (target.blocked === "pillar") {
+      setFeedback(
+        target.pillars === 0
+          ? "Pilier brisé ! Le cœur est exposé. Frappez !"
+          : `Pilier fissuré : −${damage}. Brisez-le pour exposer le cœur.`,
+      );
+    } else if (target.blocked === "illusion") {
       setFeedback("Votre lame traverse une illusion. Utilisez Dissiper.");
     } else {
-      setHp((h) => Math.max(0, h - damage));
       setFeedback(
-        `${critical ? "Coup critique ! " : counter.current ? "Contre-attaque ! " : "Frappe : "}−${damage} PV.`,
+        target.hp === 0
+          ? "Le gardien est vaincu !"
+          : `${critical ? "Coup critique ! " : counter.current ? "Contre-attaque ! " : "Frappe : "}−${damage} PV.`,
       );
       counter.current = false;
       setHurt(true);
@@ -132,7 +188,7 @@ export function BossBattle({
     sfx.jump();
   };
   const defend = (type: Defense) => {
-    if (life <= 0 || clock.paused) return;
+    if (state.current.life <= 0 || state.current.hp <= 0 || clock.paused) return;
     defense.current = { type, at: step };
     setFeedback(
       type === "parry"
@@ -147,8 +203,10 @@ export function BossBattle({
     setPillars(config.boss === "architecte" ? 60 : 0);
     setIllusions(0);
     setShield(false);
-    clock.time.current = 0;
-    lastAttack.current = -1;
+    phaseClock.current = { phase: 1, started: clock.elapsed };
+    won.current = false;
+    counter.current = false;
+    lastAttack.current = clock.time.current - 1;
     cyclePrev.current = -1;
     resolved.current = -1;
     defense.current = { type: "none", at: -1 };
@@ -208,16 +266,20 @@ export function BossBattle({
             </div>
           </div>
         </div>
-        <div className={`boss-scene ${phase === 2 ? "phase-two" : ""}`}>
+        <div
+          className={`boss-scene ${phase === 2 ? "phase-two" : ""} ${hp <= 0 ? "boss-defeated" : ""}`}
+        >
           <BossArt kind={config.boss} hurt={hurt} />
           <span className="boss-feature">
             {config.boss === "architecte"
-              ? `Pilier protecteur : ${pillars} PV`
+              ? pillars > 0
+                ? `Pilier protecteur : ${pillars} PV`
+                : "Pilier brisé · cœur exposé"
               : illusions
                 ? "Illusion active"
                 : "Corps véritable"}
           </span>
-          {life > 0 && (
+          {life > 0 && hp > 0 && (
             <div className="boss-telegraph" role="status">
               {telegraph}
               <div className="telegraph-track">
@@ -226,7 +288,22 @@ export function BossBattle({
             </div>
           )}
         </div>
-        {life <= 0 ? (
+        {hp <= 0 ? (
+          <div className="boss-victory dialogue text-center" role="status">
+            <span className="overline">Victoire du duo</span>
+            <h2>Le gardien est vaincu.</h2>
+            <p>
+              {config.h1.name} & {config.h2.name}, votre lien ouvre le dernier chapitre.
+            </p>
+            <button
+              className="rpg-button w-full"
+              disabled={clock.elapsed - victoryAt.current < VICTORY_HOLD_SECONDS}
+              onClick={() => onWin(life)}
+            >
+              Ouvrir le dernier chapitre
+            </button>
+          </div>
+        ) : life <= 0 ? (
           <div className="dialogue text-center">
             <h2 className="text-3xl">La chronique n'est pas terminée.</h2>
             <p>
