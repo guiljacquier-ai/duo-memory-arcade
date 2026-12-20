@@ -503,6 +503,7 @@
 /* Recolours a layer while keeping its own light and dark values, so outlines stay dark. */
 .hero-layer-tint {
   mix-blend-mode: color;
+  mask-mode: alpha;
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: bottom;

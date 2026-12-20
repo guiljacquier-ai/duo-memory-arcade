@@ -30,7 +30,9 @@ export function LayeredHero({
             draggable={false}
             style={
               layer.tint && layer.tint.brightness !== 1
-                ? { filter: `brightness(${layer.tint.brightness})` }
+                ? {
+                    filter: `brightness(${layer.part === "hair" ? Math.min(1, layer.tint.brightness + 0.05) : layer.tint.brightness})`,
+                  }
                 : undefined
             }
             onError={() => setFailed((list) => [...list, layer.src])}
