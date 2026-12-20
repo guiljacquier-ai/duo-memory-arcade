@@ -12,5 +12,11 @@
     { "id": "armure", "label": "Armure légère", "file": "armure_base.png", "tintable": false, "status": "wip" },
     { "id": "mage", "label": "Tunique runique", "file": "mage_base.png", "tintable": false, "status": "wip" },
     { "id": "voyageur", "label": "Gilet de voyageur", "file": "voyageur_base.png", "tintable": true, "status": "wip" }
+  ],
+  "eyebrow": [
+    { "id": "fins", "label": "Fins", "file": "eyebrow_doux.png", "status": "ready" },
+    { "id": "arques", "label": "Arqués", "file": "02_fin_arque.png", "status": "wip" },
+    { "id": "epais", "label": "Épais", "file": "04_fin_droit.png", "status": "wip" },
+    { "id": "fronces", "label": "Froncés", "file": "05_fin_élégant.png", "status": "wip" }
   ]
 }
