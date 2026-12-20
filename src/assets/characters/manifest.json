@@ -3,5 +3,15 @@
     { "id": "bun", "label": "Chignon", "file": "chignon_base.png", "status": "ready" },
     { "id": "long-wavy", "label": "Long ondulé", "file": "long_ondule.png", "status": "ready" },
     { "id": "fade", "label": "Croisé", "file": "croisé.png", "status": "wip" }
+  ],
+  "clothes": [
+    { "id": "cuir", "label": "Veste en cuir", "file": "cuir_base.png", "tintable": true, "status": "wip" },
+    { "id": "explorateur", "label": "Manteau d'explorateur", "file": "explorateur_base.png", "tintable": false, "status": "ready" },
+    { "id": "pull", "label": "Pull cosy", "file": "pull_base.png", "tintable": true, "status": "wip" },
+    { "id": "cape", "label": "Cape légère", "file": "cape_base.png", "tintable": true, "status": "wip" },
+    { "id": "urbain", "label": "Tenue urbaine", "file": "urbain_base.png", "tintable": false, "status": "wip" },
+    { "id": "armure", "label": "Armure légère", "file": "armure_base.png", "tintable": false, "status": "wip" },
+    { "id": "mage", "label": "Tunique runique", "file": "mage_base.png", "tintable": false, "status": "wip" },
+    { "id": "voyageur", "label": "Gilet de voyageur", "file": "voyageur_base.png", "tintable": true, "status": "wip" }
   ]
 }
