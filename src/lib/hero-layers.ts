@@ -5,7 +5,6 @@ import {
   type Brows,
   type EyeShape,
   type FacialHair,
-  type HairStyle,
   type Hero,
   type Outfit,
 } from "./chroniques";
@@ -55,27 +54,6 @@ export const LAYER_CATALOG: LayerCatalog = buildCatalog(
 /** The selector contains ready manifest entries only; wip and unlisted styles are hidden. */
 export const ATELIER_HAIR_OPTIONS = READY_HAIR_STYLES;
 
-// Option -> file stem. `null` means no layer exists yet for that option.
-const HAIR_FILES: Record<HairStyle, string | null> = {
-  court: "01_homme_01_decoiffe",
-  degrade: "03_homme_03_quiff",
-  meche: "02_homme_02_rideau",
-  boucles: "05_homme_05_boucle",
-  afro: "cheveux_afro",
-  frange: "06_femme_06_carre",
-  milong: "cheveux_mi_long",
-  longs: "07_femme_07_long_lisse",
-  queue: "09_femme_09_queue_cheval",
-  chignon: "cheveux_chignon",
-  tresses: "10_femme_10_tresse",
-  rase: null,
-  chauve: null,
-};
-function hairStem(style: HairStyle) {
-  const entry = hairManifestEntry(style);
-  if (!entry) return HAIR_FILES[style];
-  return entry.file.toLowerCase().endsWith(".png") ? entry.file.slice(0, -4) : null;
-}
 const BEARD_FILES: Record<FacialHair, string | null> = {
   none: null,
   courte: "01_barbe_courte",
@@ -258,7 +236,11 @@ export function resolveHeroLayers(hero: Hero, catalog: LayerCatalog = LAYER_CATA
   const beard = hairColoured("beard", catalog["beard"], BEARD_FILES[hero.facial], hairColor);
   if (beard) layers.push(beard);
 
-  const hair = hairColoured("hair", catalog["hair"], hairStem(hero.hairStyle), hairColor);
-  if (hair) layers.push(hair);
+  const entry = hairManifestEntry(hero.hairStyle);
+  const file = entry?.file.normalize("NFC");
+  const hairSrc = file?.toLowerCase().endsWith(".png")
+    ? catalog["hair"]?.[file.slice(0, -4)]
+    : undefined;
+  if (hairSrc) layers.push({ part: "hair", src: hairSrc, recolor: hairColor });
   return layers;
 }
