@@ -91,7 +91,7 @@ export function Home({ config }: { config: Chronicle }) {
           </p>
           <div className="home-cta">
             <Link to="/atelier" className="rpg-button rpg-cta">
-              <Feather size={16} /> Créer notre chronique <ArrowRight size={15} />
+              <Feather size={16} /> Créer votre chronique <ArrowRight size={15} />
             </Link>
             <Link to="/play/$id" params={{ id: "demo" }} className="rpg-button rpg-demo">
               <Play size={15} /> Tester une démo
