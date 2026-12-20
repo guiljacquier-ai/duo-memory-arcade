@@ -22,7 +22,8 @@ export const LAYER_ORDER = [
 ] as const;
 export type LayerPart = (typeof LAYER_ORDER)[number];
 export type LayerTint = { color: string; strength: number; brightness: number };
-export type HeroLayer = { part: LayerPart; src: string; tint?: LayerTint };
+/** `tint` washes a colour over the layer; `recolor` repaints a hair-coloured layer from its lightness. */
+export type HeroLayer = { part: LayerPart; src: string; tint?: LayerTint; recolor?: string };
 /** folder -> file name without extension -> URL */
 export type LayerCatalog = Record<string, Record<string, string>>;
 
@@ -132,8 +133,6 @@ const HAIR_VARIANTS: Variant[] = [
   { key: "blond", anchors: ["#D6B26A"], base: "#9F7937" },
   { key: "roux", anchors: ["#B5522E"], base: "#813219" },
 ];
-/** Hair sheets that exist in a single colour are tinted from this measured tone. */
-const SINGLE_HAIR: Variant = { key: "", anchors: ["#3B2618"], base: "#422E24" };
 const SKIN_VARIANTS: Variant[] = [
   { key: "calque_1_tres_clair", anchors: ["#F6D9C2"], base: "#F5D2BB" },
   { key: "calque_2_clair_beige", anchors: ["#E0AC84"], base: "#E2AF88" },
@@ -203,7 +202,7 @@ function pickVariant(color: string, variants: Variant[], strength = 1) {
   return { variant: closest, tint: tintFrom(closest.base, color, strength) };
 }
 
-/** A hair-coloured part (hair, beard, eyebrows): dedicated colour PNG first, tint otherwise. */
+/** A hair-coloured part (hair, beard, eyebrows): dedicated colour PNG first, recolouring otherwise. */
 function hairColoured(
   part: LayerPart,
   folder: Record<string, string> | undefined,
@@ -216,11 +215,11 @@ function hairColoured(
     const picked = pickVariant(color, available);
     const src = picked && folder[`${stem}_${picked.variant.key}`];
     if (!picked || !src) return undefined;
-    return picked.tint ? { part, src, tint: picked.tint } : { part, src };
+    return picked.tint ? { part, src, recolor: color } : { part, src };
   }
   const src = folder[stem];
   if (!src) return undefined;
-  return { part, src, tint: tintFrom(SINGLE_HAIR.base, color, 1) };
+  return { part, src, recolor: color };
 }
 
 /**

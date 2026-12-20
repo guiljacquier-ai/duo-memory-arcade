@@ -8,6 +8,7 @@ import {
   resolveHeroLayers,
   type LayerCatalog,
 } from "@/lib/hero-layers";
+import { hairRamp, recolourPixels } from "@/lib/hair-recolor";
 
 const base: Hero = { ...DEFAULT_CONFIG.h1, name: "Bob" };
 const parts = (h: Hero, catalog?: LayerCatalog) => resolveHeroLayers(h, catalog).map((l) => l.part);
@@ -73,7 +74,7 @@ describe("calques des héros", () => {
       eyebrow: { "04_fin_droit": "eyebrow.png" },
     };
     for (const part of ["hair", "beard", "eyebrow"])
-      expect(layer(hero, part, catalog)?.tint?.color).toBe("#3D2B56");
+      expect(layer(hero, part, catalog)).toMatchObject({ recolor: "#3D2B56" });
   });
 
   it("synchronise les dix pastilles fixes sur les trois calques", () => {
@@ -90,26 +91,57 @@ describe("calques des héros", () => {
       expect(normalized.hairSwatchId).toBe(swatch.id);
       expect(normalized.hairColor).toBe(swatch.hex);
       for (const part of ["hair", "eyebrow", "beard"])
-        expect(layer(hero, part, catalog)?.tint?.color).toBe(swatch.hex);
+        expect(layer(hero, part, catalog)?.recolor).toBe(swatch.hex);
     }
   });
 
-  it.each([
-    { id: "ivory", brightness: 1 },
-    { id: "obsidian", brightness: 0.75 },
-  ])("borne la luminosité de hair, eyebrow et beard pour $id", ({ id, brightness }) => {
-    const hero: Hero = { ...base, hairSwatchId: id, hairStyle: "afro", facial: "bouc" };
+  it("recolore hair, eyebrow et beard sans voile de teinte par-dessus", () => {
+    const hero: Hero = { ...base, hairSwatchId: "obsidian", hairStyle: "afro", facial: "bouc" };
     const catalog: LayerCatalog = {
       hair: { cheveux_afro: "hair.png" },
       beard: { "03_bouc": "beard.png" },
       eyebrow: { "04_fin_droit": "eyebrow.png" },
     };
-    for (const part of ["hair", "eyebrow", "beard"])
-      expect(layer(hero, part, catalog)?.tint).toMatchObject({
-        color: getHairSwatchById(id).hex,
-        strength: 1,
-        brightness,
-      });
+    for (const part of ["hair", "eyebrow", "beard"]) {
+      const l = layer(hero, part, catalog);
+      expect(l?.recolor).toBe(getHairSwatchById("obsidian").hex);
+      expect(l?.tint).toBeUndefined();
+    }
+  });
+
+  it("conserve strictement l'alpha du PNG lors de la recoloration", () => {
+    const alphas = [0, 40, 128, 200, 255, 255, 255, 255];
+    const data = new Uint8ClampedArray(alphas.flatMap((a, i) => [i * 30, i * 30, i * 30, a]));
+    recolourPixels(data, "#D6B26E");
+    expect(alphas.map((_, i) => data[i * 4 + 3])).toEqual(alphas);
+    // Un pixel totalement transparent n'est pas repeint.
+    expect([data[0], data[1], data[2]]).toEqual([0, 0, 0]);
+  });
+
+  it("empêche un bord semi-transparent de devenir plus clair que la pastille", () => {
+    const hex = "#1B130E";
+    const data = new Uint8ClampedArray([0, 0, 0, 255, 120, 120, 120, 255, 250, 250, 250, 255, 250, 250, 250, 90]);
+    recolourPixels(data, hex);
+    const l = (i: number) => 0.3 * (data[i] ?? 0) + 0.59 * (data[i + 1] ?? 0) + 0.11 * (data[i + 2] ?? 0);
+    expect(l(12)).toBeLessThan(l(8));
+    expect([data[12], data[13], data[14]]).toEqual([0x1b, 0x13, 0x0e]);
+  });
+
+  it.each(HAIR_SWATCHES)("garde du relief entre ombre, teinte et reflet pour $label", ({ hex }) => {
+    const { shadow, base: mid, light } = hairRamp(hex);
+    const l = (c: number[]) => 0.3 * (c[0] ?? 0) + 0.59 * (c[1] ?? 0) + 0.11 * (c[2] ?? 0);
+    expect(l(mid) - l(shadow)).toBeGreaterThan(8);
+    expect(l(light) - l(mid)).toBeGreaterThan(2);
+  });
+
+  it("garde un blond doré, sans dérive kaki dans les ombres", () => {
+    const { shadow, base: mid, light } = hairRamp("#D6B26E");
+    for (const [r, g, b] of [shadow, mid, light]) {
+      expect(r).toBeGreaterThan(g);
+      expect(g).toBeGreaterThan(b);
+    }
+    // Les ombres tirent vers le rouge-brun : moins de vert, relativement, que la pastille.
+    expect(shadow[1] / shadow[0]).toBeLessThan(mid[1] / mid[0]);
   });
 
   it.each([undefined, "", "unknown", "#B55632"])(

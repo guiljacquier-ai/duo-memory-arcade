@@ -1,4 +1,5 @@
 import type { Hero } from "./chroniques";
+import { recolouredLayer } from "./hair-recolor";
 import { HERO_FRAME, HERO_RATIO, resolveHeroLayers } from "./hero-layers";
 
 function load(src: string) {
@@ -20,7 +21,12 @@ export async function drawHero(
 ) {
   const height = Math.round(width * HERO_RATIO);
   const layers = resolveHeroLayers(hero);
-  const images = await Promise.all(layers.map((l) => load(l.src)));
+  // Hair-coloured layers use the very same recoloured pixels as the on-screen hero.
+  const images = await Promise.all(
+    layers.map(async (l) =>
+      l.recolor ? ((await recolouredLayer(l.src, l.recolor))?.canvas ?? null) : load(l.src),
+    ),
+  );
   const { x: fx, y: fy, width: fw, height: fh } = HERO_FRAME;
   const sheet = document.createElement("canvas");
   sheet.width = fw;
