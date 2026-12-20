@@ -51,13 +51,18 @@ describe("manifeste autonome des tenues", () => {
 
   it("conserve un ancien identifiant encore ready", () => {
     expect(outfitManifestEntry("explorateur")?.file).toBe("explorateur_base.png");
+    expect(outfitManifestEntry("cuir")?.id).toBe("explorateur");
     expect(normalizeConfig({
       ...DEFAULT_CONFIG,
       h1: { ...DEFAULT_CONFIG.h1, outfit: "explorateur" },
     }).h1.outfit).toBe("explorateur");
+    expect(normalizeConfig({
+      ...DEFAULT_CONFIG,
+      h1: { ...DEFAULT_CONFIG.h1, outfit: "cuir" },
+    }).h1.outfit).toBe("explorateur");
   });
 
-  it.each(["cuir", "unknown", undefined])(
+  it.each(["unknown", undefined])(
     "replie %s sur la première tenue ready du manifeste",
     (outfit) => {
       expect(normalizeConfig({
