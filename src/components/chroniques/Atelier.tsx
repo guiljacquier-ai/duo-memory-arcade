@@ -22,7 +22,6 @@ import {
   EYE_COLORS,
   FACIAL,
   HAIR_COLORS,
-  HAIR_STYLES,
   OUTFITS,
   OUTFIT_COLORS,
   REWARDS,
@@ -38,6 +37,7 @@ import {
   type Hero,
   type Memory,
 } from "@/lib/chroniques";
+import { ATELIER_HAIR_OPTIONS } from "@/lib/hero-layers";
 import { sealChronicle, copyText } from "@/lib/share";
 import { compressPhoto } from "@/lib/photo";
 import { BossArt, HeroArt, TrialArt, WorldArt } from "./Art";
@@ -263,7 +263,7 @@ export function Atelier({
               <Choice
                 label="Coupe de cheveux"
                 value={hero.hairStyle}
-                options={HAIR_STYLES}
+                options={ATELIER_HAIR_OPTIONS}
                 onChange={(hairStyle) => updateHero({ hairStyle })}
               />
               <div className="mt-4">
@@ -898,7 +898,7 @@ function Choice<T extends string>({
 }: {
   label: string;
   value: T;
-  options: { id: T; label: string }[];
+  options: { id: T; label: string; disabled?: boolean }[];
   onChange: (v: T) => void;
 }) {
   return (
@@ -906,7 +906,7 @@ function Choice<T extends string>({
       <span className="field-label">{label}</span>
       <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value as T)}>
         {options.map((o) => (
-          <option key={o.id} value={o.id}>
+          <option key={o.id} value={o.id} disabled={o.disabled}>
             {o.label}
           </option>
         ))}
