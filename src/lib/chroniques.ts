@@ -419,7 +419,7 @@ const PRESETS: Record<
     memories: [
       {
         title: "Là où tout a commencé",
-        text: "Une soirée jeux chez des amis, une partie de Uno… et tu as triché. J'ai su tout de suite que c'était toi.",
+        text: "Une soirée jeux chez des amis, une partie de Uno, et tu as triché. J'ai su tout de suite que c'était toi.",
       },
       {
         title: "Lisbonne sous l'orage",

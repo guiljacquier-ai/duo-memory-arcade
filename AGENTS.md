@@ -46,3 +46,4 @@ use the editor.
 - Boss timing/defense rules live in lib/combat-rules.ts; both bosses share BossBattle with distinct telegraphs and mechanics.
 - Sound and optional ambient music are synthesized with Web Audio in lib/sfx.ts after the user enables sound; no audio assets.
 - The downloadable victory card is drawn on canvas in lib/souvenir-card.ts, using PNG blobs and mobile share with a download fallback.
+- Local adventure checkpoints are validated in lib/game-progress.ts and bound to the chronicle and gift path; interrupted trials resume at briefing and combat at power, so timers and in-flight battles are never restored inconsistently. computeSummary in lib/chroniques.ts supplies the same weighted power and life-based final rank to screen and card.
