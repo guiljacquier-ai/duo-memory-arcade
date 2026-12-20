@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_CONFIG, FACIAL, HAIR_STYLES, OUTFITS, type Hero } from "@/lib/chroniques";
+import { DEFAULT_CONFIG, FACIAL, HAIR_STYLES, OUTFITS, normalizeConfig, type Hero } from "@/lib/chroniques";
+import { DEFAULT_HAIR_SWATCH, HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
 import {
   ATELIER_HAIR_OPTIONS,
   LAYER_CATALOG,
@@ -51,7 +52,7 @@ describe("calques des héros", () => {
   });
 
   it("accorde cheveux, barbe et sourcils à la même couleur dédiée", () => {
-    const hero: Hero = { ...base, hairColor: "#B5522E", facial: "barbe", hairStyle: "longs" };
+    const hero: Hero = { ...base, hairSwatchId: "auburn", facial: "barbe", hairStyle: "longs" };
     const catalog: LayerCatalog = {
       hair: { "07_femme_07_long_lisse_roux": "hair-roux.png" },
       beard: { "05_barbe_longue_roux": "beard-roux.png" },
@@ -65,15 +66,66 @@ describe("calques des héros", () => {
   });
 
   it("teinte les trois calques avec la même couleur quand aucune variante n'existe", () => {
-    const hero: Hero = { ...base, hairColor: "#3E2A52", facial: "bouc", hairStyle: "afro" };
+    const hero: Hero = { ...base, hairSwatchId: "plum", facial: "bouc", hairStyle: "afro" };
     const catalog: LayerCatalog = {
       hair: { cheveux_afro: "hair.png" },
       beard: { "03_bouc": "beard.png" },
       eyebrow: { "04_fin_droit": "eyebrow.png" },
     };
     for (const part of ["hair", "beard", "eyebrow"])
-      expect(layer(hero, part, catalog)?.tint?.color).toBe("#3E2A52");
+      expect(layer(hero, part, catalog)?.tint?.color).toBe("#3D2B56");
   });
+
+  it("synchronise les dix pastilles fixes sur les trois calques", () => {
+    expect(HAIR_SWATCHES).toHaveLength(10);
+    const catalog: LayerCatalog = {
+      hair: { cheveux_afro: "hair.png" },
+      beard: { "03_bouc": "beard.png" },
+      eyebrow: { "04_fin_droit": "eyebrow.png" },
+    };
+    for (const swatch of HAIR_SWATCHES) {
+      const hero = { ...base, hairStyle: "afro" as const, facial: "bouc" as const,
+        hairSwatchId: swatch.id, hairColor: "#FFFFFF" };
+      const normalized = normalizeConfig({ ...DEFAULT_CONFIG, h1: hero }).h1;
+      expect(normalized.hairSwatchId).toBe(swatch.id);
+      expect(normalized.hairColor).toBe(swatch.hex);
+      for (const part of ["hair", "eyebrow", "beard"])
+        expect(layer(hero, part, catalog)?.tint?.color).toBe(swatch.hex);
+    }
+  });
+
+  it.each([
+    { id: "ivory", brightness: 1 },
+    { id: "obsidian", brightness: 0.75 },
+  ])("borne la luminosité de hair, eyebrow et beard pour $id", ({ id, brightness }) => {
+    const hero: Hero = { ...base, hairSwatchId: id, hairStyle: "afro", facial: "bouc" };
+    const catalog: LayerCatalog = {
+      hair: { cheveux_afro: "hair.png" },
+      beard: { "03_bouc": "beard.png" },
+      eyebrow: { "04_fin_droit": "eyebrow.png" },
+    };
+    for (const part of ["hair", "eyebrow", "beard"])
+      expect(layer(hero, part, catalog)?.tint).toMatchObject({
+        color: getHairSwatchById(id).hex,
+        strength: 1,
+        brightness,
+      });
+  });
+
+  it.each([undefined, "", "unknown", "#B55632"])(
+    "utilise la pastille par défaut pour un identifiant absent ou inconnu (%s)", (id) => {
+      const { hairSwatchId: _, ...legacy } = base;
+      const hero: Hero = { ...legacy, ...(id === undefined ? {} : { hairSwatchId: id }),
+        hairColor: "#123456", hairStyle: "court", facial: "courte" };
+      expect(getHairSwatchById(id)).toEqual(DEFAULT_HAIR_SWATCH);
+      const normalized = normalizeConfig({ ...DEFAULT_CONFIG, h1: hero }).h1;
+      expect(normalized.hairSwatchId).toBe(DEFAULT_HAIR_SWATCH.id);
+      expect(normalized.hairColor).toBe(DEFAULT_HAIR_SWATCH.hex);
+      expect(resolveHeroLayers(hero, FULL_CATALOG)).toEqual(resolveHeroLayers({
+        ...hero, hairSwatchId: DEFAULT_HAIR_SWATCH.id,
+      }, FULL_CATALOG));
+    },
+  );
 
   it("relie le sélecteur au manifeste sans retirer les coupes existantes", () => {
     expect(ATELIER_HAIR_OPTIONS.map((option) => option.id)).toEqual(

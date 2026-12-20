@@ -21,7 +21,6 @@ import {
   EYES,
   EYE_COLORS,
   FACIAL,
-  HAIR_COLORS,
   OUTFITS,
   OUTFIT_COLORS,
   REWARDS,
@@ -38,6 +37,7 @@ import {
   type Memory,
 } from "@/lib/chroniques";
 import { ATELIER_HAIR_OPTIONS } from "@/lib/hero-layers";
+import { HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
 import { sealChronicle, copyText } from "@/lib/share";
 import { compressPhoto } from "@/lib/photo";
 import { BossArt, HeroArt, TrialArt, WorldArt } from "./Art";
@@ -78,6 +78,7 @@ export function Atelier({
     });
   };
   const hero = heroIndex === 0 ? config.h1 : config.h2;
+  const hairSwatch = getHairSwatchById(hero.hairSwatchId);
   const update = (patch: Partial<Chronicle>) => {
     onChange({ ...config, ...patch });
     setShare("");
@@ -267,12 +268,23 @@ export function Atelier({
                 onChange={(hairStyle) => updateHero({ hairStyle })}
               />
               <div className="mt-4">
-                <Swatches
-                  label="Couleur des cheveux"
-                  colors={HAIR_COLORS}
-                  value={hero.hairColor}
-                  onChange={(hairColor) => updateHero({ hairColor })}
-                />
+                <div role="group" aria-label="Couleur des cheveux">
+                  <span className="field-label">Couleur des cheveux</span>
+                  <div className="color-row">
+                    {HAIR_SWATCHES.map((swatch) => (
+                      <button
+                        key={swatch.id}
+                        className="color-swatch"
+                        aria-label={`Couleur des cheveux · ${swatch.label}`}
+                        title={swatch.label}
+                        aria-pressed={swatch.id === hairSwatch.id}
+                        disabled={swatch.status !== "ready"}
+                        style={{ background: swatch.hex }}
+                        onClick={() => updateHero({ hairSwatchId: swatch.id, hairColor: swatch.hex })}
+                      />
+                    ))}
+                  </div>
+                </div>
               </div>
               <h3 className="text-xl mb-4 mt-7">Style d'aventurier</h3>
               <div className="editor-grid">

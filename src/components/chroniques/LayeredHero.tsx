@@ -29,15 +29,17 @@ export function LayeredHero({
             alt=""
             draggable={false}
             style={
-              layer.part !== "hair" && layer.tint && layer.tint.brightness !== 1
-                ? { filter: `brightness(${layer.tint.brightness})` }
+              layer.tint && layer.tint.brightness !== 1
+                ? {
+                    filter: `brightness(${layer.part === "hair" ? Math.min(1, layer.tint.brightness + 0.05) : layer.tint.brightness})`,
+                  }
                 : undefined
             }
             onError={() => setFailed((list) => [...list, layer.src])}
           />
-          {layer.part !== "hair" && layer.tint && (
+          {layer.tint && (
             <span
-              className="hero-layer-tint"
+              className={`hero-layer-tint${["hair", "eyebrow", "beard"].includes(layer.part) ? " hero-layer-tint-multiply" : ""}`}
               data-tint={layer.tint.color}
               style={{
                 backgroundColor: layer.tint.color,
