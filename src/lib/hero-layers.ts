@@ -1,10 +1,10 @@
 import { getHairSwatchById } from "@/config/hairPalette";
+import { eyebrowManifestEntry } from "./eyebrow-options";
 import { hairManifestEntry } from "./hair-options";
 import { outfitManifestEntry } from "./outfit-options";
 import {
   READY_HAIR_STYLES,
   READY_OUTFITS,
-  type Brows,
   type EyeShape,
   type FacialHair,
   type Hero,
@@ -62,12 +62,6 @@ const BEARD_FILES: Record<FacialHair, string | null> = {
   barbe: "05_barbe_longue",
   moustache: "02_moustache",
   bouc: "03_bouc",
-};
-const BROW_FILES: Record<Brows, string> = {
-  fins: "01_fin_naturel",
-  arques: "02_fin_arque",
-  epais: "04_fin_droit",
-  fronces: "05_fin_élégant",
 };
 const EYE_FILES: Record<EyeShape, string> = {
   amande: "01_forme1",
@@ -209,7 +203,9 @@ export function resolveHeroLayers(hero: Hero, catalog: LayerCatalog = LAYER_CATA
   }
   if (eyeSrc) layers.push({ part: "eyes", src: eyeSrc });
 
-  const brows = hairColoured("eyebrow", catalog["eyebrow"], BROW_FILES[hero.brows], hairColor);
+  const browFile = eyebrowManifestEntry(hero.brows)?.file.normalize("NFC");
+  const browStem = browFile?.toLowerCase().endsWith(".png") ? browFile.slice(0, -4) : null;
+  const brows = hairColoured("eyebrow", catalog["eyebrow"], browStem, hairColor);
   if (brows) layers.push(brows);
 
   const outfitEntry = outfitManifestEntry(hero.outfit);

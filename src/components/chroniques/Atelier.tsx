@@ -22,6 +22,7 @@ import {
   EYE_COLORS,
   FACIAL,
   OUTFIT_COLORS,
+  READY_BROWS,
   REWARDS,
   SKINS,
   TRIALS,
@@ -234,7 +235,7 @@ export function Atelier({
                 <Choice
                   label="Sourcils"
                   value={hero.brows}
-                  options={BROWS}
+                  options={READY_BROWS.length > 0 ? READY_BROWS : BROWS}
                   onChange={(brows) => updateHero({ brows })}
                 />
                 <Choice

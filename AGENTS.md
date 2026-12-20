@@ -50,3 +50,4 @@ use the editor.
 
 - Hairstyle ids and files come directly from characters/manifest.json; hair-options.ts keeps only legacy aliases, and HAIR_STYLES is a historical compatibility list, never the active selector, so adding a ready manifest entry needs no code change.
 - Outfit ids, files and tintability come directly from characters/manifest.json through lib/outfit-options.ts; OUTFITS is a historical compatibility list, never the active selector, so adding a ready manifest entry needs no code change.
+- Eyebrow ids and files come directly from characters/manifest.json through lib/eyebrow-options.ts; BROWS is the historical fallback only when no manifest entry is ready.

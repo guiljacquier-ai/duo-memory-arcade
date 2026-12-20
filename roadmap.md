@@ -20,3 +20,8 @@
 
 - [x] Lire les tenues prêtes, leurs fichiers et leur capacité de teinte depuis le manifeste.
 - [x] Valider les anciens identifiants, le repli et le rendu dans l’Atelier.
+
+# Manifeste autonome des sourcils
+
+- [x] Lire les sourcils prêts et leurs fichiers depuis le manifeste, avec repli historique.
+- [x] Valider les nouvelles entrées, la couleur partagée et le rendu dans l’Atelier.

@@ -1,4 +1,24 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("../assets/characters/manifest.json", () => ({
+  default: {
+    hair: [
+      { id: "bun", label: "Chignon", file: "chignon_base.png", status: "ready" },
+      { id: "long-wavy", label: "Long ondulé", file: "long_ondule.png", status: "ready" },
+      { id: "fade", label: "Croisé", file: "croisé.png", status: "wip" },
+    ],
+    clothes: [
+      { id: "explorateur", label: "Manteau d'explorateur", file: "cuir_base.png", tintable: false, status: "ready" },
+    ],
+    eyebrow: [
+      { id: "epais", label: "Épais", file: "04_fin_droit.png", status: "ready" },
+      { id: "fins", label: "Fins", file: "01_fin_naturel.png", status: "ready" },
+      { id: "arques", label: "Arqués", file: "02_fin_arque.png", status: "ready" },
+      { id: "fronces", label: "Froncés", file: "05_fin_élégant.png", status: "ready" },
+    ],
+  },
+}));
+
 import {
   BROWS,
   DEFAULT_CONFIG,
@@ -29,7 +49,7 @@ const FULL_CATALOG: LayerCatalog = {
   skin: { calque_2_clair_beige: "skin.png" },
   eyes: { "01_forme1_marron": "eyes.png" },
   eyebrow: { "04_fin_droit_brun": "eyebrow.png" },
-  clothes: { explorateur_base: "clothes.png" },
+  clothes: { cuir_base: "clothes.png" },
   beard: { "01_barbe_courte_brun": "beard.png" },
   hair: { chignon_base: "hair.png" },
 };

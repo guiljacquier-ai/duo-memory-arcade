@@ -1,11 +1,12 @@
 import { HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
+import { eyebrowManifestEntry, readyEyebrowOptions } from "./eyebrow-options";
 import { hairManifestEntry, readyHairOptions } from "./hair-options";
 import { outfitManifestEntry, readyOutfitOptions } from "./outfit-options";
 
 export type Bond = "love" | "friendship" | "family";
 export type HairStyle = string;
 export type EyeShape = "amande" | "ronds" | "percants" | "doux" | "rieurs";
-export type Brows = "fins" | "epais" | "arques" | "fronces";
+export type Brows = string;
 export type Glasses = "none" | "rondes" | "carrees" | "fines";
 export type FacialHair = "none" | "barbe" | "courte" | "moustache" | "bouc";
 export type Outfit = string;
@@ -85,6 +86,21 @@ export const OUTFIT_COLORS = [
   "#A0522D",
 ];
 
+export const HAIR_STYLES: { id: HairStyle; label: string }[] = [
+  { id: "court", label: "Court" },
+  { id: "degrade", label: "Dégradé" },
+  { id: "meche", label: "Mèche" },
+  { id: "boucles", label: "Bouclé" },
+  { id: "afro", label: "Afro" },
+  { id: "frange", label: "Carré frange" },
+  { id: "milong", label: "Mi-long" },
+  { id: "longs", label: "Longs lisses" },
+  { id: "queue", label: "Queue-de-cheval" },
+  { id: "chignon", label: "Chignon" },
+  { id: "tresses", label: "Tresses" },
+  { id: "rase", label: "Rasé" },
+  { id: "chauve", label: "Chauve" },
+];
 export const READY_HAIR_STYLES = readyHairOptions();
 const FIRST_READY_HAIR_STYLE: HairStyle = READY_HAIR_STYLES[0]?.id ?? "";
 
@@ -101,6 +117,8 @@ export const BROWS: { id: Brows; label: string }[] = [
   { id: "arques", label: "Arqués" },
   { id: "fronces", label: "Froncés" },
 ];
+export const READY_BROWS = readyEyebrowOptions();
+const FIRST_READY_BROW: Brows = READY_BROWS[0]?.id ?? "";
 export const GLASSES: { id: Glasses; label: string }[] = [
   { id: "none", label: "Aucune" },
   { id: "rondes", label: "Rondes" },
@@ -115,6 +133,16 @@ export const FACIAL: { id: FacialHair; label: string }[] = [
   { id: "bouc", label: "Bouc" },
 ];
 
+export const OUTFITS: { id: Outfit; label: string }[] = [
+  { id: "cuir", label: "Veste en cuir" },
+  { id: "explorateur", label: "Manteau d'explorateur" },
+  { id: "pull", label: "Pull cosy" },
+  { id: "cape", label: "Cape légère" },
+  { id: "urbain", label: "Tenue urbaine" },
+  { id: "armure", label: "Armure légère" },
+  { id: "mage", label: "Tunique runique" },
+  { id: "voyageur", label: "Gilet de voyageur" },
+];
 export const READY_OUTFITS = readyOutfitOptions();
 const FIRST_READY_OUTFIT: Outfit = READY_OUTFITS[0]?.id ?? "";
 
@@ -520,7 +548,7 @@ export const DEFAULT_CONFIG: Chronicle = {
     skin: "#E0AC84",
     eyes: "amande",
     eyeColor: "#4B3222",
-    brows: "epais",
+    brows: FIRST_READY_BROW || "epais",
     glasses: "none",
     facial: "courte",
     freckles: false,
@@ -535,7 +563,7 @@ export const DEFAULT_CONFIG: Chronicle = {
     skin: "#F6D9C2",
     eyes: "doux",
     eyeColor: "#4F6B3A",
-    brows: "arques",
+    brows: FIRST_READY_BROW || "arques",
     glasses: "rondes",
     facial: "none",
     freckles: true,
@@ -641,8 +669,10 @@ function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
   const swatch = getHairSwatchById(
     typeof r["hairSwatchId"] === "string" ? r["hairSwatchId"] : undefined,
   );
+  const rawBrows = typeof r["brows"] === "string" ? r["brows"] : undefined;
   const rawHair = typeof r["hairStyle"] === "string" ? r["hairStyle"] : undefined;
   const rawOutfit = typeof r["outfit"] === "string" ? r["outfit"] : undefined;
+  const browEntry = rawBrows ? eyebrowManifestEntry(rawBrows) : undefined;
   const hairEntry = rawHair ? hairManifestEntry(rawHair) : undefined;
   const outfitEntry = rawOutfit ? outfitManifestEntry(rawOutfit) : undefined;
 
@@ -651,7 +681,9 @@ function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
     skin: color(r["skin"], fb.skin),
     eyes: pick(r["eyes"], EYES, fb.eyes),
     eyeColor: color(r["eyeColor"], fb.eyeColor),
-    brows: pick(r["brows"], BROWS, fb.brows),
+    brows: READY_BROWS.length
+      ? pick(browEntry?.id, READY_BROWS, FIRST_READY_BROW)
+      : pick(r["brows"], BROWS, fb.brows),
     glasses: pick(r["glasses"], GLASSES, fb.glasses),
     facial: pick(r["facial"], FACIAL, fb.facial),
     freckles: typeof r["freckles"] === "boolean" ? r["freckles"] : fb.freckles,
