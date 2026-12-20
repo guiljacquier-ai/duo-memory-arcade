@@ -484,6 +484,7 @@
 }
 .hero-layer {
   position: absolute;
+  isolation: isolate;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -504,6 +505,7 @@
 .hero-layer-tint {
   mix-blend-mode: color;
   mask-mode: alpha;
+  mask-type: alpha;
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: bottom;
