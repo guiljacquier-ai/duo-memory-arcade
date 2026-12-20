@@ -29,13 +29,13 @@ export function LayeredHero({
             alt=""
             draggable={false}
             style={
-              layer.part !== "hair" && layer.tint && layer.tint.brightness !== 1
+              layer.tint && layer.tint.brightness !== 1
                 ? { filter: `brightness(${layer.tint.brightness})` }
                 : undefined
             }
             onError={() => setFailed((list) => [...list, layer.src])}
           />
-          {layer.part !== "hair" && layer.tint && (
+          {layer.tint && (
             <span
               className="hero-layer-tint"
               data-tint={layer.tint.color}

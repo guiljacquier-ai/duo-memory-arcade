@@ -1,3 +1,5 @@
+import { HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
+
 export type Bond = "love" | "friendship" | "family";
 export type HairStyle =
   | "rase"
@@ -34,6 +36,7 @@ export type Hero = {
   facial: FacialHair;
   freckles: boolean;
   hairStyle: HairStyle;
+  hairSwatchId?: string;
   hairColor: string;
   outfit: Outfit;
   outfitColor: string;
@@ -82,18 +85,7 @@ export const SKINS = [
   "#4A2C1C",
 ];
 export const EYE_COLORS = ["#4B3222", "#2E5B7A", "#4F6B3A", "#6B7A86", "#7A5A2E"];
-export const HAIR_COLORS = [
-  "#1E1611",
-  "#3B2618",
-  "#6A4128",
-  "#9A6A3A",
-  "#D6B26A",
-  "#B5522E",
-  "#8A8A8E",
-  "#E9E4DA",
-  "#3E2A52",
-  "#2F4A5E",
-];
+export const HAIR_COLORS = HAIR_SWATCHES.map((swatch) => swatch.hex);
 export const OUTFIT_COLORS = [
   "#6E3B2A",
   "#3F5A3C",
@@ -563,7 +555,8 @@ export const DEFAULT_CONFIG: Chronicle = {
     facial: "courte",
     freckles: false,
     hairStyle: "degrade",
-    hairColor: "#3B2618",
+    hairSwatchId: "espresso",
+    hairColor: getHairSwatchById("espresso").hex,
     outfit: "cuir",
     outfitColor: "#6E3B2A",
     accessory: "lanterne",
@@ -577,7 +570,8 @@ export const DEFAULT_CONFIG: Chronicle = {
     facial: "none",
     freckles: true,
     hairStyle: "longs",
-    hairColor: "#B5522E",
+    hairSwatchId: "auburn",
+    hairColor: getHairSwatchById("auburn").hex,
     outfit: "cape",
     outfitColor: "#3F5A3C",
     accessory: "echarpe",
@@ -674,6 +668,9 @@ function color(v: unknown, fallback: string) {
 
 function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
   const r = isRecord(v) ? v : {};
+  const swatch = getHairSwatchById(
+    typeof r["hairSwatchId"] === "string" ? r["hairSwatchId"] : undefined,
+  );
   return {
     name: str(r["name"] ?? legacyName, fb.name, 16),
     skin: color(r["skin"], fb.skin),
@@ -684,7 +681,8 @@ function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
     facial: pick(r["facial"], FACIAL, fb.facial),
     freckles: typeof r["freckles"] === "boolean" ? r["freckles"] : fb.freckles,
     hairStyle: pick(r["hairStyle"], HAIR_STYLES, fb.hairStyle),
-    hairColor: color(r["hairColor"], fb.hairColor),
+    hairSwatchId: swatch.id,
+    hairColor: swatch.hex,
     outfit: pick(r["outfit"], OUTFITS, fb.outfit),
     outfitColor: color(r["outfitColor"], fb.outfitColor),
     accessory: pick(r["accessory"], ACCESSORIES, fb.accessory),

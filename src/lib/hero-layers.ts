@@ -1,4 +1,5 @@
 import characterManifest from "../assets/characters/manifest.json";
+import { getHairSwatchById } from "@/config/hairPalette";
 import {
   HAIR_STYLES,
   type Brows,
@@ -219,8 +220,7 @@ function hairColoured(
   }
   const src = folder[stem];
   if (!src) return undefined;
-  const picked = pickVariant(color, [SINGLE_HAIR]);
-  return picked?.tint ? { part, src, tint: picked.tint } : { part, src };
+  return { part, src, tint: tintFrom(SINGLE_HAIR.base, color, 1) };
 }
 
 /**
@@ -230,6 +230,7 @@ function hairColoured(
  */
 export function resolveHeroLayers(hero: Hero, catalog: LayerCatalog = LAYER_CATALOG): HeroLayer[] {
   const layers: HeroLayer[] = [];
+  const hairColor = getHairSwatchById(hero.hairSwatchId).hex;
   const shadow = Object.values(catalog["shadow"] ?? {})[0];
   if (shadow) layers.push({ part: "shadow", src: shadow });
 
@@ -259,7 +260,7 @@ export function resolveHeroLayers(hero: Hero, catalog: LayerCatalog = LAYER_CATA
   }
   if (eyeSrc) layers.push({ part: "eyes", src: eyeSrc });
 
-  const brows = hairColoured("eyebrow", catalog["eyebrow"], BROW_FILES[hero.brows], hero.hairColor);
+  const brows = hairColoured("eyebrow", catalog["eyebrow"], BROW_FILES[hero.brows], hairColor);
   if (brows) layers.push(brows);
 
   const clothes = catalog["clothes"] ?? {};
@@ -273,10 +274,10 @@ export function resolveHeroLayers(hero: Hero, catalog: LayerCatalog = LAYER_CATA
       tint: { color: hero.outfitColor, strength: OUTFIT_TINT, brightness: 1 },
     });
 
-  const beard = hairColoured("beard", catalog["beard"], BEARD_FILES[hero.facial], hero.hairColor);
+  const beard = hairColoured("beard", catalog["beard"], BEARD_FILES[hero.facial], hairColor);
   if (beard) layers.push(beard);
 
-  const hair = hairColoured("hair", catalog["hair"], hairStem(hero.hairStyle), hero.hairColor);
+  const hair = hairColoured("hair", catalog["hair"], hairStem(hero.hairStyle), hairColor);
   if (hair) layers.push(hair);
   return layers;
 }

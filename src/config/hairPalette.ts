@@ -19,7 +19,7 @@ export const HAIR_SWATCHES: HairSwatch[] = [
   { id: "steel-blue", label: "Bleu ardoise", hex: "#43586E", status: "ready" },
 ];
 
-export const DEFAULT_HAIR_SWATCH = HAIR_SWATCHES[1]; // Brun foncé (2e pastille)
+export const DEFAULT_HAIR_SWATCH = HAIR_SWATCHES[1]!; // Brun foncé (2e pastille)
 
 export function getHairSwatchById(id?: string): HairSwatch {
   const found = HAIR_SWATCHES.find((s) => s.id === id && s.status === "ready");
