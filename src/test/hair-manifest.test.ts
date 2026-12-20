@@ -9,6 +9,10 @@ vi.mock("../assets/characters/manifest.json", () => ({
       { id: "fade", label: "Croisé", file: "croisé.png", status: "ready" },
       { id: "draft-cut", label: "En préparation", file: "draft.png", status: "wip" },
     ],
+    clothes: [
+      { id: "explorateur", label: "Manteau d'explorateur", file: "explorateur_base.png", tintable: false, status: "ready" },
+      { id: "cuir", label: "Veste en cuir", file: "cuir_base.png", tintable: true, status: "wip" },
+    ],
   },
 }));
 

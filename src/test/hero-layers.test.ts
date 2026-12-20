@@ -13,6 +13,7 @@ import {
 import { DEFAULT_HAIR_SWATCH, HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
 import {
   ATELIER_HAIR_OPTIONS,
+  ATELIER_OUTFIT_OPTIONS,
   LAYER_CATALOG,
   LAYER_ORDER,
   resolveHeroLayers,
@@ -28,7 +29,7 @@ const FULL_CATALOG: LayerCatalog = {
   skin: { calque_2_clair_beige: "skin.png" },
   eyes: { "01_forme1_marron": "eyes.png" },
   eyebrow: { "04_fin_droit_brun": "eyebrow.png" },
-  clothes: { "05_manteau_hiver": "clothes.png" },
+  clothes: { explorateur_base: "clothes.png" },
   beard: { "01_barbe_courte_brun": "beard.png" },
   hair: { chignon_base: "hair.png" },
 };
@@ -58,8 +59,21 @@ describe("calques des héros", () => {
             accessory: "lanterne",
           });
           for (const l of layers) expect(urls.has(l.src)).toBe(true);
-          expect(layers.some((l) => l.part === "clothes")).toBe(true);
         }
+  });
+
+  it("n'affiche que la tenue ready du manifeste et replie les anciennes tenues wip", () => {
+    expect(ATELIER_OUTFIT_OPTIONS).toEqual([
+      { id: "explorateur", label: "Manteau d'explorateur" },
+    ]);
+    expect(OUTFITS).toHaveLength(8);
+    const config = normalizeConfig({
+      ...DEFAULT_CONFIG,
+      h1: { ...DEFAULT_CONFIG.h1, name: "Thomas", outfit: "cuir" },
+      h2: { ...DEFAULT_CONFIG.h2, name: "Léa", outfit: "cape" },
+    });
+    expect([config.h1.outfit, config.h2.outfit]).toEqual(["explorateur", "explorateur"]);
+    expect([config.h1.name, config.h2.name]).toEqual(["Thomas", "Léa"]);
   });
 
   it("accorde les cheveux du manifeste aux variantes dédiées de barbe et sourcils", () => {
