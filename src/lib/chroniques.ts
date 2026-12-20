@@ -1,4 +1,5 @@
 import { HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
+import { readyHairOptions } from "./hair-options";
 
 export type Bond = "love" | "friendship" | "family";
 export type HairStyle =
@@ -112,6 +113,8 @@ export const HAIR_STYLES: { id: HairStyle; label: string }[] = [
   { id: "rase", label: "Rasé" },
   { id: "chauve", label: "Chauve" },
 ];
+export const READY_HAIR_STYLES = readyHairOptions(HAIR_STYLES);
+const FIRST_READY_HAIR_STYLE: HairStyle = READY_HAIR_STYLES[0]?.id ?? "chignon";
 export const EYES: { id: EyeShape; label: string }[] = [
   { id: "amande", label: "Amande" },
   { id: "ronds", label: "Ronds" },
@@ -554,7 +557,7 @@ export const DEFAULT_CONFIG: Chronicle = {
     glasses: "none",
     facial: "courte",
     freckles: false,
-    hairStyle: "degrade",
+    hairStyle: FIRST_READY_HAIR_STYLE,
     hairSwatchId: "espresso",
     hairColor: getHairSwatchById("espresso").hex,
     outfit: "cuir",
@@ -569,7 +572,7 @@ export const DEFAULT_CONFIG: Chronicle = {
     glasses: "rondes",
     facial: "none",
     freckles: true,
-    hairStyle: "longs",
+    hairStyle: FIRST_READY_HAIR_STYLE,
     hairSwatchId: "auburn",
     hairColor: getHairSwatchById("auburn").hex,
     outfit: "cape",
@@ -680,7 +683,7 @@ function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
     glasses: pick(r["glasses"], GLASSES, fb.glasses),
     facial: pick(r["facial"], FACIAL, fb.facial),
     freckles: typeof r["freckles"] === "boolean" ? r["freckles"] : fb.freckles,
-    hairStyle: pick(r["hairStyle"], HAIR_STYLES, fb.hairStyle),
+    hairStyle: pick(r["hairStyle"], READY_HAIR_STYLES, FIRST_READY_HAIR_STYLE),
     hairSwatchId: swatch.id,
     hairColor: swatch.hex,
     outfit: pick(r["outfit"], OUTFITS, fb.outfit),
