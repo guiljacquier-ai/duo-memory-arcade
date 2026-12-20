@@ -210,7 +210,7 @@ export function Atelier({
                 />
               </label>
               <div className="mobile-hero-preview" data-testid="mobile-hero-preview">
-                <HeroArt hero={hero} size={54} cozy />
+                <HeroArt hero={hero} size={70} cozy />
                 <div className="mobile-hero-preview-copy">
                   <span>Aperçu en direct</span>
                   <strong>{hero.name || `Héros ${heroIndex + 1}`}</strong>
@@ -727,8 +727,8 @@ export function Atelier({
               </div>
               <section className="seal-keepsake" aria-labelledby="seal-summary-title">
                 <div className="seal-duo" aria-hidden="true">
-                  <HeroArt hero={config.h1} size={54} cozy />
-                  <HeroArt hero={config.h2} size={54} cozy />
+                  <HeroArt hero={config.h1} size={70} cozy />
+                  <HeroArt hero={config.h2} size={70} cozy />
                 </div>
                 <span className="overline" id="seal-summary-title">
                   Votre chronique, prête à offrir
@@ -863,8 +863,8 @@ export function Atelier({
           <div className="preview-scene atelier-cozy-scene">
             <WorldArt compact cozy />
             <div className="preview-heroes">
-              <HeroArt hero={config.h1} size={chapter === 0 && heroIndex === 0 ? 105 : 85} cozy />
-              <HeroArt hero={config.h2} size={chapter === 0 && heroIndex === 1 ? 105 : 85} cozy />
+              <HeroArt hero={config.h1} size={chapter === 0 && heroIndex === 0 ? 137 : 111} cozy />
+              <HeroArt hero={config.h2} size={chapter === 0 && heroIndex === 1 ? 137 : 111} cozy />
             </div>
           </div>
           <h3>
