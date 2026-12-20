@@ -19,4 +19,11 @@
     { "id": "epais", "label": "Épais", "file": "04_fin_droit.png", "status": "wip" },
     { "id": "fronces", "label": "Froncés", "file": "05_fin_élégant.png", "status": "wip" }
   ]
+"beard": [
+    { "id": "none", "label": "Aucune", "file": null, "status": "ready" },
+    { "id": "courte", "label": "Barbe courte", "file": "barbe_courte.png", "status": "ready" },
+    { "id": "barbe", "label": "Barbe", "file": "05_barbe_longue.png", "status": "wip" },
+    { "id": "moustache", "label": "Moustache", "file": "02_moustache.png", "status": "wip" },
+    { "id": "bouc", "label": "Bouc", "file": "03_bouc.png", "status": "wip" }
+  ]
 }
