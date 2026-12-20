@@ -507,6 +507,9 @@
   mask-repeat: no-repeat;
   mask-position: bottom;
 }
+.hero-layer-tint-multiply {
+  mix-blend-mode: multiply;
+}
 .chapter-summary {
   padding: 25px;
   display: flex;

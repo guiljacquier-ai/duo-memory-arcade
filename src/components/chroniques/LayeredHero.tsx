@@ -37,7 +37,7 @@ export function LayeredHero({
           />
           {layer.tint && (
             <span
-              className="hero-layer-tint"
+              className={`hero-layer-tint${["hair", "eyebrow", "beard"].includes(layer.part) ? " hero-layer-tint-multiply" : ""}`}
               data-tint={layer.tint.color}
               style={{
                 backgroundColor: layer.tint.color,
