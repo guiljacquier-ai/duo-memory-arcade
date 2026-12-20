@@ -85,23 +85,9 @@ export const OUTFIT_COLORS = [
   "#A0522D",
 ];
 
-export const HAIR_STYLES: { id: HairStyle; label: string }[] = [
-  { id: "court", label: "Court" },
-  { id: "degrade", label: "Dégradé" },
-  { id: "meche", label: "Mèche" },
-  { id: "boucles", label: "Bouclé" },
-  { id: "afro", label: "Afro" },
-  { id: "frange", label: "Carré frange" },
-  { id: "milong", label: "Mi-long" },
-  { id: "longs", label: "Longs lisses" },
-  { id: "queue", label: "Queue-de-cheval" },
-  { id: "chignon", label: "Chignon" },
-  { id: "tresses", label: "Tresses" },
-  { id: "rase", label: "Rasé" },
-  { id: "chauve", label: "Chauve" },
-];
 export const READY_HAIR_STYLES = readyHairOptions();
 const FIRST_READY_HAIR_STYLE: HairStyle = READY_HAIR_STYLES[0]?.id ?? "";
+
 export const EYES: { id: EyeShape; label: string }[] = [
   { id: "amande", label: "Amande" },
   { id: "ronds", label: "Ronds" },
@@ -128,18 +114,10 @@ export const FACIAL: { id: FacialHair; label: string }[] = [
   { id: "moustache", label: "Moustache" },
   { id: "bouc", label: "Bouc" },
 ];
-export const OUTFITS: { id: Outfit; label: string }[] = [
-  { id: "cuir", label: "Veste en cuir" },
-  { id: "explorateur", label: "Manteau d'explorateur" },
-  { id: "pull", label: "Pull cosy" },
-  { id: "cape", label: "Cape légère" },
-  { id: "urbain", label: "Tenue urbaine" },
-  { id: "armure", label: "Armure légère" },
-  { id: "mage", label: "Tunique runique" },
-  { id: "voyageur", label: "Gilet de voyageur" },
-];
+
 export const READY_OUTFITS = readyOutfitOptions();
 const FIRST_READY_OUTFIT: Outfit = READY_OUTFITS[0]?.id ?? "";
+
 export const ACCESSORIES: { id: Accessory; label: string }[] = [
   { id: "none", label: "Aucun" },
   { id: "echarpe", label: "Écharpe" },
@@ -663,6 +641,11 @@ function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
   const swatch = getHairSwatchById(
     typeof r["hairSwatchId"] === "string" ? r["hairSwatchId"] : undefined,
   );
+  const rawHair = typeof r["hairStyle"] === "string" ? r["hairStyle"] : undefined;
+  const rawOutfit = typeof r["outfit"] === "string" ? r["outfit"] : undefined;
+  const hairEntry = rawHair ? hairManifestEntry(rawHair) : undefined;
+  const outfitEntry = rawOutfit ? outfitManifestEntry(rawOutfit) : undefined;
+
   return {
     name: str(r["name"] ?? legacyName, fb.name, 16),
     skin: color(r["skin"], fb.skin),
@@ -672,10 +655,10 @@ function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
     glasses: pick(r["glasses"], GLASSES, fb.glasses),
     facial: pick(r["facial"], FACIAL, fb.facial),
     freckles: typeof r["freckles"] === "boolean" ? r["freckles"] : fb.freckles,
-    hairStyle: pick(hairManifestEntry(r["hairStyle"])?.id, READY_HAIR_STYLES, FIRST_READY_HAIR_STYLE),
+    hairStyle: pick(hairEntry?.id, READY_HAIR_STYLES, FIRST_READY_HAIR_STYLE),
     hairSwatchId: swatch.id,
     hairColor: swatch.hex,
-    outfit: pick(outfitManifestEntry(r["outfit"])?.id, READY_OUTFITS, FIRST_READY_OUTFIT),
+    outfit: pick(outfitEntry?.id, READY_OUTFITS, FIRST_READY_OUTFIT),
     outfitColor: color(r["outfitColor"], fb.outfitColor),
     accessory: pick(r["accessory"], ACCESSORIES, fb.accessory),
   };
