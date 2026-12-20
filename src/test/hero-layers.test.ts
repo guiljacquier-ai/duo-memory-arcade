@@ -94,6 +94,24 @@ describe("calques des héros", () => {
     }
   });
 
+  it.each([
+    { id: "ivory", brightness: 1 },
+    { id: "obsidian", brightness: 0.75 },
+  ])("borne la luminosité de hair, eyebrow et beard pour $id", ({ id, brightness }) => {
+    const hero: Hero = { ...base, hairSwatchId: id, hairStyle: "afro", facial: "bouc" };
+    const catalog: LayerCatalog = {
+      hair: { cheveux_afro: "hair.png" },
+      beard: { "03_bouc": "beard.png" },
+      eyebrow: { "04_fin_droit": "eyebrow.png" },
+    };
+    for (const part of ["hair", "eyebrow", "beard"])
+      expect(layer(hero, part, catalog)?.tint).toMatchObject({
+        color: getHairSwatchById(id).hex,
+        strength: 1,
+        brightness,
+      });
+  });
+
   it.each([undefined, "", "unknown", "#B55632"])(
     "utilise la pastille par défaut pour un identifiant absent ou inconnu (%s)", (id) => {
       const { hairSwatchId: _, ...legacy } = base;

@@ -171,7 +171,7 @@ function tintFrom(base: string, color: string, strength: number): LayerTint {
     color,
     strength,
     brightness: Number(
-      clamp(luminance(color) / Math.max(1, luminance(base)), 0.55, 1.5).toFixed(2),
+      clamp(luminance(color) / Math.max(1, luminance(base)), 0.75, 1).toFixed(2),
     ),
   };
 }
