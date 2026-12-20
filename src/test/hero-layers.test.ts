@@ -16,6 +16,13 @@ vi.mock("../assets/characters/manifest.json", () => ({
       { id: "arques", label: "Arqués", file: "02_fin_arque.png", status: "ready" },
       { id: "fronces", label: "Froncés", file: "05_fin_élégant.png", status: "ready" },
     ],
+    beard: [
+      { id: "none", label: "Aucune", file: null, status: "ready" },
+      { id: "courte", label: "Barbe courte", file: "01_barbe_courte.png", status: "ready" },
+      { id: "barbe", label: "Barbe", file: "05_barbe_longue.png", status: "ready" },
+      { id: "moustache", label: "Moustache", file: "02_moustache.png", status: "ready" },
+      { id: "bouc", label: "Bouc", file: "03_bouc.png", status: "ready" },
+    ],
   },
 }));
 

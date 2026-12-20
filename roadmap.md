@@ -25,3 +25,8 @@
 
 - [x] Lire les sourcils prêts et leurs fichiers depuis le manifeste, avec repli historique.
 - [x] Valider les nouvelles entrées, la couleur partagée et le rendu dans l’Atelier.
+
+# Manifeste autonome de la barbe
+
+- [x] Lire les barbes prêtes et leurs fichiers depuis le manifeste, avec repli sur « Aucune ».
+- [x] Valider les nouvelles entrées, les fichiers nuls, la couleur partagée et le rendu dans l’Atelier.

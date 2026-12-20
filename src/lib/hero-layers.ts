@@ -1,4 +1,5 @@
 import { getHairSwatchById } from "@/config/hairPalette";
+import { beardManifestEntry } from "./beard-options";
 import { eyebrowManifestEntry } from "./eyebrow-options";
 import { hairManifestEntry } from "./hair-options";
 import { outfitManifestEntry } from "./outfit-options";
@@ -6,7 +7,6 @@ import {
   READY_HAIR_STYLES,
   READY_OUTFITS,
   type EyeShape,
-  type FacialHair,
   type Hero,
 } from "./chroniques";
 
@@ -56,13 +56,6 @@ export const LAYER_CATALOG: LayerCatalog = buildCatalog(
 export const ATELIER_HAIR_OPTIONS = READY_HAIR_STYLES;
 export const ATELIER_OUTFIT_OPTIONS = READY_OUTFITS;
 
-const BEARD_FILES: Record<FacialHair, string | null> = {
-  none: null,
-  courte: "01_barbe_courte",
-  barbe: "05_barbe_longue",
-  moustache: "02_moustache",
-  bouc: "03_bouc",
-};
 const EYE_FILES: Record<EyeShape, string> = {
   amande: "01_forme1",
   ronds: "02_forme2",
@@ -224,7 +217,9 @@ export function resolveHeroLayers(hero: Hero, catalog: LayerCatalog = LAYER_CATA
         : { part: "clothes", src: clothesSrc },
     );
 
-  const beard = hairColoured("beard", catalog["beard"], BEARD_FILES[hero.facial], hairColor);
+  const beardFile = beardManifestEntry(hero.facial)?.file?.normalize("NFC") ?? null;
+  const beardStem = beardFile?.toLowerCase().endsWith(".png") ? beardFile.slice(0, -4) : null;
+  const beard = hairColoured("beard", catalog["beard"], beardStem, hairColor);
   if (beard) layers.push(beard);
 
   const entry = hairManifestEntry(hero.hairStyle);

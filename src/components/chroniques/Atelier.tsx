@@ -23,6 +23,7 @@ import {
   FACIAL,
   OUTFIT_COLORS,
   READY_BROWS,
+  READY_FACIAL,
   REWARDS,
   SKINS,
   TRIALS,
@@ -241,7 +242,7 @@ export function Atelier({
                 <Choice
                   label="Barbe / moustache"
                   value={hero.facial}
-                  options={FACIAL}
+                  options={READY_FACIAL.length > 0 ? READY_FACIAL : FACIAL.filter(({ id }) => id === "none")}
                   onChange={(facial) => updateHero({ facial })}
                 />
               </div>

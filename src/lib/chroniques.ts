@@ -1,4 +1,5 @@
 import { HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
+import { beardManifestEntry, readyBeardOptions } from "./beard-options";
 import { eyebrowManifestEntry, readyEyebrowOptions } from "./eyebrow-options";
 import { hairManifestEntry, readyHairOptions } from "./hair-options";
 import { outfitManifestEntry, readyOutfitOptions } from "./outfit-options";
@@ -8,7 +9,7 @@ export type HairStyle = string;
 export type EyeShape = "amande" | "ronds" | "percants" | "doux" | "rieurs";
 export type Brows = string;
 export type Glasses = "none" | "rondes" | "carrees" | "fines";
-export type FacialHair = "none" | "barbe" | "courte" | "moustache" | "bouc";
+export type FacialHair = string;
 export type Outfit = string;
 export type Accessory = "none" | "echarpe" | "casque" | "livre" | "lanterne" | "sac" | "appareil";
 export type TrialId = "veille" | "runes" | "harmonie" | "sanctuaire" | "arcanes" | "labyrinthe";
@@ -132,6 +133,7 @@ export const FACIAL: { id: FacialHair; label: string }[] = [
   { id: "moustache", label: "Moustache" },
   { id: "bouc", label: "Bouc" },
 ];
+export const READY_FACIAL = readyBeardOptions();
 
 export const OUTFITS: { id: Outfit; label: string }[] = [
   { id: "cuir", label: "Veste en cuir" },
@@ -550,7 +552,7 @@ export const DEFAULT_CONFIG: Chronicle = {
     eyeColor: "#4B3222",
     brows: FIRST_READY_BROW || "epais",
     glasses: "none",
-    facial: "courte",
+    facial: READY_FACIAL.some(({ id }) => id === "courte") ? "courte" : "none",
     freckles: false,
     hairStyle: FIRST_READY_HAIR_STYLE,
     hairSwatchId: "espresso",
@@ -672,9 +674,11 @@ function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
   const rawBrows = typeof r["brows"] === "string" ? r["brows"] : undefined;
   const rawHair = typeof r["hairStyle"] === "string" ? r["hairStyle"] : undefined;
   const rawOutfit = typeof r["outfit"] === "string" ? r["outfit"] : undefined;
+  const rawFacial = typeof r["facial"] === "string" ? r["facial"] : undefined;
   const browEntry = rawBrows ? eyebrowManifestEntry(rawBrows) : undefined;
   const hairEntry = rawHair ? hairManifestEntry(rawHair) : undefined;
   const outfitEntry = rawOutfit ? outfitManifestEntry(rawOutfit) : undefined;
+  const facialEntry = rawFacial ? beardManifestEntry(rawFacial) : undefined;
 
   return {
     name: str(r["name"] ?? legacyName, fb.name, 16),
@@ -685,7 +689,7 @@ function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
       ? pick(browEntry?.id, READY_BROWS, FIRST_READY_BROW)
       : pick(r["brows"], BROWS, fb.brows),
     glasses: pick(r["glasses"], GLASSES, fb.glasses),
-    facial: pick(r["facial"], FACIAL, fb.facial),
+    facial: pick(facialEntry?.id, READY_FACIAL, "none"),
     freckles: typeof r["freckles"] === "boolean" ? r["freckles"] : fb.freckles,
     hairStyle: pick(hairEntry?.id, READY_HAIR_STYLES, FIRST_READY_HAIR_STYLE),
     hairSwatchId: swatch.id,
