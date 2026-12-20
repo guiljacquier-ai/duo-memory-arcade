@@ -11,7 +11,7 @@ export const HAIR_SWATCHES: HairSwatch[] = [
   { id: "espresso", label: "Brun foncé", hex: "#3A2416", status: "ready" },
   { id: "chestnut", label: "Châtain", hex: "#6B3F24", status: "ready" },
   { id: "caramel", label: "Noisette", hex: "#9E6B3B", status: "ready" },
-  { id: "blonde", label: "Blond doré", hex: "#D6B26E", status: "ready" },
+  { id: "blonde", label: "Blond doré", hex: "#C89246", status: "ready" },
   { id: "auburn", label: "Roux", hex: "#B55632", status: "ready" },
   { id: "slate-gray", label: "Gris", hex: "#7E8085", status: "ready" },
   { id: "ivory", label: "Blanc cassé", hex: "#E6E2D8", status: "ready" },
