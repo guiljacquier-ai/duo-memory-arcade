@@ -5,7 +5,6 @@
     { "id": "fade", "label": "Croisé", "file": "croisé.png", "status": "wip" }
   ],
   "clothes": [
-    { "id": "cuir", "label": "Veste en cuir", "file": "cuir_base.png", "tintable": true, "status": "wip" },
     { "id": "explorateur", "label": "Manteau d'explorateur", "file": "cuir_base.png", "tintable": false, "status": "ready" },
     { "id": "pull", "label": "Pull cosy", "file": "pull_base.png", "tintable": true, "status": "wip" },
     { "id": "cape", "label": "Cape légère", "file": "cape_base.png", "tintable": true, "status": "wip" },
