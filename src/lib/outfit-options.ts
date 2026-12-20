@@ -1,15 +1,28 @@
 import characterManifest from "../assets/characters/manifest.json";
 import type { Outfit } from "./chroniques";
 
-/** Legacy outfit ids already match the manifest ids, so no alias table is needed. */
-export function outfitManifestEntry(outfit: unknown) {
+const LEGACY_OUTFIT_ALIASES: Record<string, string> = {
+  cuir: "explorateur",
+};
+
+export type OutfitManifestEntry = (typeof characterManifest.clothes)[number];
+
+/** Resolves a manifest entry for `clothes`, including legacy outfit ids. */
+export function outfitManifestEntry(outfit: unknown): OutfitManifestEntry | undefined {
   if (typeof outfit !== "string") return undefined;
-  return characterManifest.clothes.find((entry) => entry.id === outfit);
+  const resolvedId = LEGACY_OUTFIT_ALIASES[outfit] ?? outfit;
+  return characterManifest.clothes.find((entry) => entry.id === resolvedId);
 }
 
-/** The manifest alone supplies selectable outfit ids, labels and ordering. */
+/** Returns only ready manifest entries for the Atelier selector. */
 export function readyOutfitOptions(): { id: Outfit; label: string }[] {
   return characterManifest.clothes
     .filter((entry) => entry.status === "ready")
     .map(({ id, label }) => ({ id, label }));
+}
+
+/** Returns whether a given outfit should receive `outfitColor` tinting. */
+export function isOutfitTintable(outfit: unknown): boolean {
+  const entry = outfitManifestEntry(outfit);
+  return Boolean(entry && "tintable" in entry && entry.tintable === true);
 }
