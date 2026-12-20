@@ -15,3 +15,8 @@
 
 - [x] Lire toutes les coiffures prêtes et leurs fichiers directement depuis le manifeste.
 - [x] Valider les anciens identifiants, les nouvelles entrées et le rendu dans l’Atelier.
+
+# Manifeste autonome des tenues
+
+- [x] Lire les tenues prêtes, leurs fichiers et leur capacité de teinte depuis le manifeste.
+- [x] Valider les anciens identifiants, le repli et le rendu dans l’Atelier.

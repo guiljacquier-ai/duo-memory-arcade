@@ -21,7 +21,6 @@ import {
   EYES,
   EYE_COLORS,
   FACIAL,
-  OUTFITS,
   OUTFIT_COLORS,
   REWARDS,
   SKINS,
@@ -36,7 +35,7 @@ import {
   type Hero,
   type Memory,
 } from "@/lib/chroniques";
-import { ATELIER_HAIR_OPTIONS } from "@/lib/hero-layers";
+import { ATELIER_HAIR_OPTIONS, ATELIER_OUTFIT_OPTIONS } from "@/lib/hero-layers";
 import { HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
 import { sealChronicle, copyText } from "@/lib/share";
 import { compressPhoto } from "@/lib/photo";
@@ -291,7 +290,7 @@ export function Atelier({
                 <Choice
                   label="Tenue"
                   value={hero.outfit}
-                  options={OUTFITS}
+                  options={ATELIER_OUTFIT_OPTIONS}
                   onChange={(outfit) => updateHero({ outfit })}
                 />
               </div>

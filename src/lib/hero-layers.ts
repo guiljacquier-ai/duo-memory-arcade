@@ -1,12 +1,13 @@
 import { getHairSwatchById } from "@/config/hairPalette";
 import { hairManifestEntry } from "./hair-options";
+import { outfitManifestEntry } from "./outfit-options";
 import {
   READY_HAIR_STYLES,
+  READY_OUTFITS,
   type Brows,
   type EyeShape,
   type FacialHair,
   type Hero,
-  type Outfit,
 } from "./chroniques";
 
 /** Bottom-to-top stacking order of the character layers. */
@@ -51,8 +52,9 @@ export const LAYER_CATALOG: LayerCatalog = buildCatalog(
   }),
 );
 
-/** The selector contains ready manifest entries only; wip and unlisted styles are hidden. */
+/** The selectors contain ready manifest entries only; wip and unlisted options are hidden. */
 export const ATELIER_HAIR_OPTIONS = READY_HAIR_STYLES;
+export const ATELIER_OUTFIT_OPTIONS = READY_OUTFITS;
 
 const BEARD_FILES: Record<FacialHair, string | null> = {
   none: null,
@@ -74,17 +76,6 @@ const EYE_FILES: Record<EyeShape, string> = {
   doux: "04_forme4",
   rieurs: "05_forme5",
 };
-const OUTFIT_FILES: Record<Outfit, string | null> = {
-  cuir: "05_manteau_hiver",
-  explorateur: "05_manteau_hiver",
-  pull: "01_tenue_cosy",
-  cape: "03_aventurier",
-  urbain: "02_chemise_pantalon",
-  armure: "04_chevalier",
-  mage: null,
-  voyageur: "03_aventurier",
-};
-
 type Variant = { key: string; anchors: string[]; base: string };
 /** `anchors` are the picker colours a dedicated PNG stands for; `base` is its measured mid-tone. */
 const HAIR_VARIANTS: Variant[] = [
@@ -184,8 +175,7 @@ function hairColoured(
 
 /**
  * Resolves the stack of PNG layers for a hero, bottom to top. An option whose PNG is not
- * imported yet is simply left out (clothes fall back to the first outfit, so nobody is bare).
- * Accessories and glasses are intentionally not composed for now.
+ * imported yet is simply left out. Accessories and glasses are intentionally not composed for now.
  */
 export function resolveHeroLayers(hero: Hero, catalog: LayerCatalog = LAYER_CATALOG): HeroLayer[] {
   const layers: HeroLayer[] = [];
@@ -222,16 +212,21 @@ export function resolveHeroLayers(hero: Hero, catalog: LayerCatalog = LAYER_CATA
   const brows = hairColoured("eyebrow", catalog["eyebrow"], BROW_FILES[hero.brows], hairColor);
   if (brows) layers.push(brows);
 
-  const clothes = catalog["clothes"] ?? {};
-  const outfit = OUTFIT_FILES[hero.outfit];
-  const clothesSrc = (outfit ? clothes[outfit] : undefined) ?? Object.values(clothes)[0];
+  const outfitEntry = outfitManifestEntry(hero.outfit);
+  const outfitFile = outfitEntry?.file.normalize("NFC");
+  const clothesSrc = outfitFile?.toLowerCase().endsWith(".png")
+    ? catalog["clothes"]?.[outfitFile.slice(0, -4)]
+    : undefined;
   if (clothesSrc)
-    layers.push({
-      part: "clothes",
-      src: clothesSrc,
-      // The outfits are painted once: the chosen colour only washes over them.
-      tint: { color: hero.outfitColor, strength: OUTFIT_TINT, brightness: 1 },
-    });
+    layers.push(
+      outfitEntry?.tintable
+        ? {
+            part: "clothes",
+            src: clothesSrc,
+            tint: { color: hero.outfitColor, strength: OUTFIT_TINT, brightness: 1 },
+          }
+        : { part: "clothes", src: clothesSrc },
+    );
 
   const beard = hairColoured("beard", catalog["beard"], BEARD_FILES[hero.facial], hairColor);
   if (beard) layers.push(beard);

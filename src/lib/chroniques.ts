@@ -1,5 +1,6 @@
 import { HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
 import { hairManifestEntry, readyHairOptions } from "./hair-options";
+import { outfitManifestEntry, readyOutfitOptions } from "./outfit-options";
 
 export type Bond = "love" | "friendship" | "family";
 export type HairStyle = string;
@@ -7,8 +8,7 @@ export type EyeShape = "amande" | "ronds" | "percants" | "doux" | "rieurs";
 export type Brows = "fins" | "epais" | "arques" | "fronces";
 export type Glasses = "none" | "rondes" | "carrees" | "fines";
 export type FacialHair = "none" | "barbe" | "courte" | "moustache" | "bouc";
-export type Outfit =
-  "cuir" | "explorateur" | "pull" | "cape" | "urbain" | "armure" | "mage" | "voyageur";
+export type Outfit = string;
 export type Accessory = "none" | "echarpe" | "casque" | "livre" | "lanterne" | "sac" | "appareil";
 export type TrialId = "veille" | "runes" | "harmonie" | "sanctuaire" | "arcanes" | "labyrinthe";
 export type BossId = "architecte" | "sablier";
@@ -138,6 +138,8 @@ export const OUTFITS: { id: Outfit; label: string }[] = [
   { id: "mage", label: "Tunique runique" },
   { id: "voyageur", label: "Gilet de voyageur" },
 ];
+export const READY_OUTFITS = readyOutfitOptions();
+const FIRST_READY_OUTFIT: Outfit = READY_OUTFITS[0]?.id ?? "";
 export const ACCESSORIES: { id: Accessory; label: string }[] = [
   { id: "none", label: "Aucun" },
   { id: "echarpe", label: "Écharpe" },
@@ -547,7 +549,7 @@ export const DEFAULT_CONFIG: Chronicle = {
     hairStyle: FIRST_READY_HAIR_STYLE,
     hairSwatchId: "espresso",
     hairColor: getHairSwatchById("espresso").hex,
-    outfit: "cuir",
+    outfit: FIRST_READY_OUTFIT,
     outfitColor: "#6E3B2A",
     accessory: "lanterne",
   }),
@@ -562,7 +564,7 @@ export const DEFAULT_CONFIG: Chronicle = {
     hairStyle: FIRST_READY_HAIR_STYLE,
     hairSwatchId: "auburn",
     hairColor: getHairSwatchById("auburn").hex,
-    outfit: "cape",
+    outfit: FIRST_READY_OUTFIT,
     outfitColor: "#3F5A3C",
     accessory: "echarpe",
   }),
@@ -673,7 +675,7 @@ function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
     hairStyle: pick(hairManifestEntry(r["hairStyle"])?.id, READY_HAIR_STYLES, FIRST_READY_HAIR_STYLE),
     hairSwatchId: swatch.id,
     hairColor: swatch.hex,
-    outfit: pick(r["outfit"], OUTFITS, fb.outfit),
+    outfit: pick(outfitManifestEntry(r["outfit"])?.id, READY_OUTFITS, FIRST_READY_OUTFIT),
     outfitColor: color(r["outfitColor"], fb.outfitColor),
     accessory: pick(r["accessory"], ACCESSORIES, fb.accessory),
   };
