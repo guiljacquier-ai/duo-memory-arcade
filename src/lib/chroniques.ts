@@ -1,12 +1,14 @@
 import { HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
 import { beardManifestEntry, readyBeardOptions } from "./beard-options";
 import { eyebrowManifestEntry, readyEyebrowOptions } from "./eyebrow-options";
+import { availableEyesOptions, eyesManifestEntry, readyEyesOptions } from "./eyes-options";
 import { hairManifestEntry, readyHairOptions } from "./hair-options";
 import { outfitManifestEntry, readyOutfitOptions } from "./outfit-options";
+import { defaultSkinId, normalizeSkinId } from "./skin-options";
 
 export type Bond = "love" | "friendship" | "family";
 export type HairStyle = string;
-export type EyeShape = "amande" | "ronds" | "percants" | "doux" | "rieurs";
+export type EyeShape = string;
 export type Brows = string;
 export type Glasses = "none" | "rondes" | "carrees" | "fines";
 export type FacialHair = string;
@@ -112,6 +114,9 @@ export const EYES: { id: EyeShape; label: string }[] = [
   { id: "doux", label: "Doux" },
   { id: "rieurs", label: "Rieurs" },
 ];
+export const READY_EYES = readyEyesOptions();
+export const ATELIER_EYES_OPTIONS = availableEyesOptions();
+const FIRST_AVAILABLE_EYES: EyeShape = ATELIER_EYES_OPTIONS[0]?.id ?? "";
 export const BROWS: { id: Brows; label: string }[] = [
   { id: "fins", label: "Fins" },
   { id: "epais", label: "Épais" },
@@ -547,8 +552,8 @@ const PRESETS: Record<
 export const DEFAULT_CONFIG: Chronicle = {
   bond: "love",
   h1: hero("Thomas", {
-    skin: "#E0AC84",
-    eyes: "amande",
+    skin: defaultSkinId(),
+    eyes: FIRST_AVAILABLE_EYES,
     eyeColor: "#4B3222",
     brows: FIRST_READY_BROW || "epais",
     glasses: "none",
@@ -562,8 +567,8 @@ export const DEFAULT_CONFIG: Chronicle = {
     accessory: "lanterne",
   }),
   h2: hero("Léa", {
-    skin: "#F6D9C2",
-    eyes: "doux",
+    skin: defaultSkinId(),
+    eyes: FIRST_AVAILABLE_EYES,
     eyeColor: "#4F6B3A",
     brows: FIRST_READY_BROW || "arques",
     glasses: "rondes",
@@ -679,11 +684,12 @@ function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
   const hairEntry = rawHair ? hairManifestEntry(rawHair) : undefined;
   const outfitEntry = rawOutfit ? outfitManifestEntry(rawOutfit) : undefined;
   const facialEntry = rawFacial ? beardManifestEntry(rawFacial) : undefined;
+  const eyesEntry = eyesManifestEntry(r["eyes"]);
 
   return {
     name: str(r["name"] ?? legacyName, fb.name, 16),
-    skin: color(r["skin"], fb.skin),
-    eyes: pick(r["eyes"], EYES, fb.eyes),
+    skin: normalizeSkinId(r["skin"]),
+    eyes: pick(eyesEntry?.id, ATELIER_EYES_OPTIONS, FIRST_AVAILABLE_EYES),
     eyeColor: color(r["eyeColor"], fb.eyeColor),
     brows: READY_BROWS.length
       ? pick(browEntry?.id, READY_BROWS, FIRST_READY_BROW)
