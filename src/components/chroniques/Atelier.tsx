@@ -175,7 +175,8 @@ export function Atelier({
             <>
               <h2>Le lien & les héros</h2>
               <p className="intro">
-                Avant les épreuves, il y a vous. Donnez un visage à vos compagnons de quête.
+                Avant les épreuves, il y a vous. Donnez un visage à vos compagnons de quête,
+                illustrés en pixel-art.
               </p>
               <span className="field-label">La nature de votre lien</span>
               <div className="bond-choice">
@@ -347,8 +348,8 @@ export function Atelier({
                 </span>
               </label>
               <p className="intro mt-6">
-                Chaque trait compose votre personnage en temps réel. Aucun import photo : vos héros
-                sont entièrement illustrés.
+                Chaque trait compose votre personnage en temps réel. Vos héros sont illustrés en
+                pixel-art, sans import photo ; les photos de vos souvenirs restent facultatives.
               </p>
             </>
           )}
@@ -394,8 +395,8 @@ export function Atelier({
                   <span className="overline">Après les épreuves, place au récit</span>
                   <h3 id="memories-title">Vos souvenirs liés aux épreuves</h3>
                   <p>
-                    Choisissez un souvenir pour le personnaliser. Vous pouvez passer de l’un à
-                    l’autre sans rien perdre.
+                    Choisissez un souvenir pour le personnaliser. Une anecdote suffit ; la photo est
+                    facultative. Vous pouvez passer de l’un à l’autre sans rien perdre.
                   </p>
                 </div>
                 <div className="memory-tabs" role="tablist" aria-label="Souvenirs à modifier">
@@ -809,8 +810,8 @@ export function Atelier({
               </section>
               <div className="share-info seal-guide">
                 <p>
-                  <strong>Scellez.</strong> Votre récit et vos photos réunis dans un lien court,
-                  sans inscription.
+                  <strong>Scellez.</strong> Votre récit, avec vos photos si vous en ajoutez, réuni
+                  dans un lien court, sans inscription.
                 </p>
                 <p>
                   <strong>Offrez.</strong> Un lien à envoyer, une aventure à découvrir. Partagez-le
@@ -901,31 +902,66 @@ export function Atelier({
           )}
         </section>
         <aside className="hero-preview rpg-panel">
-          <span className="overline">Votre légende prend vie</span>
-          <div className="preview-scene atelier-cozy-scene">
-            <WorldArt compact cozy />
-            <div className="preview-heroes">
-              <HeroArt hero={config.h1} size={chapter === 0 && heroIndex === 0 ? 137 : 111} cozy />
-              <HeroArt hero={config.h2} size={chapter === 0 && heroIndex === 1 ? 137 : 111} cozy />
-            </div>
-          </div>
-          <h3>
-            {config.h1.name || "Héros 1"} & {config.h2.name || "Héros 2"}
-          </h3>
-          <span className="overline">
-            {BONDS.find((b) => b.id === config.bond)?.label} · 3 épreuves
-          </span>
-          <p>
-            Chaque détail vous rapproche d'une aventure unique. Vos mots seront le véritable trésor
-            de cette quête.
-          </p>
-          <div className="mt-5 pt-4 border-t border-border text-left">
-            <span className="overline">Le récit, en un regard</span>
-            {config.memories.map((m, i) => (
-              <p key={i} className="!block !text-xs">
-                0{i + 1} · {m.title}
+          <details className="hero-preview-mobile" data-testid="mobile-legend-summary">
+            <summary>
+              <span className="mobile-legend-copy">
+                <span className="overline">Votre légende prend vie</span>
+                <strong>
+                  {config.h1.name || "Héros 1"} & {config.h2.name || "Héros 2"}
+                </strong>
+                <small>
+                  {BONDS.find((b) => b.id === config.bond)?.label} · {config.trials.length}/3
+                  épreuves
+                </small>
+              </span>
+              <span className="mobile-legend-heroes" aria-hidden="true">
+                <HeroArt hero={config.h1} size={42} />
+                <HeroArt hero={config.h2} size={42} />
+              </span>
+              <ChevronDown className="mobile-legend-chevron" size={17} aria-hidden="true" />
+            </summary>
+            <div className="mobile-legend-details">
+              <p>
+                Deux héros illustrés en pixel-art. Ajoutez une photo à un souvenir seulement si
+                vous le souhaitez.
               </p>
-            ))}
+              <div className="mobile-legend-memories">
+                <span className="overline">Le récit, en un regard</span>
+                {config.memories.map((m, i) => (
+                  <p key={i}>
+                    0{i + 1} · {m.title}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </details>
+          <div className="hero-preview-desktop">
+            <span className="overline">Votre légende prend vie</span>
+            <div className="preview-scene atelier-cozy-scene">
+              <WorldArt compact cozy />
+              <div className="preview-heroes">
+                <HeroArt hero={config.h1} size={chapter === 0 && heroIndex === 0 ? 137 : 111} cozy />
+                <HeroArt hero={config.h2} size={chapter === 0 && heroIndex === 1 ? 137 : 111} cozy />
+              </div>
+            </div>
+            <h3>
+              {config.h1.name || "Héros 1"} & {config.h2.name || "Héros 2"}
+            </h3>
+            <span className="overline">
+              {BONDS.find((b) => b.id === config.bond)?.label} · 3 épreuves
+            </span>
+            <p>
+              Chaque détail vous rapproche d'une aventure unique. Vos mots seront le véritable trésor
+              de cette quête.
+            </p>
+            <div className="mt-5 pt-4 border-t border-border text-left">
+              <span className="overline">Le récit, en un regard</span>
+              {config.memories.map((m, i) => (
+                <p key={i} className="!block !text-xs">
+                  0{i + 1} · {m.title}
+                </p>
+              ))}
+            </div>
           </div>
         </aside>
       </div>

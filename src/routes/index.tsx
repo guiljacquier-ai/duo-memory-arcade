@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Offrez une aventure RPG personnalisée : deux héros, trois épreuves et vos plus beaux souvenirs.",
+          "Offrez une aventure RPG personnalisée : héros pixel-art, souvenirs, anecdotes et photos facultatives.",
       },
       { property: "og:title", content: "CHRONIQUES À DEUX" },
       { property: "og:description", content: "Transformez vos souvenirs en une légende à offrir." },

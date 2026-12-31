@@ -86,17 +86,22 @@ export function Home({ config }: { config: Chronicle }) {
             <em>commencent à deux.</em>
           </h1>
           <p>
-            Offrez bien plus qu'un message : transformez vos souvenirs et vos photos en une quête
-            dont votre proche est le héros.
+            Offrez bien plus qu'un message : transformez vos souvenirs et anecdotes en une quête
+            dont votre proche est le héros. Vos héros sont illustrés en pixel-art ; les photos de
+            vos chapitres sont facultatives.
           </p>
           <div className="home-cta">
             <Link to="/atelier" className="rpg-button rpg-cta">
               <Feather size={16} /> Créer votre chronique <ArrowRight size={15} />
             </Link>
             <Link to="/play/$id" params={{ id: "demo" }} className="rpg-button rpg-demo">
-              <Play size={15} /> Tester une démo
+              <Play size={15} /> Tester une démo <ArrowRight size={14} />
             </Link>
           </div>
+          <p className="home-demo-note">
+            <Play size={13} aria-hidden="true" />
+            <span>Envie de voir avant d’écrire ? La démo est jouable immédiatement, sans inscription.</span>
+          </p>
           <ul className="home-badges">
             <li className="badge-gold">
               <Sparkles size={12} /> 100 % personnalisé
@@ -218,7 +223,8 @@ export function Home({ config }: { config: Chronicle }) {
             </span>
             <h3>1. Personnalisez en quelques minutes</h3>
             <p>
-              Deux héros, vos souvenirs, vos photos : donnez vie à votre histoire dans l'Atelier.
+              Deux héros illustrés en pixel-art, vos souvenirs et anecdotes : donnez vie à votre
+              histoire dans l'Atelier. Les photos sont facultatives.
             </p>
           </li>
           <li>

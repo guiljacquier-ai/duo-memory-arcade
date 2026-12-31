@@ -1,3 +1,9 @@
+# Atelier mobile, cohérence éditoriale et démo
+
+- [x] Compacter l’aperçu mobile en bandeau repliable avec les deux héros, leurs noms et le compteur d’épreuves.
+- [x] Harmoniser souvenirs, anecdotes, héros pixel-art et photos facultatives entre l’accueil et l’Atelier.
+- [x] Rendre la démo visible et vérifier son ouverture sans toucher à la sauvegarde ni à /aventure.
+
 # Corrections de cohérence
 
 # Fond naturel et filets harmonisés

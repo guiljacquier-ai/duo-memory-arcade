@@ -15,7 +15,7 @@ export const Route = createFileRoute("/atelier")({
       { title: "L'Atelier — CHRONIQUES À DEUX" },
       {
         name: "description",
-        content: "Créez vos héros, choisissez vos épreuves et scellez un récit unique à offrir.",
+        content: "Créez vos héros pixel-art, choisissez vos épreuves et ajoutez vos souvenirs, avec des photos facultatives.",
       },
       { property: "og:title", content: "L'Atelier — CHRONIQUES À DEUX" },
       { property: "og:description", content: "Quatre chapitres pour écrire votre légende." },
