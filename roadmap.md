@@ -1,5 +1,11 @@
 # Corrections de cohérence
 
+# Fond naturel et filets harmonisés
+
+- [x] Remplacer la texture globale par un dégradé forêt/ardoise avec brume légère.
+- [x] Encadrer les grandes sections de l’accueil et de l’Atelier sans alourdir les commandes.
+- [x] Vérifier accueil, quatre étapes de l’Atelier et prologue sur ordinateur et mobile.
+
 # Coffret unifié et prologue incarné
 
 - [x] Utiliser les deux images fournies et encadrer la scène et le Chroniqueur sans changer les héros.

@@ -81,6 +81,12 @@
   --shadow-soft: 0 15px 55px oklch(0.07 0.02 150 / 0.3);
   --coffret-forest: oklch(0.16 0.025 160);
   --coffret-gold: color-mix(in oklab, var(--primary) 58%, var(--art-stone));
+  --coffret-slate: oklch(0.22 0.018 225);
+  --coffret-backdrop:
+    radial-gradient(ellipse at 28% 12%, oklch(0.48 0.035 155 / 0.1), transparent 65%),
+    radial-gradient(ellipse at 78% 48%, oklch(0.5 0.02 215 / 0.06), transparent 70%),
+    radial-gradient(ellipse at center, transparent 45%, oklch(0.08 0.01 165 / 0.16)),
+    linear-gradient(135deg, var(--coffret-forest), var(--coffret-slate));
 }
 @layer base {
   * {
@@ -89,7 +95,12 @@
   }
   body {
     margin: 0;
-    background: var(--coffret-forest) url("/bg-coffret.png") center / cover no-repeat fixed;
+    background: var(--coffret-forest);
+    background-image: var(--coffret-backdrop);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     color: var(--foreground);
     font-family: var(--font-sans);
     font-size: 14px;
@@ -1813,10 +1824,70 @@
 .seal-reset svg {
   flex-shrink: 0;
 }
+/* Major coffret surfaces only: controls and badges keep their finer borders. */
+:is(
+  .home-heading,
+  .adventure-cover,
+  .chapter-summary,
+  .trial-small,
+  .home-how,
+  .reviews-grid > figure,
+  .atelier-form,
+  .chapter-tabs
+) {
+  position: relative;
+}
+:is(
+  .home-heading,
+  .adventure-cover,
+  .chapter-summary,
+  .trial-small,
+  .home-how,
+  .reviews-grid > figure,
+  .atelier-form,
+  .hero-preview,
+  .chapter-tabs,
+  .seal-keepsake
+) {
+  isolation: isolate;
+  border-color: var(--coffret-gold);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--primary) 10%, transparent),
+    0 6px 20px color-mix(in oklab, var(--coffret-forest) 30%, transparent);
+}
+:is(
+  .home-heading,
+  .adventure-cover,
+  .chapter-summary,
+  .trial-small,
+  .home-how,
+  .reviews-grid > figure,
+  .atelier-form,
+  .hero-preview,
+  .chapter-tabs,
+  .seal-keepsake,
+  .mobile-hero-preview
+)::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid var(--border);
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 2px color-mix(in oklab, var(--coffret-forest) 65%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--primary) 6%, transparent);
+}
 .game-screen {
   min-height: 100dvh;
   padding: 22px;
-  background: var(--coffret-forest) url("/bg-coffret.png") center / cover no-repeat fixed;
+  background: var(--coffret-forest);
+  background-image: var(--coffret-backdrop);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 .game-shell {
   max-width: 620px;
