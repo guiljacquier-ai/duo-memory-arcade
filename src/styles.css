@@ -1061,19 +1061,22 @@
   background: var(--background);
   cursor: pointer;
 }
-.color-row {
+.color-row,
+.skin-swatch-row {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
 }
-.color-swatch {
+.color-swatch,
+.skin-swatch {
   width: 27px;
   height: 27px;
   border-radius: 50%;
   border: 2px solid transparent;
   box-shadow: 0 0 0 1px var(--border);
 }
-.color-swatch[aria-pressed="true"] {
+.color-swatch[aria-pressed="true"],
+.skin-swatch[aria-pressed="true"] {
   border-color: var(--foreground);
   box-shadow: 0 0 0 2px var(--primary);
 }
@@ -1093,23 +1096,11 @@
   color: var(--muted-foreground);
   font-size: 11px;
 }
-.skin-swatch-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
 .skin-swatch {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 5px;
-  border: 1px solid transparent;
-  border-radius: 50%;
+  padding: 0;
   background: transparent;
-}
-.skin-swatch[aria-pressed="true"] {
-  border-color: var(--primary);
 }
 .skin-swatch:focus-visible {
   outline: 2px solid var(--foreground);
@@ -1117,10 +1108,9 @@
 }
 .skin-swatch-preview {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  border: 1px solid var(--border);
   border-radius: 50%;
   background: var(--background);
   object-fit: contain;
