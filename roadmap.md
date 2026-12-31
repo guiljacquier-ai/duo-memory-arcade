@@ -30,3 +30,9 @@
 
 - [x] Lire les barbes prêtes et leurs fichiers depuis le manifeste, avec repli sur « Aucune ».
 - [x] Valider les nouvelles entrées, les fichiers nuls, la couleur partagée et le rendu dans l’Atelier.
+
+# Manifeste autonome des yeux
+
+- [x] Relier les choix, fichiers et replis au tableau plat du manifeste.
+- [x] Appliquer uniquement la teinte des yeux si le fichier est teintable.
+- [x] Vérifier les règles et le rendu dans l’Atelier.

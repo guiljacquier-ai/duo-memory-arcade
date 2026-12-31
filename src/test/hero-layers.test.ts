@@ -23,6 +23,9 @@ vi.mock("../assets/characters/manifest.json", () => ({
       { id: "moustache", label: "Moustache", file: "02_moustache.png", status: "ready" },
       { id: "bouc", label: "Bouc", file: "03_bouc.png", status: "ready" },
     ],
+    eyes: [
+      { id: "02_ronds", label: "Amande sombre", file: "02_ronds.png", tintable: true, status: "ready" },
+    ],
   },
 }));
 
@@ -54,7 +57,7 @@ const layer = (h: Hero, part: string, catalog?: LayerCatalog) =>
   resolveHeroLayers(h, catalog).find((l) => l.part === part);
 const FULL_CATALOG: LayerCatalog = {
   skin: { calque_2_clair_beige: "skin.png" },
-  eyes: { "01_forme1_marron": "eyes.png" },
+  eyes: { "02_ronds": "eyes.png" },
   eyebrow: { "04_fin_droit_brun": "eyebrow.png" },
   clothes: { cuir_base: "clothes.png" },
   beard: { "01_barbe_courte_brun": "beard.png" },

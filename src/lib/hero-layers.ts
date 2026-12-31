@@ -1,12 +1,12 @@
 import { getHairSwatchById } from "@/config/hairPalette";
 import { beardManifestEntry } from "./beard-options";
 import { eyebrowManifestEntry } from "./eyebrow-options";
+import { eyesManifestEntry } from "./eyes-options";
 import { hairManifestEntry } from "./hair-options";
 import { outfitManifestEntry } from "./outfit-options";
 import {
   READY_HAIR_STYLES,
   READY_OUTFITS,
-  type EyeShape,
   type Hero,
 } from "./chroniques";
 
@@ -56,13 +56,6 @@ export const LAYER_CATALOG: LayerCatalog = buildCatalog(
 export const ATELIER_HAIR_OPTIONS = READY_HAIR_STYLES;
 export const ATELIER_OUTFIT_OPTIONS = READY_OUTFITS;
 
-const EYE_FILES: Record<EyeShape, string> = {
-  amande: "01_forme1",
-  ronds: "02_forme2",
-  percants: "03_forme3",
-  doux: "04_forme4",
-  rieurs: "05_forme5",
-};
 type Variant = { key: string; anchors: string[]; base: string };
 /** `anchors` are the picker colours a dedicated PNG stands for; `base` is its measured mid-tone. */
 const HAIR_VARIANTS: Variant[] = [
@@ -78,11 +71,6 @@ const SKIN_VARIANTS: Variant[] = [
   { key: "calque_3_hale", anchors: [], base: "#C58541" },
   { key: "calque_4_brun", anchors: ["#8A5635"], base: "#8C5423" },
   { key: "calque_5_fonce", anchors: ["#6B4027", "#4A2C1C"], base: "#59361F" },
-];
-const EYE_VARIANTS: Variant[] = [
-  { key: "marron", anchors: ["#4B3222", "#7A5A2E"], base: "#7A5230" },
-  { key: "bleus", anchors: ["#2E5B7A", "#6B7A86"], base: "#3F78B0" },
-  { key: "verts", anchors: ["#4F6B3A"], base: "#5E8A3A" },
 ];
 const MATCH_DISTANCE = 26;
 const OUTFIT_TINT = 0.35;
@@ -181,20 +169,17 @@ export function resolveHeroLayers(hero: Hero, catalog: LayerCatalog = LAYER_CATA
       skin.tint ? { part: "skin", src: skinSrc, tint: skin.tint } : { part: "skin", src: skinSrc },
     );
 
-  const eyes = catalog["eyes"] ?? {};
-  const eyeStem = EYE_FILES[hero.eyes];
-  let eyeSrc: string | undefined;
-  let eyeBest = Infinity;
-  for (const v of EYE_VARIANTS) {
-    const src = eyes[`${eyeStem}_${v.key}`];
-    if (!src) continue;
-    const d = Math.min(...v.anchors.map((a) => distance(hero.eyeColor, a)));
-    if (d < eyeBest) {
-      eyeBest = d;
-      eyeSrc = src;
-    }
-  }
-  if (eyeSrc) layers.push({ part: "eyes", src: eyeSrc });
+  const eyesEntry = eyesManifestEntry(hero.eyes);
+  const eyesFile = eyesEntry?.file.normalize("NFC");
+  const eyeSrc = eyesFile?.toLowerCase().endsWith(".png")
+    ? catalog["eyes"]?.[eyesFile.slice(0, -4)]
+    : undefined;
+  if (eyeSrc)
+    layers.push(
+      eyesEntry?.tintable === true
+        ? { part: "eyes", src: eyeSrc, tint: { color: hero.eyeColor, strength: 1, brightness: 1 } }
+        : { part: "eyes", src: eyeSrc },
+    );
 
   const browFile = eyebrowManifestEntry(hero.brows)?.file.normalize("NFC");
   const browStem = browFile?.toLowerCase().endsWith(".png") ? browFile.slice(0, -4) : null;

@@ -52,3 +52,4 @@ use the editor.
 - Outfit ids, files and tintability come directly from characters/manifest.json through lib/outfit-options.ts; OUTFITS is a historical compatibility list, never the active selector, so adding a ready manifest entry needs no code change.
 - Eyebrow ids and files come directly from characters/manifest.json through lib/eyebrow-options.ts; BROWS is the historical fallback only when no manifest entry is ready.
 - Beard ids and files come directly from characters/manifest.json through lib/beard-options.ts; unknown or inactive values fall back to none, a null file adds no layer, and FACIAL remains the historical compatibility list.
+- Eye ids and files come from the flat eyes manifest array through lib/eyes-options.ts; select ready entries with a first-available fallback, and apply only eyeColor when tintable is true, so eyes never inherit the hair palette.

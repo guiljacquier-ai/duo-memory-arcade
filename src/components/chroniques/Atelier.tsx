@@ -18,7 +18,7 @@ import {
   BOSSES,
   BROWS,
   DEFAULT_CONFIG,
-  EYES,
+  ATELIER_EYES_OPTIONS,
   EYE_COLORS,
   FACIAL,
   OUTFIT_COLORS,
@@ -230,7 +230,7 @@ export function Atelier({
                 <Choice
                   label="Forme des yeux"
                   value={hero.eyes}
-                  options={EYES}
+                  options={ATELIER_EYES_OPTIONS}
                   onChange={(eyes) => updateHero({ eyes })}
                 />
                 <Choice
