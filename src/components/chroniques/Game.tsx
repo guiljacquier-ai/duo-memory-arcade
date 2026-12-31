@@ -15,7 +15,7 @@ import {
 import { PROGRESS_KEY, parseCheckpoint, chronicleSignature } from "@/lib/game-progress";
 import { sfx } from "@/lib/sfx";
 import { downloadSouvenirCard } from "@/lib/souvenir-card";
-import { HeroArt, TrialArt, WorldArt } from "./Art";
+import { HeroArt, TrialArt } from "./Art";
 import { SoundToggle } from "./Shell";
 import { BossBattle } from "./BossBattle";
 import { Veille } from "./trials/Veille";
@@ -111,26 +111,36 @@ export function Game({ config }: { config: Chronicle }) {
               </h1>
               <p>Une légende dont vous êtes les héros.</p>
             </div>
-            <div className="game-stage rpg-panel">
-              <WorldArt compact />
-              <div className="preview-heroes">
-                <HeroArt hero={config.h1} size={100} />
-                <HeroArt hero={config.h2} size={100} />
+            <div className="prologue-coffret">
+              <div className="game-stage coffret-frame" data-testid="prologue-scene">
+                <img
+                  className="prologue-forest"
+                  src="/prologue-forest.png"
+                  alt=""
+                  width={1376}
+                  height={768}
+                  fetchPriority="high"
+                />
+                <div className="preview-heroes">
+                  <HeroArt hero={config.h1} size={100} />
+                  <HeroArt hero={config.h2} size={100} />
+                </div>
               </div>
-            </div>
-            <div className="dialogue rpg-panel mt-4">
-              <div className="overline">Le chroniqueur</div>
-              <p>
-                « Certaines histoires ne sont écrites dans aucun livre. Elles vivent dans un regard,
-                un fou rire, un souvenir partagé.
-              </p>
-              <p className="mt-3">
-                Ce soir, la forêt a ouvert un passage. Trois épreuves vous attendent. Au-delà,{" "}
-                {boss.title.toLowerCase()} garde le dernier chapitre. Votre lien sera votre force. »
-              </p>
-              <button className="rpg-button" onClick={begin}>
-                Commencer notre quête <ArrowRight size={14} />
-              </button>
+              <div className="dialogue rpg-panel coffret-frame">
+                <div className="overline">Le chroniqueur</div>
+                <p>
+                  « Certaines histoires ne sont écrites dans aucun livre. Elles vivent dans un
+                  regard, un fou rire, un souvenir partagé.
+                </p>
+                <p className="mt-3">
+                  Ce soir, la forêt a ouvert un passage. Trois épreuves vous attendent. Au-delà,{" "}
+                  {boss.title.toLowerCase()} garde le dernier chapitre. Votre lien sera votre force.
+                  »
+                </p>
+                <button className="rpg-button" onClick={begin}>
+                  Commencer notre quête <ArrowRight size={14} />
+                </button>
+              </div>
             </div>
           </div>
         )}

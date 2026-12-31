@@ -1,5 +1,10 @@
 # Corrections de cohérence
 
+# Coffret unifié et prologue incarné
+
+- [x] Utiliser les deux images fournies et encadrer la scène et le Chroniqueur sans changer les héros.
+- [x] Vérifier le coffret, les personnages au sol et le passage au briefing sur ordinateur et mobile (131 tests réussis).
+
 - [x] Unifier bilan final, carte et prénoms, préserver les textes personnels.
 - [x] Synchroniser le combat et ajouter un temps de victoire.
 - [x] Corriger les micro-textes et stabiliser Runes/repères de Veille.
