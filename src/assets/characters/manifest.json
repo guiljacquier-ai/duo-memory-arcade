@@ -1,4 +1,12 @@
 {
+  "skin": [
+    { "id": "originale", "label": "Originale", "file": "calque_0_teinte_originale.png", "tintable": false, "status": "ready", "swatch": "#D99364" },
+    { "id": "tres-clair", "label": "Très clair", "file": "calque_1_tres_clair.png", "tintable": false, "status": "ready", "swatch": "#F5D2BB" },
+    { "id": "clair-beige", "label": "Clair beige", "file": "calque_2_clair_beige.png", "tintable": false, "status": "ready", "swatch": "#E2AF88" },
+    { "id": "hale", "label": "Hâlé", "file": "calque_3_hale.png", "tintable": false, "status": "ready", "swatch": "#C58541" },
+    { "id": "brun", "label": "Brun", "file": "calque_4_brun.png", "tintable": false, "status": "ready", "swatch": "#8C5423" },
+    { "id": "fonce", "label": "Foncé", "file": "calque_5_fonce.png", "tintable": false, "status": "ready", "swatch": "#59361F" }
+  ],
   "hair": [
     { "id": "bun", "label": "Chignon", "file": "chignon_base.png", "status": "ready" },
     { "id": "long-wavy", "label": "Long ondulé", "file": "long_ondule.png", "status": "ready" },

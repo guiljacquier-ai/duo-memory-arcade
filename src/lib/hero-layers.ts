@@ -4,6 +4,7 @@ import { eyebrowManifestEntry } from "./eyebrow-options";
 import { eyesManifestEntry } from "./eyes-options";
 import { hairManifestEntry } from "./hair-options";
 import { outfitManifestEntry } from "./outfit-options";
+import { normalizeSkinId, skinManifestEntry } from "./skin-options";
 import {
   READY_HAIR_STYLES,
   READY_OUTFITS,
@@ -63,14 +64,6 @@ const HAIR_VARIANTS: Variant[] = [
   { key: "chatain", anchors: ["#6A4128"], base: "#663C23" },
   { key: "blond", anchors: ["#D6B26A"], base: "#9F7937" },
   { key: "roux", anchors: ["#B5522E"], base: "#813219" },
-];
-const SKIN_VARIANTS: Variant[] = [
-  { key: "calque_1_tres_clair", anchors: ["#F6D9C2"], base: "#F5D2BB" },
-  { key: "calque_2_clair_beige", anchors: ["#E0AC84"], base: "#E2AF88" },
-  { key: "calque_0_teinte_originale", anchors: ["#C98E62"], base: "#D99364" },
-  { key: "calque_3_hale", anchors: [], base: "#C58541" },
-  { key: "calque_4_brun", anchors: ["#8A5635"], base: "#8C5423" },
-  { key: "calque_5_fonce", anchors: ["#6B4027", "#4A2C1C"], base: "#59361F" },
 ];
 const MATCH_DISTANCE = 26;
 const OUTFIT_TINT = 0.35;
@@ -158,16 +151,11 @@ export function resolveHeroLayers(hero: Hero, catalog: LayerCatalog = LAYER_CATA
   const shadow = Object.values(catalog["shadow"] ?? {})[0];
   if (shadow) layers.push({ part: "shadow", src: shadow });
 
-  const skins = catalog["skin"] ?? {};
-  const skin = pickVariant(
-    hero.skin,
-    SKIN_VARIANTS.filter((v) => skins[v.key]),
-  );
-  const skinSrc = skin && skins[skin.variant.key];
-  if (skin && skinSrc)
-    layers.push(
-      skin.tint ? { part: "skin", src: skinSrc, tint: skin.tint } : { part: "skin", src: skinSrc },
-    );
+  const skinFile = skinManifestEntry(normalizeSkinId(hero.skin))?.file.normalize("NFC");
+  const skinSrc = skinFile?.toLowerCase().endsWith(".png")
+    ? catalog["skin"]?.[skinFile.slice(0, -4)]
+    : undefined;
+  if (skinSrc) layers.push({ part: "skin", src: skinSrc });
 
   const eyesEntry = eyesManifestEntry(hero.eyes);
   const eyesFile = eyesEntry?.file.normalize("NFC");

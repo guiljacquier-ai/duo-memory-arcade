@@ -4,6 +4,9 @@ vi.mock("../assets/characters/manifest.json", () => ({
   default: {
     hair: [],
     clothes: [],
+    skin: [
+      { id: "originale", label: "Originale", file: "calque_2_clair_beige.png", tintable: false, status: "ready" },
+    ],
     eyes: [
       { id: "draft", label: "Brouillon", file: "draft.png", tintable: true, status: "wip" },
       { id: "02_ronds", label: "Amande sombre", file: "02_ronds.png", tintable: true, status: "ready" },

@@ -36,3 +36,9 @@
 - [x] Relier les choix, fichiers et replis au tableau plat du manifeste.
 - [x] Appliquer uniquement la teinte des yeux si le fichier est teintable.
 - [x] Vérifier les règles et le rendu dans l’Atelier.
+
+# Manifeste autonome de la peau
+
+- [x] Déclarer les six PNG et relier la normalisation et le rendu sans recoloration.
+- [x] Afficher six pastilles contrastées avec la teinte active et le liseré doré.
+- [x] Vérifier les tests, la sauvegarde et l’Atelier sur ordinateur et mobile.

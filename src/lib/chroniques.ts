@@ -4,6 +4,7 @@ import { eyebrowManifestEntry, readyEyebrowOptions } from "./eyebrow-options";
 import { availableEyesOptions, eyesManifestEntry, readyEyesOptions } from "./eyes-options";
 import { hairManifestEntry, readyHairOptions } from "./hair-options";
 import { outfitManifestEntry, readyOutfitOptions } from "./outfit-options";
+import { defaultSkinId, normalizeSkinId } from "./skin-options";
 
 export type Bond = "love" | "friendship" | "family";
 export type HairStyle = string;
@@ -551,7 +552,7 @@ const PRESETS: Record<
 export const DEFAULT_CONFIG: Chronicle = {
   bond: "love",
   h1: hero("Thomas", {
-    skin: "#E0AC84",
+    skin: defaultSkinId(),
     eyes: FIRST_AVAILABLE_EYES,
     eyeColor: "#4B3222",
     brows: FIRST_READY_BROW || "epais",
@@ -566,7 +567,7 @@ export const DEFAULT_CONFIG: Chronicle = {
     accessory: "lanterne",
   }),
   h2: hero("Léa", {
-    skin: "#F6D9C2",
+    skin: defaultSkinId(),
     eyes: FIRST_AVAILABLE_EYES,
     eyeColor: "#4F6B3A",
     brows: FIRST_READY_BROW || "arques",
@@ -687,7 +688,7 @@ function normalizeHero(v: unknown, fb: Hero, legacyName: unknown): Hero {
 
   return {
     name: str(r["name"] ?? legacyName, fb.name, 16),
-    skin: color(r["skin"], fb.skin),
+    skin: normalizeSkinId(r["skin"]),
     eyes: pick(eyesEntry?.id, ATELIER_EYES_OPTIONS, FIRST_AVAILABLE_EYES),
     eyeColor: color(r["eyeColor"], fb.eyeColor),
     brows: READY_BROWS.length

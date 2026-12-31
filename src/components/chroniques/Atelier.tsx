@@ -25,7 +25,6 @@ import {
   READY_BROWS,
   READY_FACIAL,
   REWARDS,
-  SKINS,
   TRIALS,
   applyBond,
   embellish,
@@ -37,7 +36,8 @@ import {
   type Hero,
   type Memory,
 } from "@/lib/chroniques";
-import { ATELIER_HAIR_OPTIONS, ATELIER_OUTFIT_OPTIONS } from "@/lib/hero-layers";
+import { ATELIER_HAIR_OPTIONS, ATELIER_OUTFIT_OPTIONS, LAYER_CATALOG } from "@/lib/hero-layers";
+import { availableSkinOptions, normalizeSkinId, skinManifestEntry } from "@/lib/skin-options";
 import { HAIR_SWATCHES, getHairSwatchById } from "@/config/hairPalette";
 import { sealChronicle, copyText } from "@/lib/share";
 import { compressPhoto } from "@/lib/photo";
@@ -80,6 +80,9 @@ export function Atelier({
   };
   const hero = heroIndex === 0 ? config.h1 : config.h2;
   const hairSwatch = getHairSwatchById(hero.hairSwatchId);
+  const skinId = normalizeSkinId(hero.skin);
+  const skinOptions = availableSkinOptions();
+  const activeSkin = skinManifestEntry(skinId);
   const update = (patch: Partial<Chronicle>) => {
     onChange({ ...config, ...patch });
     setShare("");
@@ -220,12 +223,38 @@ export function Atelier({
                 </div>
               </div>
               <h3 className="text-xl mb-4 mt-6">Visage & regard</h3>
-              <Swatches
-                label="Carnation"
-                colors={SKINS}
-                value={hero.skin}
-                onChange={(skin) => updateHero({ skin })}
-              />
+              <div className="skin-picker" role="group" aria-label="Teinte de peau">
+                <div className="skin-picker-heading">
+                  <span className="skin-picker-label">Teinte de peau</span>
+                  <span className="skin-picker-active" aria-live="polite">{activeSkin?.label}</span>
+                </div>
+                <div className="skin-swatch-row">
+                  {skinOptions.map((entry) => {
+                    const file = entry.file.normalize("NFC");
+                    const src = file.toLowerCase().endsWith(".png")
+                      ? LAYER_CATALOG["skin"]?.[file.slice(0, -4)]
+                      : undefined;
+                    return (
+                      <button
+                        key={entry.id}
+                        type="button"
+                        className="skin-swatch"
+                        title={entry.label}
+                        aria-label={`Teinte de peau · ${entry.label}`}
+                        aria-pressed={skinId === entry.id}
+                        onClick={() => updateHero({ skin: entry.id })}
+                      >
+                        <span className="skin-swatch-preview" style={{ backgroundColor: entry.swatch }}>
+                          {!entry.swatch && src && (
+                            <img src={src} alt="" width={32} height={32} loading="lazy"
+                              onError={(event) => { event.currentTarget.style.visibility = "hidden"; }} />
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
               <div className="editor-grid mt-4">
                 <Choice
                   label="Forme des yeux"

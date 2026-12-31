@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("../assets/characters/manifest.json", () => ({
   default: {
+    skin: [
+      { id: "originale", label: "Originale", file: "calque_2_clair_beige.png", tintable: false, status: "ready" },
+    ],
     hair: [
       { id: "bun", label: "Chignon", file: "chignon_base.png", status: "ready" },
       { id: "long-wavy", label: "Long ondulé", file: "long_ondule.png", status: "ready" },
