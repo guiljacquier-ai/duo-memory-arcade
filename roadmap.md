@@ -1,3 +1,9 @@
+# Aperçu du duo et carte Amour
+
+- [ ] Ancrer le duo de l’accueil dans un mini-cadre avec socle pixel-art, halo et badge discret.
+- [ ] Utiliser la forêt du prologue sur la carte Amour et renforcer l’ancrage des héros au premier plan.
+- [ ] Vérifier l’accueil et le prologue sur ordinateur et mobile sans toucher à l’Atelier ni à la sauvegarde.
+
 # Atelier mobile, cohérence éditoriale et démo
 
 - [x] Compacter l’aperçu mobile en bandeau repliable avec les deux héros, leurs noms et le compteur d’épreuves.

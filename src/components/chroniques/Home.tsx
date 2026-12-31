@@ -26,7 +26,7 @@ import {
   normalizeConfig,
   type Chronicle,
 } from "@/lib/chroniques";
-import { HeroArt, TrialArt, WorldArt } from "./Art";
+import { HeroArt, TrialArt } from "./Art";
 import { TrialInfo } from "./TrialInfo";
 
 export function Home({ config }: { config: Chronicle }) {
@@ -114,23 +114,46 @@ export function Home({ config }: { config: Chronicle }) {
             </li>
           </ul>
         </div>
-        <div className="home-duo" aria-hidden>
-          <HeroArt hero={config.h1} size={120} />
-          <HeroArt hero={config.h2} size={120} />
-        </div>
+        <aside
+          className="home-duo-preview coffret-frame"
+          aria-label="Aperçu du duo"
+          data-testid="home-duo-preview"
+        >
+          <div className="home-duo-meta">
+            <span className="overline">Aperçu du duo</span>
+            <span className="duo-preview-badge">
+              <Sparkles size={10} aria-hidden="true" /> 100 % personnalisés
+            </span>
+          </div>
+          <div className="home-duo-stage">
+            <span className="duo-ground" aria-hidden="true" />
+            <div className="home-duo" aria-hidden="true">
+              <HeroArt hero={config.h1} size={120} />
+              <HeroArt hero={config.h2} size={120} />
+            </div>
+          </div>
+        </aside>
       </div>
       <div className="home-grid">
-        <section className="adventure-cover">
-          <WorldArt />
+        <section className="adventure-cover" data-testid="adventure-cover">
+          <img
+            className="cover-forest"
+            src="/prologue-forest.png"
+            alt=""
+            width={1376}
+            height={768}
+            fetchPriority="high"
+            data-testid="adventure-cover-forest"
+          />
           <div className="cover-shade" />
           <div className="cover-top">
             <span className="cover-tag">Une chronique vous attend</span>
             <span className="cover-tag">{BONDS.find((b) => b.id === config.bond)?.label} · I</span>
           </div>
           <div className="cover-bottom">
-            <div className="hero-duo-cover" aria-hidden="true">
-              <HeroArt hero={config.h1} size={70} />
-              <HeroArt hero={config.h2} size={70} />
+            <div className="hero-duo-cover" aria-hidden="true" data-testid="cover-heroes">
+              <HeroArt hero={config.h1} size={86} />
+              <HeroArt hero={config.h2} size={86} />
             </div>
             <span className="overline">La légende de</span>
             <h2>
