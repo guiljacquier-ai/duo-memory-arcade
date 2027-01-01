@@ -512,7 +512,13 @@
   height: 100%;
   display: block;
 }
-.adventure-cover > .cover-forest {
+.cover-landscape {
+  position: relative;
+  min-height: 300px;
+  flex: 1;
+  overflow: hidden;
+}
+.cover-landscape > .cover-forest {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -528,8 +534,8 @@
     180deg,
     color-mix(in oklab, var(--background) 18%, transparent) 0%,
     transparent 24%,
-    transparent 48%,
-    color-mix(in oklab, var(--background) 58%, transparent) 69%,
+    transparent 64%,
+    color-mix(in oklab, var(--background) 35%, transparent) 83%,
     color-mix(in oklab, var(--background) 96%, transparent) 100%
   );
 }
@@ -555,8 +561,10 @@
 .cover-bottom {
   position: relative;
   z-index: 1;
-  margin-top: 145px;
+  margin-top: -14px;
   padding: 0 30px 28px;
+  background: linear-gradient(180deg, transparent, var(--background) 28%);
+
 }
 .cover-bottom h2 {
   font-size: 38px;
@@ -585,13 +593,13 @@
   margin-top: 18px;
 }
 .hero-duo-cover {
-  position: relative;
+  position: absolute;
+  left: 28px;
+  bottom: 13.5%;
   display: flex;
   align-items: end;
   gap: 6px;
-  margin-bottom: 8px;
   padding-left: 4px;
-  transform: translateY(10px);
   filter: drop-shadow(0 8px 8px color-mix(in oklab, var(--art-front) 72%, transparent));
 }
 .hero-art {
