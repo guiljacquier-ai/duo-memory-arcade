@@ -499,6 +499,7 @@
 }
 .adventure-cover {
   position: relative;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -530,10 +531,13 @@
 .cover-shade {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background: linear-gradient(
     180deg,
     transparent 0%,
-    transparent 62%,
+    transparent 44%,
+    color-mix(in oklab, var(--background) 48%, transparent) 60%,
     color-mix(in oklab, var(--background) 76%, transparent) 76%,
     color-mix(in oklab, var(--background) 94%, transparent) 100%
   );
@@ -559,7 +563,7 @@
 }
 .cover-bottom {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   margin-top: -14px;
   padding: 0 30px 28px;
   background: transparent;
@@ -593,13 +597,22 @@
 }
 .hero-duo-cover {
   position: absolute;
-  left: 28px;
-  bottom: 6%;
+  left: -5%;
+  bottom: 12%;
   display: flex;
   align-items: end;
-  gap: 6px;
-  padding-left: 4px;
+  gap: 0;
+  pointer-events: none;
   filter: drop-shadow(0 8px 8px color-mix(in oklab, var(--art-front) 72%, transparent));
+}
+.hero-duo-cover .cover-hero {
+  width: 52cqw !important;
+  height: 52cqw !important;
+  max-width: none;
+  max-height: none;
+}
+.hero-duo-cover .cover-hero + .cover-hero {
+  margin-left: -17cqw;
 }
 .hero-art {
   display: block;
@@ -2783,6 +2796,17 @@
   }
   .adventure-cover {
     min-height: 490px;
+  }
+  .hero-duo-cover {
+    left: -16%;
+    bottom: 25%;
+  }
+  .hero-duo-cover .cover-hero {
+    width: 78cqw !important;
+    height: 78cqw !important;
+  }
+  .hero-duo-cover .cover-hero + .cover-hero {
+    margin-left: -30cqw;
   }
   .cover-bottom {
     padding: 0 21px 23px;
