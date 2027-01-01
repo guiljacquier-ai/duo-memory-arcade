@@ -21,7 +21,7 @@
     { "id": "urbain", "label": "Tenue urbaine", "file": "urbain_base.png", "tintable": false, "status": "wip" },
     { "id": "armure", "label": "Armure légère", "file": "armure_base.png", "tintable": false, "status": "wip" },
     { "id": "mage", "label": "Tunique runique", "file": "mage_base.png", "tintable": false, "status": "wip" },
-    { "id": "voyageur", "label": "Gilet de voyageur", "file": "voyageur_base.png", "tintable": true, "status": "wip" }
+    { "id": "voyageur", "label": "Gilet de voyageur", "file": "voyageur_base.png", "tintable": true, "status": "ready" }
   ],
   "eyebrow": [
     { "id": "fins", "label": "Fins", "file": "eyebrow_doux.png", "status": "ready" },
