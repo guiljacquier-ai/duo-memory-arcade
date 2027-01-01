@@ -136,25 +136,27 @@ export function Home({ config }: { config: Chronicle }) {
       </div>
       <div className="home-grid">
         <section className="adventure-cover" data-testid="adventure-cover">
-          <img
-            className="cover-forest"
-            src="/prologue-forest.png"
-            alt=""
-            width={1376}
-            height={768}
-            fetchPriority="high"
-            data-testid="adventure-cover-forest"
-          />
-          <div className="cover-shade" />
-          <div className="cover-top">
-            <span className="cover-tag">Une chronique vous attend</span>
-            <span className="cover-tag">{BONDS.find((b) => b.id === config.bond)?.label} · I</span>
-          </div>
-          <div className="cover-bottom">
+          <div className="cover-landscape">
+            <img
+              className="cover-forest"
+              src="/prologue-forest.png"
+              alt=""
+              width={1376}
+              height={768}
+              fetchPriority="high"
+              data-testid="adventure-cover-forest"
+            />
+            <div className="cover-shade" />
+            <div className="cover-top">
+              <span className="cover-tag">Une chronique vous attend</span>
+              <span className="cover-tag">{BONDS.find((b) => b.id === config.bond)?.label} · I</span>
+            </div>
             <div className="hero-duo-cover" aria-hidden="true" data-testid="cover-heroes">
               <HeroArt hero={config.h1} size={86} />
               <HeroArt hero={config.h2} size={86} />
             </div>
+          </div>
+          <div className="cover-bottom">
             <span className="overline">La légende de</span>
             <h2>
               {config.h1.name} & {config.h2.name}
