@@ -3952,3 +3952,24 @@
     opacity: 0.78;
   }
 }
+.adventure-cover.cover--top-dock > .cover-bottom.cover-bottom--dock.cover-bottom--top {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--background) 52%, transparent) 0%,
+    color-mix(in oklab, var(--background) 20%, transparent) 72%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.adventure-cover.cover--top-dock .cover-tag {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+@media (max-width: 650px) {
+  .adventure-cover.cover--top-dock .cover-tag {
+    opacity: 0.7;
+  }
+}
