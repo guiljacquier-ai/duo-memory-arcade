@@ -136,53 +136,53 @@ export function Home({ config }: { config: Chronicle }) {
       </div>
       <div className="home-grid">
         <section className="adventure-cover" data-testid="adventure-cover">
-          <img
-              className="cover-forest"
-              src="/nuit-bg.jpg"
-              alt=""
-              width={832}
-              height={1248}
-              fetchPriority="high"
-              data-testid="adventure-cover-forest"
-            />
-          <div className="hero-duo-cover" aria-hidden="true" data-testid="cover-heroes">
-            <HeroArt hero={config.h1} className="cover-hero" />
-            <HeroArt hero={config.h2} className="cover-hero" />
-          </div>
-          <div className="cover-shade" />
-          <div className="cover-landscape">
-            <div className="cover-top">
-              <span className="cover-tag">Une chronique vous attend</span>
-              <span className="cover-tag">{BONDS.find((b) => b.id === config.bond)?.label} · I</span>
-            </div>
-          </div>
-          <div className="cover-bottom">
-            <span className="overline">La légende de</span>
-            <h2>
-              {config.h1.name} & {config.h2.name}
-            </h2>
-            <p>
-              Au-delà des arbres, un ancien gardien veille sur vos souvenirs. Trois épreuves vous
-              séparent du dernier chapitre.
-            </p>
-            <div className="cover-actions">
-              <Link to="/play/$id" params={{ id: "demo" }} className="rpg-button">
-                <Play size={14} /> Entrer dans l'aventure <ArrowRight size={14} />
-              </Link>
-              <Link to="/atelier" className="text-button">
-                Écrire ma chronique
-              </Link>
-            </div>
-            <div className="cover-meta">
-              <span className="flex items-center gap-1.5">
-                <Clock3 size={11} /> 3–5 minutes
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Swords size={11} /> 3 épreuves · 1 gardien
-              </span>
-            </div>
-          </div>
-        </section>
+  <img
+    className="cover-forest"
+    src="/amour-card-bg.jpg" // ou /nuit-bg.jpg selon ton fichier dans public/
+    alt=""
+    width={832}
+    height={1248}
+    fetchPriority="high"
+    data-testid="adventure-cover-forest"
+  />
+  <div className="cover-landscape">
+    <div className="cover-top">
+      <span className="cover-tag">Une chronique vous attend</span>
+      <span className="cover-tag">{BONDS.find((b) => b.id === config.bond)?.label} · I</span>
+    </div>
+  </div>
+  <div className="hero-duo-cover cover-duo--grounded" aria-hidden="true" data-testid="cover-heroes">
+    <HeroArt hero={config.h1} className="cover-hero" />
+    <HeroArt hero={config.h2} className="cover-hero" />
+  </div>
+  <div className="cover-shade" />
+  <div className="cover-bottom cover-bottom--docked">
+    <span className="overline">La légende de</span>
+    <h2>
+      {config.h1.name} & {config.h2.name}
+    </h2>
+    <p>
+      Au-delà des arbres, un ancien gardien veille sur vos souvenirs. Trois épreuves vous
+      séparent du dernier chapitre.
+    </p>
+    <div className="cover-actions">
+      <Link to="/play/$id" params={{ id: "demo" }} className="rpg-button">
+        <Play size={14} /> Entrer dans l'aventure <ArrowRight size={14} />
+      </Link>
+      <Link to="/atelier" className="text-button">
+        Écrire ma chronique
+      </Link>
+    </div>
+    <div className="cover-meta">
+      <span className="flex items-center gap-1.5">
+        <Clock3 size={11} /> 3–5 minutes
+      </span>
+      <span className="flex items-center gap-1.5">
+        <Swords size={11} /> 3 épreuves · 1 gardien
+      </span>
+    </div>
+  </div>
+</section>
         <aside className="chapter-summary rpg-panel">
           <div className="summary-heading">
             <span className="overline">Le fil de votre quête</span>
