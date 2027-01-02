@@ -531,15 +531,15 @@
 .cover-shade {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
   background: linear-gradient(
     180deg,
     transparent 0%,
-    transparent 44%,
-    color-mix(in oklab, var(--background) 48%, transparent) 60%,
-    color-mix(in oklab, var(--background) 76%, transparent) 76%,
-    color-mix(in oklab, var(--background) 94%, transparent) 100%
+    transparent 52%,
+    color-mix(in oklab, var(--background) 55%, transparent) 68%,
+    color-mix(in oklab, var(--background) 85%, transparent) 82%,
+    color-mix(in oklab, var(--background) 97%, transparent) 100%
   );
 }
 .cover-top {
@@ -563,11 +563,10 @@
 }
 .cover-bottom {
   position: relative;
-  z-index: 2;
-  margin-top: -14px;
-  padding: 0 30px 28px;
+  z-index: 4;
+  margin-top: 0;
+  padding: 130px 30px 28px;
   background: transparent;
-
 }
 .cover-bottom h2 {
   font-size: 38px;
@@ -597,13 +596,14 @@
 }
 .hero-duo-cover {
   position: absolute;
-  left: -5%;
-  bottom: 12%;
+  left: -4%;
+  bottom: 0;
+  z-index: 2;
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   gap: 0;
   pointer-events: none;
-  filter: drop-shadow(0 8px 8px color-mix(in oklab, var(--art-front) 72%, transparent));
+  filter: drop-shadow(0 10px 10px color-mix(in oklab, var(--art-front) 78%, transparent));
 }
 .hero-duo-cover .cover-hero {
   width: 52cqw !important;
@@ -2795,21 +2795,21 @@
     gap: 16px;
   }
   .adventure-cover {
-    min-height: 490px;
+    min-height: 520px;
   }
   .hero-duo-cover {
-    left: -16%;
-    bottom: 25%;
+    left: -12%;
+    bottom: 0;
   }
   .hero-duo-cover .cover-hero {
-    width: 78cqw !important;
-    height: 78cqw !important;
+    width: 72cqw !important;
+    height: 72cqw !important;
   }
   .hero-duo-cover .cover-hero + .cover-hero {
-    margin-left: -30cqw;
+    margin-left: -26cqw;
   }
   .cover-bottom {
-    padding: 0 21px 23px;
+    padding: 115px 21px 23px;
   }
   .cover-bottom h2 {
     font-size: 30px;
