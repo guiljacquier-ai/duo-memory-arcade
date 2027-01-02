@@ -4011,3 +4011,33 @@
     opacity: 0.85;
   }
 }
+.seal-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.seal-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seal-price {
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.seal-price-note {
+  font-size: 0.85rem;
+  opacity: 0.82;
+}
+
+.seal-reassurance {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  opacity: 0.85;
+}
