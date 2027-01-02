@@ -215,14 +215,15 @@ export function Atelier({
                   onChange={(e) => updateHero({ name: e.target.value })}
                 />
               </label>
-              <div className="mobile-hero-preview" data-testid="mobile-hero-preview">
-                <HeroArt hero={hero} size={70} cozy />
-                <div className="mobile-hero-preview-copy">
-                  <span>Aperçu en direct</span>
-                  <strong>{hero.name || `Héros ${heroIndex + 1}`}</strong>
-                  <small>Vos choix s’affichent ici</small>
-                </div>
-              </div>
+           <div className="mobile-hero-preview mobile-hero-preview--note" data-testid="mobile-hero-preview">
+  <div className="mobile-hero-preview-copy">
+    <span>En cours d’écriture</span>
+    <strong>{hero.name || `Héros ${heroIndex + 1}`}</strong>
+    <small>
+      Vos traits se reflètent dans le bandeau « Votre légende prend vie » ci-dessus.
+    </small>
+  </div>
+</div>
               <h3 className="text-xl mb-4 mt-6">Visage & regard</h3>
               <div className="skin-picker" role="group" aria-label="Teinte de peau">
                 <div className="skin-picker-heading">
