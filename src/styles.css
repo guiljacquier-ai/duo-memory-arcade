@@ -4062,28 +4062,17 @@
 
 /* Mobile : bottom-sheet sur les vrais popovers */
 @media (max-width: 767px) {
-  .trial-info-trigger,
-  .boss-info-trigger {
-    top: 6px;
-    right: 6px;
-    width: 32px;
-    height: 32px;
-  }
-
   .trial-help-popover,
   .boss-help-popover {
     position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    top: auto;
+    inset: auto 12px max(12px, env(safe-area-inset-bottom)) 12px;
     width: auto;
+    min-width: 0;
     max-width: none;
-    max-height: 72dvh;
+    max-height: 70dvh;
     overflow-y: auto;
+    overflow-x: hidden;
+    transform: none !important;
     z-index: 60;
-    border-radius: 16px;
-    padding: 18px 18px 20px;
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
   }
 }
