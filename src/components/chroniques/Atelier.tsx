@@ -827,9 +827,15 @@ export function Atelier({
                 </p>
               </div>
               <div className="seal-actions">
-                <p className="seal-value-line">
-                  Coffret complet · 3 épreuves &amp; gardien · Certificat PDF inclus
-                </p>
+              <div className="seal-price-block">
+  <div className="seal-price-row">
+    <strong className="seal-price">9,90 €</strong>
+    <span className="seal-price-note">paiement unique</span>
+  </div>
+  <p className="seal-value-line">
+    Coffret complet · 3 épreuves &amp; gardien · Certificat PDF inclus
+  </p>
+</div>
                 <button
                   className="rpg-button rpg-cta w-full"
                   disabled={
@@ -845,7 +851,7 @@ export function Atelier({
                     ? "Scellement en cours…"
                     : status.includes("copié")
                       ? "Lien copié !"
-                      : "Sceller le coffret & régler"}
+                      : "Sceller le coffret · 9,90 €"}
                 </button>
                 <p className="seal-reassurance">
                   Sans inscription · E-mail demandé au paiement · Lien partageable débloqué après
