@@ -138,7 +138,7 @@ export function Home({ config }: { config: Chronicle }) {
         <section className="adventure-cover" data-testid="adventure-cover">
   <img
     className="cover-forest"
-    src="/amour-card-bg.jpg" // ou /nuit-bg.jpg selon ton fichier dans public/
+    src="/nuit-bg.jpg" 
     alt=""
     width={832}
     height={1248}
