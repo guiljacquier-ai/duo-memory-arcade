@@ -185,7 +185,6 @@ export function Home({ config }: { config: Chronicle }) {
                 </span>
               </div>
             </div>
-    </div>
   </div>
 </section>
         <aside className="chapter-summary rpg-panel">
