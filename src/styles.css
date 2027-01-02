@@ -3850,7 +3850,6 @@
   justify-content: space-between;
 }
 
-/* Allège fortement le voile noir qui recouvrait les personnages */
 .adventure-cover.cover--top-dock > .cover-shade {
   background: linear-gradient(
     180deg,
@@ -3881,7 +3880,15 @@
   left: auto;
   right: auto;
   margin-top: auto;
-  padding: 0 20px 20px;
+  padding: 0 20px 22px;
+}
+
+.adventure-cover.cover--top-dock .cover-tag {
+  background: color-mix(in oklab, var(--background) 42%, transparent);
+  border-color: color-mix(in oklab, var(--primary) 18%, transparent);
+  color: color-mix(in oklab, var(--foreground) 76%, transparent);
+  backdrop-filter: blur(3px);
+  opacity: 0.85;
 }
 
 @media (max-width: 900px) {
@@ -3898,7 +3905,6 @@
 }
 
 @media (max-width: 650px) {
-  /* Un peu plus de hauteur pour faire tenir le bandeau + description + héros */
   .adventure-cover.cover--top-dock {
     min-height: 550px;
   }
@@ -3915,7 +3921,6 @@
     margin: 2px 0 4px;
   }
 
-  /* On garde la description visible et compacte */
   .adventure-cover.cover--top-dock > .cover-bottom.cover-bottom--dock.cover-bottom--top p {
     display: block;
     font-size: 11.5px;
@@ -3938,6 +3943,12 @@
   }
 
   .adventure-cover.cover--top-dock > .cover-top {
-    padding: 0 14px 16px;
+    padding: 0 14px 18px;
+  }
+
+  .adventure-cover.cover--top-dock .cover-tag {
+    font-size: 8.5px;
+    padding: 5px 9px;
+    opacity: 0.78;
   }
 }
