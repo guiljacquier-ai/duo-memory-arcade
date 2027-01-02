@@ -156,30 +156,36 @@ export function Home({ config }: { config: Chronicle }) {
     <HeroArt hero={config.h2} className="cover-hero" />
   </div>
   <div className="cover-shade" />
-  <div className="cover-bottom cover-bottom--docked">
-    <span className="overline">La légende de</span>
-    <h2>
-      {config.h1.name} & {config.h2.name}
-    </h2>
-    <p>
-      Au-delà des arbres, un ancien gardien veille sur vos souvenirs. Trois épreuves vous
-      séparent du dernier chapitre.
-    </p>
-    <div className="cover-actions">
-      <Link to="/play/$id" params={{ id: "demo" }} className="rpg-button">
-        <Play size={14} /> Entrer dans l'aventure <ArrowRight size={14} />
-      </Link>
-      <Link to="/atelier" className="text-button">
-        Écrire ma chronique
-      </Link>
-    </div>
-    <div className="cover-meta">
-      <span className="flex items-center gap-1.5">
-        <Clock3 size={11} /> 3–5 minutes
-      </span>
-      <span className="flex items-center gap-1.5">
-        <Swords size={11} /> 3 épreuves · 1 gardien
-      </span>
+ <div className="cover-bottom cover-bottom--dock">
+            <div className="cover-copy">
+              <span className="overline">La légende de</span>
+              <h2>
+                {config.h1.name} & {config.h2.name}
+              </h2>
+              <p>
+                Au-delà des arbres, un ancien gardien veille sur vos souvenirs. Trois épreuves vous
+                séparent du dernier chapitre.
+              </p>
+            </div>
+            <div className="cover-cta-row">
+              <div className="cover-actions">
+                <Link to="/play/$id" params={{ id: "demo" }} className="rpg-button">
+                  <Play size={14} /> Entrer dans l'aventure <ArrowRight size={14} />
+                </Link>
+                <Link to="/atelier" className="text-button">
+                  Écrire ma chronique
+                </Link>
+              </div>
+              <div className="cover-meta">
+                <span className="flex items-center gap-1.5">
+                  <Clock3 size={11} /> 3–5 minutes
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Swords size={11} /> 3 épreuves · 1 gardien
+                </span>
+              </div>
+            </div>
+          </div>
     </div>
   </div>
 </section>
