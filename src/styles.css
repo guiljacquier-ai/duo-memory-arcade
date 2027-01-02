@@ -4092,5 +4092,60 @@
     overflow-x: hidden;
     transform: none !important;
     z-index: 70 !important;
+  
+  .trial-info-trigger,
+.boss-info-trigger {
+  width: auto !important;
+  height: auto !important;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px 6px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: var(--primary) !important;
+  transform: none !important;
+  scale: 1 !important;
+}
+
+.trial-info-trigger:hover,
+.boss-info-trigger:hover {
+  background: transparent !important;
+  color: var(--primary) !important;
+  transform: none !important;
+  scale: 1 !important;
+}
+
+.trial-info-trigger[aria-expanded="true"],
+.boss-info-trigger[aria-expanded="true"] {
+  background: color-mix(in oklab, var(--primary) 18%, transparent) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 75%, transparent) !important;
+  color: var(--primary) !important;
+  transform: none !important;
+  scale: 1 !important;
+}
+
+@media (max-width: 767px) {
+  .trial-help-popover,
+  .boss-help-popover,
+  [data-radix-popper-content-wrapper]:has(.trial-help-popover),
+  [data-radix-popper-content-wrapper]:has(.boss-help-popover) {
+    position: fixed !important;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    width: calc(100vw - 24px) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: 68dvh;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom)) !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: none !important;
+    z-index: 70 !important;
   }
 }
