@@ -215,13 +215,12 @@ export function Atelier({
                   onChange={(e) => updateHero({ name: e.target.value })}
                 />
               </label>
-           <div className="mobile-hero-preview mobile-hero-preview--note" data-testid="mobile-hero-preview">
+         <div className="mobile-hero-preview" data-testid="mobile-hero-preview">
+  <HeroArt hero={hero} size={104} cozy />
   <div className="mobile-hero-preview-copy">
-    <span>En cours d’écriture</span>
+    <span>Héros {heroIndex + 1} · En cours</span>
     <strong>{hero.name || `Héros ${heroIndex + 1}`}</strong>
-    <small>
-      Vos traits se reflètent dans le bandeau « Votre légende prend vie » ci-dessus.
-    </small>
+    <small>Coupe, regard et tenue en direct</small>
   </div>
 </div>
               <h3 className="text-xl mb-4 mt-6">Visage & regard</h3>
