@@ -914,10 +914,16 @@ export function Atelier({
                   épreuves
                 </small>
               </span>
-              <span className="mobile-legend-heroes" aria-hidden="true">
-                <HeroArt hero={config.h1} size={42} />
-                <HeroArt hero={config.h2} size={42} />
-              </span>
+            <span className="mobile-legend-heroes" aria-hidden="true">
+  <span className="mobile-hero-medallion">
+    <HeroArt hero={config.h1} size={46} cozy />
+    <span className="mobile-hero-initial">{(config.h1.name || "H1").trim().slice(0, 1).toUpperCase()}</span>
+  </span>
+  <span className="mobile-hero-medallion">
+    <HeroArt hero={config.h2} size={46} cozy />
+    <span className="mobile-hero-initial">{(config.h2.name || "H2").trim().slice(0, 1).toUpperCase()}</span>
+  </span>
+</span>
               <ChevronDown className="mobile-legend-chevron" size={17} aria-hidden="true" />
             </summary>
             <div className="mobile-legend-details">
