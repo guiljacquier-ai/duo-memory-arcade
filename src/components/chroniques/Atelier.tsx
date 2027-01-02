@@ -755,7 +755,7 @@ export function Atelier({
               </label>
             </>
           )}
-          {chapter === 3 && (
+         {chapter === 3 && (
             <>
               <div className="seal-heading">
                 <span className="seal-emblem" aria-hidden="true">
@@ -799,10 +799,14 @@ export function Atelier({
                     {BOSSES.find((b) => b.id === config.boss)?.title}
                   </strong>
                 </div>
+                <div className="summary-row">
+                  <span>La récompense</span>
+                  <strong className="text-right">{config.reward || "À définir"}</strong>
+                </div>
                 <p className="seal-epilogue">
                   <Gift size={16} aria-hidden="true" />
                   <span>
-                    <strong>Le plus beau trésor, c’est votre attention.</strong>Après la victoire,
+                    <strong>Le plus beau trésor, c’est votre attention.</strong> Après la victoire,
                     votre message et votre récompense se révèlent : une dernière surprise, rien que
                     pour votre proche.
                   </span>
@@ -814,8 +818,8 @@ export function Atelier({
                   dans un lien court, sans inscription.
                 </p>
                 <p>
-                  <strong>Offrez.</strong> Un lien à envoyer, une aventure à découvrir. Partagez-le
-                  avec votre proche uniquement : il peut être retransmis.
+                  <strong>Offrez.</strong> Un lien scellé à remettre à votre proche, conservé en
+                  ligne et retrouvable sur tout appareil.
                 </p>
                 <p>
                   <strong>Un souvenir préservé.</strong> Ce cadeau reste tel que vous l’avez scellé.
@@ -823,6 +827,9 @@ export function Atelier({
                 </p>
               </div>
               <div className="seal-actions">
+                <p className="seal-value-line">
+                  Coffret complet · 3 épreuves &amp; gardien · Certificat PDF inclus
+                </p>
                 <button
                   className="rpg-button rpg-cta w-full"
                   disabled={
@@ -838,8 +845,18 @@ export function Atelier({
                     ? "Scellement en cours…"
                     : status.includes("copié")
                       ? "Lien copié !"
-                      : "Sceller & copier le lien"}
+                      : "Sceller le coffret & régler"}
                 </button>
+                <p className="seal-reassurance">
+                  Sans inscription · E-mail demandé au paiement · Lien partageable débloqué après
+                  règlement
+                </p>
+                <details className="seal-promo mt-2">
+                  <summary className="text-xs cursor-pointer">J’ai un code de réduction</summary>
+                  <p className="text-xs mt-1">
+                    Le code pourra être saisi à l’étape de règlement.
+                  </p>
+                </details>
                 {status && (
                   <p role="status" className="share-status">
                     {status}
@@ -857,8 +874,11 @@ export function Atelier({
                   </label>
                 )}
                 <Link to="/aventure" className="rpg-button rpg-outline mt-3 w-full">
-                  Jouer notre chronique <ArrowRight size={14} />
+                  Tester la 1re épreuve <ArrowRight size={14} />
                 </Link>
+                <small className="block mt-1 text-center">
+                  Aperçu des épreuves suivantes en vidéo
+                </small>
                 <button
                   className="text-button seal-reset"
                   onClick={() => {

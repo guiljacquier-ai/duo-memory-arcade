@@ -62,7 +62,7 @@ export const STORAGE_KEY = "chroniques-a-deux-v1";
 
 export const BONDS: { id: Bond; label: string; description: string }[] = [
   { id: "love", label: "Amour", description: "Une chronique pour l'être aimé" },
-  { id: "friendship", label: "Amitié", description: "Une quête entre compagnons d'armes" },
+  { id: "friendship", label: "Amitié", description: "Complices de toujours" },
   { id: "family", label: "Famille", description: "La saga de votre lignée" },
 ];
 
