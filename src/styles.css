@@ -4059,77 +4059,59 @@
   transform: none;
   scale: 1;
 }
-
-/* Mobile : bottom-sheet sur les vrais popovers */
-@media (max-width: 767px) {
-  .trial-help-popover,
-  .boss-help-popover {
-    position: fixed;
-    inset: auto 12px max(12px, env(safe-area-inset-bottom)) 12px;
-    width: auto;
-    min-width: 0;
-    max-width: none;
-    max-height: 70dvh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    transform: none !important;
-    z-index: 60;
-  }
-}
-
-/* Bouton (i) : un seul cercle doré (celui des parenthèses), pas de disque autour */
+/* 1. Un seul cercle : on retire le disque du bouton (i) */
 .trial-info-trigger,
 .boss-info-trigger {
-  width: auto;
-  height: auto;
-  min-width: 32px;
-  min-height: 32px;
-  padding: 4px 6px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  color: var(--primary);
-  font-size: 0.95rem;
-  line-height: 1;
-  transform: none;
+  width: auto !important;
+  height: auto !important;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px 6px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: var(--primary) !important;
 }
 
 .trial-info-trigger:hover,
 .trial-info-trigger[aria-expanded="true"],
 .boss-info-trigger:hover,
 .boss-info-trigger[aria-expanded="true"] {
-  background: transparent;
-  color: var(--primary);
-  transform: none;
-  scale: 1;
-  text-shadow: 0 0 10px color-mix(in oklab, var(--primary) 55%, transparent);
+  background: transparent !important;
+  color: var(--primary) !important;
+  transform: none !important;
+  scale: 1 !important;
 }
 
-/* Mobile : bottom-sheet propre + maintien du bouton discret */
+/* 2. Mobile : bottom-sheet pleine largeur (corrige la barre verticale) */
 @media (max-width: 767px) {
-  .trial-info-trigger,
-  .boss-info-trigger {
-    top: 6px;
-    right: 6px;
-    width: auto;
-    height: auto;
-    min-width: 36px;
-    min-height: 36px;
-  }
-
   .trial-help-popover,
   .boss-help-popover {
-    position: fixed;
-    inset: auto 12px max(12px, env(safe-area-inset-bottom)) 12px;
-    width: auto;
-    min-width: 0;
-    max-width: none;
+    position: fixed !important;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    width: calc(100vw - 24px) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 24px) !important;
     max-height: 70dvh;
     overflow-y: auto;
     overflow-x: hidden;
     transform: none !important;
-    z-index: 60;
+    z-index: 70;
+  }
+
+  /* Si Radix entoure le popover d'un wrapper qui garde sa largeur/position */
+  [data-radix-popper-content-wrapper]:has(.trial-help-popover),
+  [data-radix-popper-content-wrapper]:has(.boss-help-popover) {
+    position: fixed !important;
+    inset: auto 12px max(12px, env(safe-area-inset-bottom)) 12px !important;
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    transform: none !important;
+    z-index: 70 !important;
   }
 }
