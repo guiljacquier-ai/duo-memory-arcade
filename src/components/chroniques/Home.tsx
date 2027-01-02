@@ -135,28 +135,30 @@ export function Home({ config }: { config: Chronicle }) {
         </aside>
       </div>
       <div className="home-grid">
-        <section className="adventure-cover" data-testid="adventure-cover">
-  <img
-    className="cover-forest"
-    src="/nuit-bg.jpg" 
-    alt=""
-    width={832}
-    height={1248}
-    fetchPriority="high"
-    data-testid="adventure-cover-forest"
-  />
-  <div className="cover-landscape">
-    <div className="cover-top">
-      <span className="cover-tag">Une chronique vous attend</span>
-      <span className="cover-tag">{BONDS.find((b) => b.id === config.bond)?.label} · I</span>
-    </div>
-  </div>
-  <div className="hero-duo-cover cover-duo--grounded" aria-hidden="true" data-testid="cover-heroes">
-    <HeroArt hero={config.h1} className="cover-hero" />
-    <HeroArt hero={config.h2} className="cover-hero" />
-  </div>
-  <div className="cover-shade" />
- <div className="cover-bottom cover-bottom--dock">
+    <section
+          className="adventure-cover cover--top-dock"
+          data-testid="adventure-cover"
+        >
+          <img
+            className="cover-forest"
+            src="/nuit-bg.jpg"
+            alt=""
+            width={832}
+            height={1248}
+            fetchPriority="high"
+            data-testid="adventure-cover-forest"
+          />
+          <div className="cover-landscape" />
+          <div
+            className="hero-duo-cover cover-duo--grounded"
+            aria-hidden="true"
+            data-testid="cover-heroes"
+          >
+            <HeroArt hero={config.h1} className="cover-hero" />
+            <HeroArt hero={config.h2} className="cover-hero" />
+          </div>
+          <div className="cover-shade" />
+          <div className="cover-bottom cover-bottom--dock cover-bottom--top">
             <div className="cover-copy">
               <span className="overline">La légende de</span>
               <h2>
@@ -185,8 +187,14 @@ export function Home({ config }: { config: Chronicle }) {
                 </span>
               </div>
             </div>
-  </div>
-</section>
+          </div>
+          <div className="cover-top">
+            <span className="cover-tag">Une chronique vous attend</span>
+            <span className="cover-tag">
+              {BONDS.find((b) => b.id === config.bond)?.label} · I
+            </span>
+          </div>
+        </section>
         <aside className="chapter-summary rpg-panel">
           <div className="summary-heading">
             <span className="overline">Le fil de votre quête</span>
